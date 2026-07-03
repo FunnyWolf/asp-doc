@@ -6,26 +6,15 @@ ASP Skills 是面向支持 skills 的 Agent 的能力包。它把 ASP 的 Case�
 
 ## 安装
 
-先安装 ASP CLI：
+先完成 [ASP CLI](../cli/) 安装、登录和连通性验证。
 
-```powershell
-pipx install asp-cli
-```
-
-配置 ASP 地址和 API Key：
-
-```powershell
-asp auth login --api-url https://asp.example.com --api-key asp_xxx
-asp doctor --output json
-```
-
-再安装 skill registry：
+然后安装 skill registry：
 
 ```bash
 npx skills@latest add FunnyWolf/asp-marketplace
 ```
 
-建议先安装并运行 [`asp-setup`](skills/asp-setup/)：
+建议先安装并运行 [`asp-setup`](asp-setup/)：
 
 ```text
 /asp-setup
@@ -35,11 +24,11 @@ npx skills@latest add FunnyWolf/asp-marketplace
 
 | 分类 | Skill |
 |------|-------|
-| Setup | [`asp-setup`](skills/asp-setup/) |
-| Records | [`asp-case`](skills/asp-case/)、[`asp-alert`](skills/asp-alert/)、[`asp-artifact`](skills/asp-artifact/)、[`asp-comment`](skills/asp-comment/)、[`asp-file`](skills/asp-file/)、[`asp-knowledge`](skills/asp-knowledge/)、[`asp-enrichment`](skills/asp-enrichment/)、[`asp-playbook`](skills/asp-playbook/) |
-| Integrations | [`asp-siem-search`](skills/asp-siem-search/)、[`asp-siem-index-yaml`](skills/asp-siem-index-yaml/)、[`asp-siem-rule`](skills/asp-siem-rule/)、[`asp-cmdb`](skills/asp-cmdb/)、[`asp-threat-intelligence`](skills/asp-threat-intelligence/) |
-| Authoring | [`asp-module-creator`](skills/asp-module-creator/)、[`asp-playbook-creator`](skills/asp-playbook-creator/) |
-| Investigation Workflows | [`asp-case-investigation`](skills/asp-case-investigation/)、[`asp-artifact-investigation`](skills/asp-artifact-investigation/)、[`asp-threat-hunting`](skills/asp-threat-hunting/) |
+| Setup | [`asp-setup`](asp-setup/) |
+| Records | [`asp-case`](asp-case/)、[`asp-alert`](asp-alert/)、[`asp-artifact`](asp-artifact/)、[`asp-comment`](asp-comment/)、[`asp-file`](asp-file/)、[`asp-knowledge`](asp-knowledge/)、[`asp-enrichment`](asp-enrichment/)、[`asp-playbook`](asp-playbook/) |
+| Integrations | [`asp-siem-search`](asp-siem-search/)、[`asp-siem-index-yaml`](asp-siem-index-yaml/)、[`asp-siem-rule`](asp-siem-rule/)、[`asp-cmdb`](asp-cmdb/)、[`asp-threat-intelligence`](asp-threat-intelligence/) |
+| Authoring | [`asp-module-creator`](asp-module-creator/)、[`asp-playbook-creator`](asp-playbook-creator/) |
+| Investigation Workflows | [`asp-case-investigation`](asp-case-investigation/)、[`asp-artifact-investigation`](asp-artifact-investigation/)、[`asp-threat-hunting`](asp-threat-hunting/) |
 
 ## 使用原则
 

@@ -8,7 +8,7 @@
 /asp-setup
 ```
 
-该 skill 会引导安装 `asp-cli`、执行 `asp auth login`，并用 `asp doctor --output json` 验证连接。
+该 skill 会引导完成 [ASP CLI](../../cli/) 安装、执行 `asp auth login`，并用 `asp doctor --output json` 验证连接。
 
 ## 常见调用样例
 
@@ -24,10 +24,4 @@
 /asp-setup 验证当前账号是否能访问 ASP
 ```
 
-对应 CLI 命令：
-
-```powershell
-pipx install asp-cli
-asp auth login --api-url https://asp.example.com --api-key asp_xxx
-asp doctor --output json
-```
+对应 CLI 命令和安装方法见 [ASP CLI](../../cli/)。

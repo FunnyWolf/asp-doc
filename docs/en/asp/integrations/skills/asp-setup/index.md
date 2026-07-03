@@ -8,7 +8,7 @@
 /asp-setup
 ```
 
-The skill guides `asp-cli` installation, runs `asp auth login`, and verifies the connection with `asp doctor --output json`.
+The skill guides [ASP CLI](../../cli/) installation, runs `asp auth login`, and verifies the connection with `asp doctor --output json`.
 
 ## Common Examples
 
@@ -24,10 +24,4 @@ The skill guides `asp-cli` installation, runs `asp auth login`, and verifies the
 /asp-setup verify whether the current account can access ASP
 ```
 
-Related CLI commands:
-
-```powershell
-pipx install asp-cli
-asp auth login --api-url https://asp.example.com --api-key asp_xxx
-asp doctor --output json
-```
+See [ASP CLI](../../cli/) for the related commands and installation steps.

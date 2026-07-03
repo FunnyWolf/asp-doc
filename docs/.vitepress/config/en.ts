@@ -148,6 +148,7 @@ function sidebarASP(rootBase = '/asp/'): DefaultTheme.SidebarItem[] {
             base: `${rootBase}integrations/`,
             items: [
                 {text: 'Overview', link: 'index/'},
+                {text: 'CLI', link: 'cli/'},
                 {
                     text: 'Skills',
                     collapsed: false,
