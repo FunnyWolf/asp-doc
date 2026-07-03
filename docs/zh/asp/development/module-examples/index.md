@@ -89,4 +89,4 @@ Module 应尽量输出或关联：
 - 一个 Case 应代表一次可调查、可处置的安全事件，而不是单条日志。
 - Artifact 尽量拆成可调查的原子实体。
 - raw alert 原文应保存在 Alert 的 `raw_data` 中，未映射但有价值的字段放入 `unmapped`。
-- 可以使用 [Module Creator](../../integrations/claude-code/skills/module-creator/) Skill 辅助生成 Module 草案。
+- 可以使用 [Module Creator](../../integrations/agent-skills/skills/asp-module-creator/) Skill 辅助生成 Module 草案。

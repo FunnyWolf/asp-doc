@@ -150,41 +150,56 @@ function sidebarASP(rootBase = '/asp/'): DefaultTheme.SidebarItem[] {
                 {text: 'Overview', link: 'index/'},
                 {text: 'MCP', link: 'mcp/'},
                 {
-                    text: 'ClaudeCode Plugin',
+                    text: 'Agent Skills',
                     collapsed: false,
-                    base: `${rootBase}integrations/claude-code/`,
+                    base: `${rootBase}integrations/agent-skills/`,
                     items: [
-                        {text: 'Usage Guide', link: 'index/'},
+                        {text: 'Overview', link: 'index/'},
+                        {text: 'Setup', link: 'skills/asp-setup/'},
                         {
-                            text: 'Agents',
+                            text: 'Records',
                             collapsed: true,
-                            base: `${rootBase}integrations/claude-code/agents/`,
+                            base: `${rootBase}integrations/agent-skills/skills/`,
                             items: [
-                                {text: 'Case Investigator', link: 'case-investigator/'},
-                                {text: 'Artifact Investigator', link: 'artifact-investigator/'},
-                                {text: 'Threat Hunting', link: 'threat-hunting/'},
+                                {text: 'Case', link: 'asp-case/'},
+                                {text: 'Alert', link: 'asp-alert/'},
+                                {text: 'Artifact', link: 'asp-artifact/'},
+                                {text: 'Comment', link: 'asp-comment/'},
+                                {text: 'File', link: 'asp-file/'},
+                                {text: 'Knowledge', link: 'asp-knowledge/'},
+                                {text: 'Enrichment', link: 'asp-enrichment/'},
+                                {text: 'Playbook', link: 'asp-playbook/'},
                             ]
                         },
                         {
-                            text: 'Skills',
+                            text: 'Integrations',
                             collapsed: true,
-                            base: `${rootBase}integrations/claude-code/skills/`,
+                            base: `${rootBase}integrations/agent-skills/skills/`,
                             items: [
-                                {text: 'Alert', link: 'alert/'},
-                                {text: 'Artifact', link: 'artifact/'},
-                                {text: 'Case', link: 'case/'},
-                                {text: 'Enrichment', link: 'enrichment/'},
-                                {text: 'Knowledge', link: 'knowledge/'},
-                                {text: 'Comment', link: 'comment/'},
-                                {text: 'File', link: 'file/'},
-                                {text: 'CMDB', link: 'cmdb/'},
-                                {text: 'Module Creator', link: 'module-creator/'},
-                                {text: 'Playbook', link: 'playbook/'},
-                                {text: 'Playbook Creator', link: 'playbook-creator/'},
-                                {text: 'SIEM Index YAML', link: 'siem-index-yaml/'},
-                                {text: 'SIEM Search', link: 'siem-search/'},
-                                {text: 'SIEM Rule', link: 'siem-rule/'},
-                                {text: 'Threat Intelligence', link: 'threat-intelligence/'},
+                                {text: 'CMDB', link: 'asp-cmdb/'},
+                                {text: 'SIEM Index YAML', link: 'asp-siem-index-yaml/'},
+                                {text: 'SIEM Search', link: 'asp-siem-search/'},
+                                {text: 'SIEM Rule', link: 'asp-siem-rule/'},
+                                {text: 'Threat Intelligence', link: 'asp-threat-intelligence/'},
+                            ]
+                        },
+                        {
+                            text: 'Authoring',
+                            collapsed: true,
+                            base: `${rootBase}integrations/agent-skills/skills/`,
+                            items: [
+                                {text: 'Module Creator', link: 'asp-module-creator/'},
+                                {text: 'Playbook Creator', link: 'asp-playbook-creator/'},
+                            ]
+                        },
+                        {
+                            text: 'Investigation Workflows',
+                            collapsed: true,
+                            base: `${rootBase}integrations/agent-skills/skills/`,
+                            items: [
+                                {text: 'Case Investigation', link: 'asp-case-investigation/'},
+                                {text: 'Artifact Investigation', link: 'asp-artifact-investigation/'},
+                                {text: 'Threat Hunting', link: 'asp-threat-hunting/'},
                             ]
                         },
                     ]

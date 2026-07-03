@@ -111,7 +111,7 @@ The field table includes:
 | Description | Field meaning. |
 | Sample values | Example values. |
 
-Creating or substantially updating YAML usually requires understanding log structure and query scenarios. Use the [SIEM YAML](../siem-yaml/) documentation or the [SIEM Index YAML Skill](../../integrations/claude-code/skills/siem-index-yaml/) to help create it. Custom Console only displays and validates the final loaded result.
+Creating or substantially updating YAML usually requires understanding log structure and query scenarios. Use the [SIEM YAML](../siem-yaml/) documentation or the [SIEM Index YAML Skill](../../integrations/agent-skills/skills/asp-siem-index-yaml/) to help create it. Custom Console only displays and validates the final loaded result.
 
 ## Related Documentation
 

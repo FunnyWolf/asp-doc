@@ -108,7 +108,7 @@ SIEM YAML Tab 展示每个 YAML 定义的 index、后端、字段数量、关键
 | Description   | 字段含义。      |
 | Sample values | 示例值。       |
 
-新建或大幅修改 YAML 通常需要理解日志结构和查询场景，建议使用 [SIEM YAML](../siem-yaml/) 文档或 [SIEM Index YAML Skill](../../integrations/claude-code/skills/siem-index-yaml/)
+新建或大幅修改 YAML 通常需要理解日志结构和查询场景，建议使用 [SIEM YAML](../siem-yaml/) 文档或 [SIEM Index YAML Skill](../../integrations/agent-skills/skills/asp-siem-index-yaml/)
 辅助完成。Custom Console 只负责展示和校验最终加载结果。
 
 ## 相关文档

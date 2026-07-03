@@ -30,10 +30,10 @@ export const featuresConfig = [
         kicker: 'Agent ecosystem',
         title: 'Bring AI agents directly into SOC workflows',
         titleAccent: 'AI agents',
-        details: 'Expose ASP capabilities to Claude Code, Codex, OpenCode, and other agents through MCP and plugins so agents can operate cases, search logs, query threat intelligence, and write modules or playbooks.',
+        details: 'Expose ASP capabilities to skill-aware agents through asp-cli and Agent Skills so agents can operate cases, search logs, query threat intelligence, and write modules or playbooks.',
         image: `/hero/en/img_6.png?v=${Date.now()}`,
-        link: '/asp/integrations/claude-code/',
-        linkText: 'See Claude Code integration'
+        link: '/asp/integrations/agent-skills/',
+        linkText: 'See Agent Skills'
     },
     {
         kicker: 'Unified data',

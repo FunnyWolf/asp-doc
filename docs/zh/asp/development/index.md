@@ -72,4 +72,4 @@ docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
 7. [Custom Console](custom-console/)：了解如何查看和校验当前环境加载的定制定义。
 8. [Custom Examples](custom-examples/)：通过一套组合示例理解 Mock 数据、告警接入、SIEM YAML、Module 和 Playbook 的联动关系。
 
-ClaudeCode 插件中的 [Module Creator](../integrations/claude-code/skills/module-creator/) 和 [Playbook Creator](../integrations/claude-code/skills/playbook-creator/) 可以辅助生成代码草案。
+Agent Skills 中的 [Module Creator](../integrations/agent-skills/skills/asp-module-creator/) 和 [Playbook Creator](../integrations/agent-skills/skills/asp-playbook-creator/) 可以辅助生成代码草案。

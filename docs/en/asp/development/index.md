@@ -72,4 +72,4 @@ The backend currently includes the following Playbook examples:
 7. [Custom Console](custom-console/): Learn how to inspect and validate definitions loaded in the current environment.
 8. [Custom Examples](custom-examples/): Understand how Mock Data, Alert Ingestion, SIEM YAML, Modules, and Playbooks connect through runnable examples.
 
-The [Module Creator](../integrations/claude-code/skills/module-creator/) and [Playbook Creator](../integrations/claude-code/skills/playbook-creator/) Skills in the ClaudeCode plugin can assist in generating code drafts.
+The [Module Creator](../integrations/agent-skills/skills/asp-module-creator/) and [Playbook Creator](../integrations/agent-skills/skills/asp-playbook-creator/) Agent Skills can assist in generating code drafts.

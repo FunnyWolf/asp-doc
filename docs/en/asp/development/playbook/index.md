@@ -120,4 +120,4 @@ Playbook reads the corresponding file via `self.read_prompt("System")` based on 
 - Write failure reasons to the task record.
 - Write external query results to Enrichment for later audit and reuse.
 - When generating reports or structured judgments, prefer writing them back to Case or Knowledge.
-- Use the [Playbook Creator](../../integrations/claude-code/skills/playbook-creator/) Skill to help draft Playbooks.
+- Use the [Playbook Creator](../../integrations/agent-skills/skills/asp-playbook-creator/) Skill to help draft Playbooks.

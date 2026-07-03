@@ -77,4 +77,4 @@ YAML 不保存日志数据，只保存索引和字段说明。
 - 只为需要被 Agent 查询的索引创建 YAML。
 - 给关键字段写清楚业务含义，而不是只写字段名。
 - 将高价值字段标记为 `is_key_field: true`，例如用户、主机、IP、域名、进程、云账号等。
-- 可以使用 [SIEM Index YAML](../../integrations/claude-code/skills/siem-index-yaml/) Skill 辅助生成。
+- 可以使用 [SIEM Index YAML](../../integrations/agent-skills/skills/asp-siem-index-yaml/) Skill 辅助生成。

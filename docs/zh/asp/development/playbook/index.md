@@ -120,4 +120,4 @@ Playbook 中通过 `self.read_prompt("System")` 按 Runtime 的 Prompt Language 
 - 失败原因写入任务记录。
 - 外部查询结果写入 Enrichment，便于后续审计和复用。
 - 需要生成报告或结构化判断时，优先写回 Case 或 Knowledge。
-- 可以使用 [Playbook Creator](../../integrations/claude-code/skills/playbook-creator/) Skill 辅助生成 Playbook 草案。
+- 可以使用 [Playbook Creator](../../integrations/agent-skills/skills/asp-playbook-creator/) Skill 辅助生成 Playbook 草案。

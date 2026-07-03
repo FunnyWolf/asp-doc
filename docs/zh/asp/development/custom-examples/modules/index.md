@@ -178,7 +178,7 @@ Splunk Webhook 会把 `search_name` 作为 Redis Stream 名称，把 `result` �
 
 ### 使用 Module Creator 生成 Module
 
-这个示例当前没有内置 Module 脚本。可以使用 ClaudeCode 插件中的 [Module Creator](../../../integrations/claude-code/skills/module-creator/) Skill 根据 SPL 输出字段生成 Module。
+这个示例当前没有内置 Module 脚本。可以使用 Agent Skills 中的 [Module Creator](../../../integrations/agent-skills/skills/asp-module-creator/) Skill 根据 SPL 输出字段生成 Module。
 
 生成 Module 时建议提供这些信息：
 

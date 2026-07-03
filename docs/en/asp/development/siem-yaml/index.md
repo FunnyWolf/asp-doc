@@ -77,4 +77,4 @@ YAML does not store log data, only index and field descriptions.
 - Only create YAML for indexes that need to be queried by Agent.
 - Write clear business meanings for key fields, not just field names.
 - Mark high-value fields as `is_key_field: true`, such as user, host, IP, domain, process, cloud account, etc.
-- Use the [SIEM Index YAML](../../integrations/claude-code/skills/siem-index-yaml/) Skill to help generate YAML.
+- Use the [SIEM Index YAML](../../integrations/agent-skills/skills/asp-siem-index-yaml/) Skill to help generate YAML.
