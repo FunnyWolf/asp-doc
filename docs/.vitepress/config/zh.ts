@@ -63,8 +63,8 @@ function nav(): DefaultTheme.NavItem[] {
                     link: '/zh/release/0_4_0_I_always_have_a_choice/'
                 },
                 {
-                    text: '0.3.0 - MCP 和 Claude Code Plugin',
-                    link: '/zh/release/0_3_0_MCP_And_ClaudeCodePlugin/'
+                    text: '0.3.0 - Claude Code Plugin',
+                    link: '/zh/release/0_3_0_ClaudeCodePlugin/'
                 },
                 {
                     text: '0.2.0 - OCSF 和 BaseModel',
@@ -147,18 +147,17 @@ function sidebarASP(): DefaultTheme.SidebarItem[] {
             base: '/zh/asp/integrations/',
             items: [
                 {text: '总览', link: 'index/'},
-                {text: 'MCP', link: 'mcp/'},
                 {
-                    text: 'Agent Skills',
+                    text: 'Skills',
                     collapsed: false,
-                    base: '/zh/asp/integrations/agent-skills/',
+                    base: '/zh/asp/integrations/skills/',
                     items: [
                         {text: '总览', link: 'index/'},
-                        {text: 'Setup', link: 'skills/asp-setup/'},
+                        {text: 'Setup', link: 'asp-setup/'},
                         {
                             text: 'Records',
                             collapsed: true,
-                            base: '/zh/asp/integrations/agent-skills/skills/',
+                            base: '/zh/asp/integrations/skills/',
                             items: [
                                 {text: 'Case', link: 'asp-case/'},
                                 {text: 'Alert', link: 'asp-alert/'},
@@ -173,7 +172,7 @@ function sidebarASP(): DefaultTheme.SidebarItem[] {
                         {
                             text: 'Integrations',
                             collapsed: true,
-                            base: '/zh/asp/integrations/agent-skills/skills/',
+                            base: '/zh/asp/integrations/skills/',
                             items: [
                                 {text: 'CMDB', link: 'asp-cmdb/'},
                                 {text: 'SIEM Index YAML', link: 'asp-siem-index-yaml/'},
@@ -185,7 +184,7 @@ function sidebarASP(): DefaultTheme.SidebarItem[] {
                         {
                             text: 'Authoring',
                             collapsed: true,
-                            base: '/zh/asp/integrations/agent-skills/skills/',
+                            base: '/zh/asp/integrations/skills/',
                             items: [
                                 {text: 'Module Creator', link: 'asp-module-creator/'},
                                 {text: 'Playbook Creator', link: 'asp-playbook-creator/'},
@@ -194,7 +193,7 @@ function sidebarASP(): DefaultTheme.SidebarItem[] {
                         {
                             text: 'Investigation Workflows',
                             collapsed: true,
-                            base: '/zh/asp/integrations/agent-skills/skills/',
+                            base: '/zh/asp/integrations/skills/',
                             items: [
                                 {text: 'Case Investigation', link: 'asp-case-investigation/'},
                                 {text: 'Artifact Investigation', link: 'asp-artifact-investigation/'},

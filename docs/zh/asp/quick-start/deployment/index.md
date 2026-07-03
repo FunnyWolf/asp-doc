@@ -70,7 +70,7 @@ Compose 默认包含：
 
 - `asp-frontend`：前端 HTTPS 入口。
 - `asp-web`：Django HTTP API。
-- `asp-asgi`：ASGI / MCP 服务。
+- `asp-asgi`：ASGI / WebSocket 服务。
 - `asp-module-worker`：Module Worker。
 - `asp-case-analysis-worker`：Case Analysis Worker。
 - `asp-playbook-worker`：Playbook Worker。

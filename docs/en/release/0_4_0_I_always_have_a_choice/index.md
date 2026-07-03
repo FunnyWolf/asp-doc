@@ -17,7 +17,7 @@
 - Unified Runtime naming and removed hidden environment override settings so runtime configuration is easier to understand.
 - Improved user-management safety by preventing administrators from deleting themselves.
 - Improved consistency for field display, Tag colors, status values, and risk-level presentation.
-- Improved SIEM and MCP capabilities with raw SPL and ES|QL queries, plus more controllable time ranges and result limits for field discovery.
+- Improved SIEM and Agent query capabilities with raw SPL and ES|QL queries, plus more controllable time ranges and result limits for field discovery.
 - Added API Key support for ELK integration to reduce authentication setup cost in some deployment environments.
 
 ## Deployment and Release Engineering

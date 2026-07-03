@@ -17,8 +17,8 @@
 | Audit Log | Audit log, records resource creation, update, deletion, as well as changed fields and operators. |
 | LLM Provider | Large model configuration item, containing name, Base URL, model, API Key, proxy, tags, and priority. |
 | Runtime | Agentic runtime configuration, currently includes parameters such as prompt language and Stream length; default Prompt Language is `en`, Stream Maxlen is `10000`. |
-| Harness Agent | A Harness Agent that connects ASP capabilities through plugins and MCP. It can work around Case, Artifact, SIEM logs, threat intelligence, Module, and Playbook. |
+| Harness Agent | A Harness Agent that connects ASP capabilities through Skills and CLI. It can work around Case, Artifact, SIEM logs, threat intelligence, Module, and Playbook. |
 | Webhook | An entry point for external SIEM or alert systems to connect to ASP, for example Splunk / Kibana alerts can enter the platform through Webhook. |
 | ELK Index Action | An ingestion method where Kibana first writes actions to an Elasticsearch index, then ASP worker polls and converts them into alerts. |
-| SIEM YAML | A YAML configuration describing Splunk / ELK indexes, fields, and default aggregation fields, used for Agent / MCP to understand and query logs. |
+| SIEM YAML | A YAML configuration describing Splunk / ELK indexes, fields, and default aggregation fields, used for Agents to understand and query logs. |
 | Personal Center | Personal center, where current users maintain their profile, personal settings, password, and API Key. |

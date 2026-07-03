@@ -94,7 +94,7 @@ Prompt 文件不是 Custom Console 的管理对象。Playbook 可以把 prompt �
 
 ## SIEM YAML
 
-SIEM YAML Tab 展示每个 YAML 定义的 index、后端、字段数量、关键字段数量和字段表。它适合用于确认 Agent / MCP 查询可见的 SIEM schema 是否符合预期。
+SIEM YAML Tab 展示每个 YAML 定义的 index、后端、字段数量、关键字段数量和字段表。它适合用于确认 Agent 查询可见的 SIEM schema 是否符合预期。
 
 ![SIEM YAML Tab](img_4.png)
 
@@ -108,7 +108,7 @@ SIEM YAML Tab 展示每个 YAML 定义的 index、后端、字段数量、关键
 | Description   | 字段含义。      |
 | Sample values | 示例值。       |
 
-新建或大幅修改 YAML 通常需要理解日志结构和查询场景，建议使用 [SIEM YAML](../siem-yaml/) 文档或 [SIEM Index YAML Skill](../../integrations/agent-skills/skills/asp-siem-index-yaml/)
+新建或大幅修改 YAML 通常需要理解日志结构和查询场景，建议使用 [SIEM YAML](../siem-yaml/) 文档或 [SIEM Index YAML Skill](../../integrations/skills/asp-siem-index-yaml/)
 辅助完成。Custom Console 只负责展示和校验最终加载结果。
 
 ## 相关文档
@@ -116,6 +116,6 @@ SIEM YAML Tab 展示每个 YAML 定义的 index、后端、字段数量、关键
 - [定制开发总览](../)：了解 Module、Playbook、SIEM YAML 在 ASP 中的关系。
 - [Module 开发](../module-examples/)：编写 Redis Stream 消费逻辑。
 - [Playbook 开发](../playbook/)：编写 Case 触发的自动化任务。
-- [SIEM YAML](../siem-yaml/)：维护 Agent / MCP 可查询的索引字段定义。
+- [SIEM YAML](../siem-yaml/)：维护 Agent 可查询的索引字段定义。
 - [Custom Examples](../custom-examples/)：了解源码示例如何组合成端到端链路。
 - [部署：定制目录](../../quick-start/deployment/#定制目录)：了解部署包中 `custom/` 的目录结构和依赖安装方式。

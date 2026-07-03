@@ -11,17 +11,17 @@ Local ASP development involves three backend process types:
 | Process | Default Port | Responsibility |
 | --- | --- | --- |
 | WSGI / Django | `8000` | Django REST API for `/api/`. |
-| ASGI / MCP | `8002` | MCP Server. Use `8002` in development to avoid conflicting with Redis Stack UI on `8001`. |
+| ASGI / WebSocket | `8001` (optional, adjustable) | Realtime event WebSocket for `/ws/`. |
 | Workers | — | Background tasks: Module consumption, Case analysis, Playbook execution, ELK polling. |
 
 Routing:
 
 ```text
 /api/*    -> WSGI / Django
-/api/mcp  -> ASGI / MCP
+/ws/*     -> ASGI / WebSocket
 ```
 
-> In production, the ASGI container still uses internal port `8001`. The `8002` port here is only the recommended local development port.
+> In production, the ASGI container uses internal port `8001`. If Redis Stack UI also uses `8001` locally, choose another free ASGI port and update the `/ws` proxy in `frontend/vite.config.ts`.
 
 ## 2. Start dependency services
 
@@ -118,28 +118,22 @@ For a setup closer to production, use Gunicorn:
 .venv/bin/gunicorn asp.wsgi:application --bind 0.0.0.0:8000 --reload
 ```
 
-## 6. Start MCP / ASGI
+## 6. Start ASGI / WebSocket
 
-To debug MCP, start ASGI separately:
+Start ASGI separately only when debugging realtime WebSocket behavior or mirroring the production split-process layout:
 
 ```bash
-.venv/bin/uvicorn asp.asgi:application --host 0.0.0.0 --port 8002 --reload
+.venv/bin/uvicorn asp.asgi:application --host 0.0.0.0 --port 8001 --reload
 ```
 
 ASGI routes:
 
 ```text
-/api/mcp  -> FastMCP Server
-/         -> Django fallback
+/ws/*  -> Realtime event WebSocket
+/      -> Django fallback
 ```
 
-Verify MCP initialization:
-
-```bash
-curl http://localhost:8002/api/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"1.0"}}}'
-```
-
-> ASGI is only required when debugging MCP. Regular frontend and REST API development only needs the Django API process.
+> If `8001` is already used by Redis Stack UI, choose another free port and update the frontend `/ws` proxy.
 
 ## 7. Start Workers
 
@@ -181,15 +175,16 @@ Default Vite proxy:
 
 ```text
 http://localhost:5173/api/*  ->  http://localhost:8000/api/*
+ws://localhost:5173/ws/*     ->  ws://localhost:8001/ws/*
 ```
 
-To debug MCP from the frontend, add a more specific `/api/mcp` proxy before `/api` in `vite.config.ts`:
+If ASGI uses a different port, update `vite.config.ts` accordingly:
 
 ```typescript
 server: {
   proxy: {
-    '/api/mcp': { target: 'http://localhost:8002', changeOrigin: true },
     '/api': { target: 'http://localhost:8000', changeOrigin: true },
+    '/ws': { target: 'ws://localhost:8002', ws: true },
   },
 }
 ```
@@ -203,7 +198,7 @@ Development:
 ```text
 Browser (localhost:5173)
   -> Vite proxy
-    -> /api/mcp  -> ASGI (localhost:8002)  [optional]
+    -> /ws/*     -> ASGI (localhost:8001 or custom port)  [as needed]
     -> /api/*    -> WSGI / Django (localhost:8000)
 ```
 
@@ -212,7 +207,7 @@ Production:
 ```text
 Browser (443)
   -> Nginx
-    -> /api/mcp  -> ASGI (asp-asgi:8001)
+    -> /ws/*     -> ASGI (asp-asgi:8001)
     -> /api/*    -> WSGI / Django (asp-web:8000)
     -> /*        -> Frontend static files
 ```

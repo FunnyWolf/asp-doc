@@ -15,7 +15,7 @@ The list supports quick filtering by Type and Provider, and also supports advanc
 - Enrichment ID: System-generated readable ID.
 - Name: Enrichment name.
 - Type: Enrichment type, such as Threat Intelligence, Reputation, CMDB, Identity, History.
-- Provider: Data source, such as AlienVaultOTX, Internal CMDB, MCP, Splunk, Elastic.
+- Provider: Data source, such as AlienVaultOTX, Internal CMDB, Splunk, Elastic, Manual.
 - UID: External stable identifier, used for deduplication.
 - Value: Enrichment value.
 - Desc: Summary.

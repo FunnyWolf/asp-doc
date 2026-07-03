@@ -1,8 +1,8 @@
-# Agent Skills
+# Skills
 
-ASP Agent Skills is a capability package for skill-aware agents. It exposes ASP Case, Alert, Artifact, SIEM, CMDB, threat intelligence, Playbook, and development helper workflows as reusable skills.
+ASP Skills is a capability package for skill-aware agents. It exposes ASP Case, Alert, Artifact, SIEM, CMDB, threat intelligence, Playbook, and development helper workflows as reusable skills.
 
-The skills runtime uses the `asp` command as the boundary. Agents access the ASP Agent Operations API through `asp-cli` and prefer `--output json` for stable structured results. It does not depend on MCP environment variables or the old plugin installation flow.
+The skills runtime uses the `asp` command as the boundary. Agents access the ASP Agent Operations API through `asp-cli` and prefer `--output json` for stable structured results. It does not require the old plugin installation flow or server-protocol environment variables.
 
 ## Install
 

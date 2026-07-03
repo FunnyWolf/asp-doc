@@ -14,7 +14,7 @@ Tags 可用于区分 `fast`、`powerful`、`tool_calling`、`structured_output` 
 
 配置 [SIEM](../../settings/siem/) 中的 Splunk 或 ELK，用于后续日志搜索、Agent 调查和 ELK Index Action。
 
-如果需要 Agent / MCP 查询 SIEM，还需要维护 [SIEM YAML](../../development/siem-yaml/) 索引配置。
+如果需要 Agent 查询 SIEM，还需要维护 [SIEM YAML](../../development/siem-yaml/) 索引配置。
 
 ## 3. 威胁情报
 

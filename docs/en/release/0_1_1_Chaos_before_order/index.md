@@ -5,7 +5,7 @@
 ## New Feature Highlights
 
 - ~~Message module~~ (deprecated, functionality integrated into other modules)
-- ~~Agents basic framework~~ (deprecated, replaced by [ClaudeCode plugin](../../asp/integrations/claude-code/) agent system)
+- ~~Agents basic framework~~ (deprecated, replaced by the [Skills](../../asp/integrations/skills/) system)
 - ~~Qdrant vector database plugin~~ (deprecated)
 - ~~Embeddings plugin~~ (deprecated)
 - [Knowledge](../../asp/workspace/knowledge/) base, supporting knowledge base management and agent's knowledge base calls.

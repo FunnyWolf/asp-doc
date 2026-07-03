@@ -14,7 +14,7 @@ It is recommended to configure at least one Provider with the `structured_output
 
 Configure Splunk or ELK in [SIEM](../../settings/siem/) for subsequent log search, Agent investigation, and ELK Index Action.
 
-If Agent / MCP needs to query SIEM, you also need to maintain [SIEM YAML](../../development/siem-yaml/) index configuration.
+If Agents need to query SIEM, you also need to maintain [SIEM YAML](../../development/siem-yaml/) index configuration.
 
 ## 3. Threat Intelligence
 

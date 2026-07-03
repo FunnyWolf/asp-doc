@@ -89,4 +89,4 @@ Module should output or associate as much useful context as possible:
 - One Case should represent one investigatable, disponsable security incident, not a single log.
 - Split Artifacts into investigable atomic entities where possible.
 - Store the original raw alert in Alert `raw_data`, and put valuable unmapped fields into `unmapped`.
-- Use the [Module Creator](../../integrations/agent-skills/skills/asp-module-creator/) Skill to help draft Modules.
+- Use the [Module Creator](../../integrations/skills/asp-module-creator/) Skill to help draft Modules.

@@ -8,14 +8,14 @@ The main extension points currently open for user custom development are Alert I
 
 - Developers who need to ingest new SIEM Rule alerts into ASP.
 - Developers who need to orchestrate automated investigation, enrichment, or response actions for Case.
-- Developers who need to supplement SIEM index field descriptions for Agent / MCP queries.
+- Developers who need to supplement SIEM index field descriptions for Agent queries.
 
 ## Extension Points
 
 | Extension Point | Location | Purpose |
 | --- | --- | --- |
 | Alert Ingestion | Webhook / ELK Index Action | Writes SIEM alerts into Redis Stream as Module input. |
-| SIEM YAML | `custom\data\siem\*.yaml` | Describes Splunk / ELK indexes, fields, and default aggregation fields for Agent / MCP queries. |
+| SIEM YAML | `custom\data\siem\*.yaml` | Describes Splunk / ELK indexes, fields, and default aggregation fields for Agent queries. |
 | Module | `custom\modules\*.py` | Consumes raw alerts from Redis Stream, generates Case / Alert / Artifact. |
 | Playbook | `custom\playbooks\*.py` / `backend\playbooks\*.py` | Triggers user-initiated automation tasks from Case. |
 
@@ -66,10 +66,10 @@ The backend currently includes the following Playbook examples:
 1. [Environment Setup](environment-setup/): Prepare source development environment and custom directory.
 2. [Mock Data](mock-data/): Generate workspace data or SIEM test logs.
 3. [Alert Ingestion](alert-ingestion/): Learn how Webhook / ELK Index Action writes SIEM alerts into Redis Stream.
-4. [SIEM YAML](siem-yaml/): Learn how to maintain index configuration for Agent / MCP queries.
+4. [SIEM YAML](siem-yaml/): Learn how to maintain index configuration for Agent queries.
 5. [Module Development](module-examples/): Learn how to convert Stream alerts into ASP resources.
 6. [Playbook Development](playbook/): Learn how to write Case-triggered automation tasks.
 7. [Custom Console](custom-console/): Learn how to inspect and validate definitions loaded in the current environment.
 8. [Custom Examples](custom-examples/): Understand how Mock Data, Alert Ingestion, SIEM YAML, Modules, and Playbooks connect through runnable examples.
 
-The [Module Creator](../integrations/agent-skills/skills/asp-module-creator/) and [Playbook Creator](../integrations/agent-skills/skills/asp-playbook-creator/) Agent Skills can assist in generating code drafts.
+The [Module Creator](../integrations/skills/asp-module-creator/) and [Playbook Creator](../integrations/skills/asp-playbook-creator/) Skills can assist in generating code drafts.

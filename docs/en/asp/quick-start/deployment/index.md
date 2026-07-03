@@ -70,7 +70,7 @@ Compose includes:
 
 - `asp-frontend`: Frontend HTTPS entrypoint.
 - `asp-web`: Django HTTP API.
-- `asp-asgi`: ASGI / MCP service.
+- `asp-asgi`: ASGI / WebSocket service.
 - `asp-module-worker`: Module Worker.
 - `asp-case-analysis-worker`: Case Analysis Worker.
 - `asp-playbook-worker`: Playbook Worker.

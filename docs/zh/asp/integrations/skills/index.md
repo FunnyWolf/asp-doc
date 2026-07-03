@@ -1,8 +1,8 @@
-# Agent Skills
+# Skills
 
-ASP Agent Skills 是面向支持 skills 的 Agent 的能力包。它把 ASP 的 Case、Alert、Artifact、SIEM、CMDB、威胁情报、Playbook 和开发辅助能力封装成可复用 skill。
+ASP Skills 是面向支持 skills 的 Agent 的能力包。它把 ASP 的 Case、Alert、Artifact、SIEM、CMDB、威胁情报、Playbook 和开发辅助能力封装成可复用 skill。
 
-新的 skills 运行时以 `asp` 命令为边界：Agent 通过 `asp-cli` 访问 ASP Agent Operations API，并优先使用 `--output json` 获得稳定结构化结果。它不依赖 MCP 环境变量，也不需要旧插件安装流程。
+新的 skills 运行时以 `asp` 命令为边界：Agent 通过 `asp-cli` 访问 ASP Agent Operations API，并优先使用 `--output json` 获得稳定结构化结果。它不需要旧插件安装流程或服务端协议环境变量。
 
 ## 安装
 

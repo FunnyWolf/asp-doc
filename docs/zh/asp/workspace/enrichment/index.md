@@ -15,7 +15,7 @@ Enrichment 列表用于集中查看所有富化记录。列表展示 Enrichment 
 - Enrichment ID：系统生成的可读 ID。
 - Name：富化名称。
 - Type：富化类型，例如 Threat Intelligence、Reputation、CMDB、Identity、History。
-- Provider：数据来源，例如 AlienVaultOTX、Internal CMDB、MCP、Splunk、Elastic。
+- Provider：数据来源，例如 AlienVaultOTX、Internal CMDB、Splunk、Elastic、Manual。
 - UID：外部稳定标识，用于去重。
 - Value：富化值。
 - Desc：摘要。

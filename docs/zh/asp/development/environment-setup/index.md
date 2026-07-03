@@ -11,17 +11,17 @@ ASP 本地开发会涉及三类后端进程：
 | 进程 | 默认端口 | 职责 |
 | --- | --- | --- |
 | WSGI / Django | `8000` | Django REST API，处理 `/api/`。 |
-| ASGI / MCP | `8002` | MCP Server，开发环境建议使用 `8002`，避免和 Redis Stack UI 的 `8001` 冲突。 |
+| ASGI / WebSocket | `8001`（按需，可调整） | 实时事件 WebSocket，处理 `/ws/`。 |
 | Workers | — | 后台任务：Module 消费、Case 分析、Playbook 执行、ELK 轮询。 |
 
 路由关系：
 
 ```text
 /api/*    -> WSGI / Django
-/api/mcp  -> ASGI / MCP
+/ws/*     -> ASGI / WebSocket
 ```
 
-> 生产环境中 ASGI 容器内部仍使用 `8001`。这里的 `8002` 只是本地开发建议端口。
+> 生产环境中 ASGI 容器内部使用 `8001`。本地如果同时启用 Redis Stack UI 并占用 `8001`，可以为 ASGI 选择其他空闲端口，并同步更新 `frontend/vite.config.ts` 的 `/ws` 代理。
 
 ## 2. 启动依赖服务
 
@@ -118,28 +118,22 @@ uv sync
 .venv/bin/gunicorn asp.wsgi:application --bind 0.0.0.0:8000 --reload
 ```
 
-## 6. 启动 MCP / ASGI
+## 6. 启动 ASGI / WebSocket
 
-如果要调试 MCP，单独启动 ASGI：
+只有需要单独调试实时事件 WebSocket 或模拟生产拆分进程时，才需要单独启动 ASGI：
 
 ```bash
-.venv/bin/uvicorn asp.asgi:application --host 0.0.0.0 --port 8002 --reload
+.venv/bin/uvicorn asp.asgi:application --host 0.0.0.0 --port 8001 --reload
 ```
 
 ASGI 路由：
 
 ```text
-/api/mcp  -> FastMCP Server
-/         -> Django fallback
+/ws/*  -> 实时事件 WebSocket
+/      -> Django fallback
 ```
 
-验证 MCP 初始化：
-
-```bash
-curl http://localhost:8002/api/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"1.0"}}}'
-```
-
-> 只有需要调试 MCP 时才必须启动 ASGI。普通前端和 REST API 开发只启动 Django API 即可。
+> 如果 `8001` 已被 Redis Stack UI 占用，改用其他空闲端口，并同步更新前端 `/ws` 代理。
 
 ## 7. 启动 Workers
 
@@ -181,15 +175,16 @@ http://localhost:5173
 
 ```text
 http://localhost:5173/api/*  ->  http://localhost:8000/api/*
+ws://localhost:5173/ws/*     ->  ws://localhost:8001/ws/*
 ```
 
-如果需要在前端调试 MCP，可以在 `vite.config.ts` 增加更具体的 `/api/mcp` 代理，并放在 `/api` 前面：
+如果 ASGI 使用其他端口，需要同步修改 `vite.config.ts`：
 
 ```typescript
 server: {
   proxy: {
-    '/api/mcp': { target: 'http://localhost:8002', changeOrigin: true },
     '/api': { target: 'http://localhost:8000', changeOrigin: true },
+    '/ws': { target: 'ws://localhost:8002', ws: true },
   },
 }
 ```
@@ -203,7 +198,7 @@ server: {
 ```text
 Browser (localhost:5173)
   -> Vite proxy
-    -> /api/mcp  -> ASGI (localhost:8002)  [可选]
+    -> /ws/*     -> ASGI (localhost:8001 或自定义端口)  [按需]
     -> /api/*    -> WSGI / Django (localhost:8000)
 ```
 
@@ -212,7 +207,7 @@ Browser (localhost:5173)
 ```text
 Browser (443)
   -> Nginx
-    -> /api/mcp  -> ASGI (asp-asgi:8001)
+    -> /ws/*     -> ASGI (asp-asgi:8001)
     -> /api/*    -> WSGI / Django (asp-web:8000)
     -> /*        -> Frontend static files
 ```

@@ -30,10 +30,10 @@ export const featuresConfig = [
         kicker: 'Agent ecosystem',
         title: '让 AI Agent 直接进入 SOC 流程',
         titleAccent: 'AI Agent',
-        details: '通过 asp-cli 和 Agent Skills 向支持 skills 的 Agent 暴露 ASP 能力,让 Agent 可以操作 Case、搜索日志、查询威胁情报、编写模块和剧本。',
+        details: '通过 asp-cli 和 Skills 向支持 skills 的 Agent 暴露 ASP 能力,让 Agent 可以操作 Case、搜索日志、查询威胁情报、编写模块和剧本。',
         image: `/hero/zh/img_6.png?v=${Date.now()}`,
-        link: '/zh/asp/integrations/agent-skills/',
-        linkText: '查看 Agent Skills'
+        link: '/zh/asp/integrations/skills/',
+        linkText: '查看 Skills'
     },
     {
         kicker: 'Unified data',

@@ -178,7 +178,7 @@ Splunk Webhook uses `search_name` as the Redis Stream name and writes `result` a
 
 ### Generate the Module with Module Creator
 
-This example does not currently have a built-in Module script. Use the [Module Creator](../../../integrations/agent-skills/skills/asp-module-creator/) Agent Skill to generate one from the SPL output fields.
+This example does not currently have a built-in Module script. Use the [Module Creator](../../../integrations/skills/asp-module-creator/) Skill to generate one from the SPL output fields.
 
 Recommended input for Module generation:
 

@@ -77,7 +77,7 @@ Playbook should not only output temporary text. It is recommended to write resul
 
 ## Reading Comment Attachments
 
-Custom Playbooks run inside the backend process, so they do not need MCP `get_file` to read comment attachments. Use Django ORM to fetch Comments on the target resource, then read any file type with `attachment.file.open("rb")`:
+Custom Playbooks run inside the backend process, so they do not need an external file lookup tool to read comment attachments. Use Django ORM to fetch Comments on the target resource, then read any file type with `attachment.file.open("rb")`:
 
 ```python
 from django.contrib.contenttypes.models import ContentType
@@ -120,4 +120,4 @@ Playbook reads the corresponding file via `self.read_prompt("System")` based on 
 - Write failure reasons to the task record.
 - Write external query results to Enrichment for later audit and reuse.
 - When generating reports or structured judgments, prefer writing them back to Case or Knowledge.
-- Use the [Playbook Creator](../../integrations/agent-skills/skills/asp-playbook-creator/) Skill to help draft Playbooks.
+- Use the [Playbook Creator](../../integrations/skills/asp-playbook-creator/) Skill to help draft Playbooks.

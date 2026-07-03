@@ -17,8 +17,8 @@
 | Audit Log            | 审计日志，记录资源创建、更新、删除，以及变更字段和操作者。                                                               |
 | LLM Provider         | 大模型配置项，包含名称、Base URL、模型、API Key、代理、标签和优先级。                                                  |
 | Runtime              | Agentic 运行配置，目前包含提示词语言和 Stream 长度等参数；默认 Prompt Language 为 `en`，Stream Maxlen 为 `10000`。             |
-| Harness Agent        | 通过插件和 MCP 连接 ASP 能力的 Harness Agent。它可以围绕 Case、Artifact、SIEM 日志、威胁情报、Module 和 Playbook 工作。   |
+| Harness Agent        | 通过 Skills 和 CLI 连接 ASP 能力的 Harness Agent。它可以围绕 Case、Artifact、SIEM 日志、威胁情报、Module 和 Playbook 工作。 |
 | Webhook              | 外部 SIEM 或告警系统接入 ASP 的入口，例如 Splunk / Kibana 告警可通过 Webhook 进入平台。                              |
 | ELK Index Action     | Kibana 先把 action 写入 Elasticsearch 索引，再由 ASP worker 轮询读取并转换为告警的接入方式。                              |
-| SIEM YAML            | 描述 Splunk / ELK 索引、字段和默认聚合字段的 YAML 配置，供 Agent / MCP 理解和查询日志。                                  |
+| SIEM YAML            | 描述 Splunk / ELK 索引、字段和默认聚合字段的 YAML 配置，供 Agent 理解和查询日志。                                              |
 | Personal Center      | 个人中心，当前用户维护个人资料、个人设置、密码和 API Key 的入口。                                                     |
