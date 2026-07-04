@@ -8,7 +8,7 @@ Custom Examples explains how to use the source-tree custom examples. It is not a
 
 | Type | Source path | Focus |
 | --- | --- | --- |
-| [Custom Module Examples](modules/) | `backend/custom/modules/` | How four Module examples convert logs or raw alerts into Cases / Alerts / Artifacts. |
+| [Custom Module Examples](modules/) | `backend/custom/modules/` | How three Module examples convert logs or raw alerts into Cases / Alerts / Artifacts. |
 | [Custom Playbook Examples](playbooks/) | `backend/custom/playbooks/` | How two Playbooks write back Summary or add Enrichment on Cases. |
 
 Common Custom Module flow:
@@ -31,12 +31,6 @@ Case
   -> Summary / Enrichment / Remark
 ```
 
-## Recommended reading order
-
-1. [Custom Module Examples](modules/): See how four Module examples generate Cases from logs or raw alerts.
-2. [Custom Playbook Examples](playbooks/): See how Playbooks write back Summary or add Enrichment after a Case exists.
-3. [Custom Console](../custom-console/): Confirm at runtime whether Modules and Playbooks are loaded successfully.
-
 ## Copying to a Compose deployment
 
 To test these examples in a Compose release package, copy selected files as needed:
@@ -54,3 +48,9 @@ After copying:
 - Run `Refresh / Validate` for Modules / Playbooks / SIEM YAML in [Custom Console](../custom-console/).
 - If new Python dependencies are added, update `custom/requirements.txt` and reinstall dependencies.
 - To consume raw alerts automatically, run the Module Worker and make sure the Redis Stream name matches the Module `STREAM_NAME`.
+
+## Next Steps
+
+- [Custom Module Examples](modules/) — See how three Module examples generate Cases from logs or raw alerts.
+- [Custom Playbook Examples](playbooks/) — See how Playbooks write back Summary or add Enrichment after a Case exists.
+- [Custom Console](../custom-console/) — Confirm at runtime whether Modules and Playbooks are loaded successfully.

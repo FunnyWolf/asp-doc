@@ -55,3 +55,9 @@ Inbox messages can be associated with the following resources:
 - Send system processing results.
 - Conduct lightweight collaboration around security resources.
 - Enter the corresponding resource from @ mentions in Comments to continue processing.
+
+## Next Steps
+
+- [Case](../case/) — See how Comments, @ mentions, and resource collaboration happen in cases.
+- [Personal Center](../personal-center/) — Configure personal notification preferences and API Keys.
+- [Audit Log](../audit-log/) — Distinguish collaboration notifications from resource change audit records.

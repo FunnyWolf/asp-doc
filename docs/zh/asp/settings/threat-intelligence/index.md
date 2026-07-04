@@ -55,3 +55,9 @@ Proxy 支持 `http://`、`https://`、`socks4://`、`socks5://` 开头的代理�
 - 控制 Timeout，避免外部服务影响调查流程。
 - 只在确认 API Key 可用后启用 OTX。
 - 从 Case 执行 Threat Intelligence Enrichment 后，回到 Artifact 的 Enrichments 查看结果。
+
+## 下一步
+
+- [Enrichment](../../workspace/enrichment/) — 查看威胁情报结果如何挂载到 Artifact。
+- [Playbook](../../workspace/playbook/) — 执行 `Threat Intelligence Enrichment` 自动化任务。
+- [Threat Intelligence Skill](../../integrations/skills/asp-threat-intelligence/) — 让 Harness Agent 查询威胁情报。

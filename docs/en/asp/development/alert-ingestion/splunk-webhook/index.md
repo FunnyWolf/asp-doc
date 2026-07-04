@@ -44,8 +44,6 @@ ASP's Splunk Webhook reads these fields:
 
 After the Alert triggers, Splunk sends a request to ASP Webhook. After ASP returns success, the result is written to the Redis Stream named by `search_name`.
 
-![Splunk Webhook trigger](img_2.png)
-
 View written messages in Redis or [Custom Console](../../custom-console/) to confirm that a Module can consume them.
 
 ![Splunk Stream message](img_1.png)
@@ -56,3 +54,9 @@ View written messages in Redis or [Custom Console](../../custom-console/) to con
 - Keep Alert name consistent with the Stream name expected by the backend Module.
 - Output stable correlation fields for the same event type so Correlation UID can be generated later.
 - For complete examples, see [Custom Module Examples](../../custom-examples/modules/).
+
+## Next Steps
+
+- [Module Development](../../module-examples/) — Write a Module that consumes the Splunk Stream.
+- [Custom Console](../../custom-console/) — Check Stream messages and Module loading status.
+- [SIEM YAML](../../siem-yaml/) — Maintain index field descriptions for Splunk log queries.

@@ -90,3 +90,10 @@ Module 应尽量输出或关联：
 - Artifact 尽量拆成可调查的原子实体。
 - raw alert 原文应保存在 Alert 的 `raw_data` 中，未映射但有价值的字段放入 `unmapped`。
 - 可以使用 [Module Creator](../../integrations/skills/asp-module-creator/) Skill 辅助生成 Module 草案。
+
+## 下一步
+
+- [Custom Console](../custom-console/) — 刷新、校验并查看 Module 加载结果。
+- [告警接入](../alert-ingestion/) — 将 SIEM 告警写入 Redis Stream。
+- [Custom Modules](../custom-examples/modules/) — 查看完整 Module 示例。
+- [Playbook 开发](../playbook/) — 编写从 Case 触发的后续自动化任务。

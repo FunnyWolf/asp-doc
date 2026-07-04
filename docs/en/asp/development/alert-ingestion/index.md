@@ -23,7 +23,7 @@ SIEM Rule / Alert
 ## Relationship to other custom development pages
 
 - [Mock Data](../mock-data/): generates SIEM test logs for alert rules.
-- [SIEM YAML](../siem-yaml/): describes log indexes and fields for queries and Agent understanding.
+- [SIEM YAML](../siem-yaml/): describes log indexes and fields for queries and Harness Agent understanding.
 - [Module Development](../module-examples/): consumes Redis Stream raw alerts and creates ASP resources.
 - [Custom Console](../custom-console/): checks whether Modules are loaded, Streams exist, and messages have entered Streams.
 - [Custom Examples](../custom-examples/): shows how Mock SIEM, alert queries, Modules, and Playbooks work together.
@@ -33,3 +33,10 @@ SIEM Rule / Alert
 - If the SIEM can directly reach ASP, prefer Webhook.
 - If Kibana uses Community Edition or cannot directly reach ASP, use ELK Index Action.
 - To validate a full local flow, first generate SIEM logs with [Mock Data](../mock-data/), then configure alert ingestion and Module consumption.
+
+## Next Steps
+
+- [Splunk Webhook](splunk-webhook/) — Configure Splunk Alert to write directly into ASP.
+- [Kibana Webhook](kibana-webhook/) — Configure Kibana Rule to write directly into ASP.
+- [ELK Index Action](elk-index-action/) — Indirectly ingest Kibana alerts through Elasticsearch Action Index.
+- [Module Development](../module-examples/) — Write alert processing logic that consumes Redis Streams.

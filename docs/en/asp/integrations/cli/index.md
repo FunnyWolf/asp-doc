@@ -1,6 +1,6 @@
 # ASP CLI
 
-ASP CLI provides the `asp` command for analysts, automation scripts, and skill-aware agents to access ASP from the command line. It supports authentication, resource queries, comments and files, Playbook execution, SIEM queries, threat intelligence, CMDB lookups, and other common tasks. It is also the stable command boundary used by Skills to call the ASP Agent Operations API.
+ASP CLI provides the `asp` command for analysts, automation scripts, and Harness Agents to access ASP from the command line. It supports authentication, resource queries, comments and files, Playbook execution, SIEM queries, threat intelligence, CMDB lookups, and other common tasks. It is also the stable command boundary used by Skills to call the ASP Agent Operations API.
 
 ## Install
 
@@ -75,4 +75,8 @@ asp case list --output json
 | Threat Intelligence / CMDB | `asp ti query 8.8.8.8 --artifact-type IP`, `asp cmdb lookup IP 10.0.0.5` | Query IOC reputation and asset context. |
 | Knowledge / Enrichment | `asp knowledge search phishing`, `asp enrichment create artifact_000001 --name "TI result" --value malicious` | Search reusable knowledge or write structured enrichment results. |
 
-To let skill-aware agents use these capabilities, continue with [Skills](../skills/).
+## Next Steps
+
+- [Skills](../skills/) — Let Harness Agents use capabilities provided by ASP CLI.
+- [Setup](../skills/asp-setup/) — Check CLI login and basic configuration in the agent environment.
+- [Personal Center](../../workspace/personal-center/) — Create a personal API Key for CLI login.

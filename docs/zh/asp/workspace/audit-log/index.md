@@ -53,3 +53,9 @@ Audit Log 以时间线方式展示。每条记录包含操作类型、操作者�
 - 排查误操作时先查看操作者和 changes。
 - 追踪关联关系变化时关注 linked、unlinked、deleted 事件。
 - 对已删除记录，优先查看 metadata 中的删除标签。
+
+## 下一步
+
+- [Case](../case/) — 查看案件中的 Comments、Timeline 和调查闭环。
+- [Inbox](../inbox/) — 了解协作通知和 @ 提及如何进入站内消息。
+- [用户管理](../../settings/users/) — 管理用户、角色和 API Key。

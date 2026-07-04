@@ -4,7 +4,7 @@ User Management is used for admins to maintain ASP users, roles, authentication 
 
 ## Entry
 
-User Management is located in the `User Management` Tab of System Settings. Only admin can enter system settings and call user management APIs.
+User Management is located in the `User Management` Tab of System Settings. Only admin can enter system settings and manage users.
 
 ![User Management List](img.png)
 
@@ -26,29 +26,26 @@ The current interface can only assign `user` or `viewer` when creating and editi
 
 ## Admin Account
 
-ASP's admin is a Django superuser,需要在后端命令行创建和维护。
+ASP's admin is a Django superuser and must be created and maintained from the backend command line.
 
 Create admin:
 
-```powershell
-cd backend
-.\.venv\Scripts\python.exe manage.py createsuperuser
+```bash
+docker compose exec asp-web python manage.py createsuperuser
 ```
 
 Created admin uses `Platform` method on login page to log in.
 
-If you forget admin username, you can查询现有 superuser：
+If you forget the admin username, you can list existing superusers:
 
-```powershell
-cd backend
-.\.venv\Scripts\python.exe manage.py shell -c "from apps.accounts.models import User; print('\n'.join(User.objects.filter(is_superuser=True).values_list('username', flat=True)))"
+```bash
+docker compose exec asp-web python manage.py shell -c "from apps.accounts.models import User; print('\n'.join(User.objects.filter(is_superuser=True).values_list('username', flat=True)))"
 ```
 
 If you need to reset admin password:
 
-```powershell
-cd backend
-.\.venv\Scripts\python.exe manage.py changepassword <admin-username>
+```bash
+docker compose exec asp-web python manage.py changepassword <admin-username>
 ```
 
 ## Authentication Types
@@ -56,9 +53,9 @@ cd backend
 | Type | Description |
 |------|-------------|
 | Local Password | Log in using platform local password. |
-| LDAP | Log in using LDAP password,前提是 LDAP 已配置并启用。 |
+| LDAP | Log in using LDAP password, after LDAP is configured and enabled. |
 
-When creating Local users, the system generates initial password and displays a copyable account information. LDAP users do not generate local password and use LDAP password when logging in.
+When creating `Local Password` users, the system generates an initial password and displays copyable account information. LDAP users do not generate local passwords and use LDAP passwords when logging in.
 
 ![Create User](img_1.png)
 
@@ -67,7 +64,11 @@ When creating Local users, the system generates initial password and displays a 
 - Create `user` or `viewer` users.
 - Edit email, name, mobile phone, and role.
 - Enable or disable non-admin users.
-- Reset password for Local users.
+- Reset passwords for `Local Password` users.
 - Modify user avatar.
 
-User management API is located at `/api/auth/users/`.
+## Next Steps
+
+- [First Login](../../quick-start/first-login/) — Learn about Platform / LDAP login methods.
+- [LDAP](../ldap/) — Configure enterprise identity sources and LDAP user login.
+- [Personal Center](../../workspace/personal-center/) — Let users maintain profiles, notification preferences, and API Keys.

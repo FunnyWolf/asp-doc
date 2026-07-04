@@ -32,7 +32,7 @@ Prompt Language 支持 `en` 和 `zh`。
 
 Stream Maxlen 用于控制 Splunk / Kibana Webhook 告警写入 Redis Stream 时的保留长度。
 
-它很近似最大长度，用于避免告警 Stream 无限增长。默认值为 `10000`。
+它是近似最大长度，用于避免告警 Stream 无限增长。默认值为 `10000`。
 
 ## 保存与审计
 
@@ -45,3 +45,9 @@ Runtime 配置更新会写入 Audit Log。
 - 中文团队可以把 Prompt Language 设置为 `zh`，让调查和知识提取使用中文提示词。
 - Stream Maxlen 根据告警量调整；告警量越大，保留长度可以适当增大。
 - 修改 Runtime 后，建议从新的 Case 或新的 Webhook 告警开始观察效果。
+
+## 下一步
+
+- [LLM Provider](../llm-provider/) — 配置 Runtime 依赖的大模型连接。
+- [Case](../../workspace/case/) — 查看 Prompt Language 对 AI 调查报告的影响。
+- [Knowledge](../../workspace/knowledge/) — 查看 Knowledge Extraction 的输出效果。

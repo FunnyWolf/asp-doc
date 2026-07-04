@@ -35,13 +35,13 @@ Case assignment notifications are sent only to the new assignee. Unassignment, s
 
 ## Password
 
-Local Password users can change their password in Personal Center. LDAP users log in with LDAP password, so the local password change page is not displayed.
+Platform users can change their password in Personal Center. LDAP users log in with LDAP password, so the local password change page is not displayed.
 
 ![img_2.png](img_2.png)
 
 ## API Keys
 
-API Key is used for external scripts, tools, or Agents to call ASP API. Each user can only manage their own API Key.
+API Key is used for external scripts, tools, or Harness Agents to call ASP API. Each user can only manage their own API Key.
 
 API Key supports:
 
@@ -62,4 +62,10 @@ Authorization: Api-Key <key>
 
 Expired API Keys cannot continue to be used; if a user is disabled, that user's API Keys also cannot pass authentication.
 
-The API Key interface is located at `/api/auth/api-keys/`.
+The API Key endpoint is `/api/auth/api-keys/`.
+
+## Next Steps
+
+- [Inbox](../inbox/) — View in-app messages controlled by notification preferences.
+- [User Management](../../settings/users/) — Let administrators maintain users, roles, and authentication types.
+- [CLI](../../integrations/cli/) — Use API Keys to let external tools access ASP.

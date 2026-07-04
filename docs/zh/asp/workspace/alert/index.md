@@ -58,3 +58,8 @@ Unmapped Data 保存原始告警中未映射到标准字段的数据。它保留
 - 查看 Artifacts 判断涉及哪些实体和 IOC。
 - 查看 Raw Log / Unmapped Data 验证字段映射是否完整。
 
+## 下一步
+
+- [Case](../case/) — 回到案件中完成最终判断、协作讨论和处置决策。
+- [Artifact](../artifact/) — 查看从告警中提取的实体和 IOC。
+- [Enrichment](../enrichment/) — 查看威胁情报、资产、身份和历史上下文等富化结果。

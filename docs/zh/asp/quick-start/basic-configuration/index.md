@@ -31,11 +31,9 @@ Tags 可用于区分 `fast`、`powerful`、`tool_calling`、`structured_output` 
 - Prompt Language：默认 `en`，中文团队可以设置为 `zh`。
 - Stream Maxlen：默认 `10000`，控制 Webhook 告警写入 Redis Stream 时保留的近似最大长度。
 
-## 6. Webhook / ELK Index Action
+## 下一步
 
-选择告警接入方式：
-
-- SIEM 可以直接访问 ASP：使用 [Webhook](../../development/alert-ingestion/)。
-- Kibana 只能写入 Elasticsearch 索引：使用 [ELK Index Action](../../development/alert-ingestion/elk-index-action/)，并启动 `run_elk_action_worker`。
-
-接入后，需要确认对应 [Module](../../development/module-examples/) 的 `STREAM_NAME` 与告警 Stream 名称一致。
+- [Mock 数据](../../development/mock-data/) — 导入示例数据，确认 Case、Alert、Artifact 和基础工作台功能可用。
+- [告警接入](../../development/alert-ingestion/) — 选择 Splunk Webhook、Kibana Webhook 或 ELK Index Action，把真实告警写入 ASP。
+- [Skills](../../integrations/skills/) — 让 Harness Agent 通过 asp-cli 使用 ASP 能力。
+- [重启 & 运维](../operations/) — 了解服务重启、日志查看和定制依赖处理。

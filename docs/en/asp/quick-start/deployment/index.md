@@ -2,7 +2,7 @@
 
 ASP backend is Django, and the frontend is Vite + Ant Design. For single-host private deployment, use the Docker Compose release package.
 
-> The Docker Compose package is intended for single-host deployment, internal testing, and small production environments. It contains deployment templates, initialization scripts, and customization directories. Backend and frontend images are pulled from GHCR.
+> The Docker Compose package is intended for single-host deployment, internal testing, and production environments. It contains deployment templates, initialization scripts, and customization directories. Backend and frontend images are pulled from GHCR.
 
 ## 1. Download the package
 
@@ -14,8 +14,6 @@ curl -fL -O https://github.com/FunnyWolf/agentic-soc-platform/releases/download/
 tar -xzf asp-compose-0.4.1.tar.gz
 cd asp-compose
 ```
-
-> After each release, this version number and download URL should be updated to the current recommended version. For older versions, choose the matching asset from GitHub Releases.
 
 ## 2. Package contents
 
@@ -39,14 +37,7 @@ certs/
 
 ## 3. First initialization
 
-If custom Python dependencies need to be installed, pass `uv pip install` arguments to the initialization script:
-
-```bash
-./scripts/init.sh --index-url https://pypi.org/simple
-docker compose exec asp-web python manage.py createsuperuser
-```
-
-If there are no extra Python dependencies, run:
+For the default deployment, run:
 
 ```bash
 ./scripts/init.sh
@@ -57,11 +48,25 @@ docker compose exec asp-web python manage.py createsuperuser
 
 > If `change-me-*` placeholder passwords still exist in `.env`, initialization aborts to avoid starting services with default passwords.
 
-Use standard proxy variables when needed:
+If `custom/requirements.txt` already contains extra Python dependencies and you need to specify a PyPI index, append `uv pip install` arguments to `init.sh`:
 
 ```bash
-HTTP_PROXY=http://proxy.example:8080 HTTPS_PROXY=http://proxy.example:8080 \
 ./scripts/init.sh --index-url https://pypi.org/simple
+docker compose exec asp-web python manage.py createsuperuser
+```
+
+> `init.sh` runs `asp-custom-deps` only when `custom/requirements.txt` exists and contains non-empty dependencies. Arguments such as `--index-url` are passed only to `uv pip install`; package names still need to be listed in `custom/requirements.txt`.
+
+Proxy configuration depends on the use case:
+
+- GHCR image pulls are handled by Docker. If `docker compose pull` needs a proxy, configure it in Docker Desktop or the Docker daemon first.
+- Python dependency installation from `custom/requirements.txt` runs inside the `asp-custom-deps` container. Pass proxy variables into that container with `-e`, or put them in `.env`.
+
+```bash
+docker compose run --rm \
+  -e HTTP_PROXY=http://proxy.example:8080 \
+  -e HTTPS_PROXY=http://proxy.example:8080 \
+  asp-custom-deps --index-url https://pypi.org/simple
 ```
 
 ## 4. Default services
@@ -71,10 +76,10 @@ Compose includes:
 - `asp-frontend`: Frontend HTTPS entrypoint.
 - `asp-web`: Django HTTP API.
 - `asp-asgi`: ASGI / WebSocket service.
-- `asp-module-worker`: Module Worker.
-- `asp-case-analysis-worker`: Case Analysis Worker.
-- `asp-playbook-worker`: Playbook Worker.
-- `asp-elk-action-worker`: ELK Action Worker.
+- `asp-worker-module`: Module Worker.
+- `asp-worker-case-analysis`: Case Analysis Worker.
+- `asp-worker-playbook`: Playbook Worker.
+- `asp-worker-elk-action`: ELK Action Worker.
 - `postgres`: PostgreSQL.
 - `redis-stack`: Redis Stack.
 - `rustfs`: RustFS / S3-compatible object storage.
@@ -94,14 +99,14 @@ ASP_HTTPS_PORT=443
 - The frontend container always reads `certs/asp.crt` and `certs/asp.key`.
 - If the certificate files do not exist, `asp-frontend` automatically generates a self-signed certificate on first startup.
 
-The certificate name uses `ASP_PUBLIC_HOSTNAME` from `.env`. Add extra domains or IPs with `ASP_CERT_EXTRA_SAN`:
+For production, prepare certificates issued by an enterprise CA or public CA before startup and place them under the deployment directory:
 
 ```text
-ASP_PUBLIC_HOSTNAME=asp.example.com
-ASP_CERT_EXTRA_SAN=DNS:asp.internal,IP:10.0.0.10
+certs/asp.crt
+certs/asp.key
 ```
 
-> Self-signed certificates trigger browser security warnings and are best suited for initialization or internal testing. For production, replace them with certificates issued by an enterprise CA or public CA.
+If formal certificates are not available yet, the automatically generated self-signed certificate can be used for initialization or internal testing. Browser security warnings are expected; do not use self-signed certificates long term in production.
 
 After replacing certificates, restart the frontend container:
 
@@ -117,8 +122,6 @@ docker compose restart asp-frontend
 | --- | --- | --- |
 | Redis Stack UI | `http://<server>:8001` | Redis management UI. |
 | RustFS Console | `http://<server>:9001` | RustFS web console. |
-
-RustFS S3 API is not exposed to the host by default. It is only used internally by ASP backend containers.
 
 Configure ports and bind addresses in `.env`:
 
@@ -144,7 +147,12 @@ The package uses `custom/` for user customizations:
 | `custom/requirements.txt` | Extra Python packages required by Modules / Playbooks. |
 
 - After changing scripts or YAML files, use `Refresh / Validate` in the corresponding [Custom Console](../../development/custom-console/) tab.
-- After changing Python dependencies or shared helper modules, rerun `asp-custom-deps` and restart related containers.
+- After changing Python dependencies or shared helper modules, rerun `asp-custom-deps` and restart related containers:
+
+```bash
+docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
+docker compose restart asp-web asp-worker-module asp-worker-playbook
+```
 
 ## 8. Logs
 
@@ -160,3 +168,10 @@ logs/elk-action-worker.log
 ```
 
 Container stdout and stderr are still available through `docker compose logs`.
+
+## Next Steps
+
+- [First Login](../first-login/) — Log in and prepare the administrator account.
+- [Basic Configuration](../basic-configuration/) — Configure LLM, SIEM, Threat Intelligence, and LDAP.
+- [Mock Data](../../development/mock-data/) — Import sample data to quickly experience Case, Alert, and Artifact.
+- [Alert Ingestion](../../development/alert-ingestion/) — Learn how Splunk, Kibana, and ELK Index Action ingest alerts.

@@ -1,6 +1,6 @@
 # Skills
 
-ASP Skills 是面向支持 skills 的 Agent 的能力包。它把 ASP 的 Case、Alert、Artifact、SIEM、CMDB、威胁情报、Playbook 和开发辅助能力封装成可复用 skill。
+ASP Skills 是面向 Harness Agent 的能力包。它把 ASP 的 Case、Alert、Artifact、SIEM、CMDB、威胁情报、Playbook 和开发辅助能力封装成可复用 skill。
 
 新的 skills 运行时以 `asp` 命令为边界：Agent 通过 `asp-cli` 访问 ASP Agent Operations API，并优先使用 `--output json` 获得稳定结构化结果。它不需要旧插件安装流程或服务端协议环境变量。
 
@@ -36,3 +36,10 @@ npx skills@latest add FunnyWolf/asp-marketplace
 - 创建、更新、上传、评论、富化或执行 playbook 等写操作，需要用户明确授权。
 - 自动化和调查场景优先使用 JSON 输出，例如 `asp case list --output json`。
 - 不要把 API Key 写入 skill 文件、仓库文件或提示词中。
+
+## 下一步
+
+- [Setup](asp-setup/) — 检查 Agent 环境中的 CLI 登录和基础配置。
+- [Case](asp-case/) — 让 Harness Agent 查询和更新 Case。
+- [SIEM Search](asp-siem-search/) — 让 Harness Agent 查询 Splunk / ELK 日志。
+- [Module Creator](asp-module-creator/) — 辅助编写自定义 Module。

@@ -33,3 +33,9 @@ Severity, Confidence, Impact, Priority, and Risk Level currently share the same 
 | Low | cyan |
 | Info / Informational | blue |
 | Unknown / Other | default |
+
+## Next Steps
+
+- [Case](../../workspace/case/) — See how tags such as Severity, Confidence, Impact, and Priority are used in cases.
+- [Alert](../../workspace/alert/) — See alert risk levels and source field tags.
+- [LLM Provider](../llm-provider/) — See how model capability Tags participate in runtime selection.

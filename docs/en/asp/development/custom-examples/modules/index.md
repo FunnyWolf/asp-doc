@@ -1,6 +1,6 @@
 # Custom Module Examples
 
-This page introduces four custom Module examples. They show how external logs or raw alerts become ASP [Cases](../../../workspace/case/), Alerts, and Artifacts.
+This page introduces three built-in custom Module examples and one detection example that can be generated with Module Creator. They show how external logs or raw alerts become ASP [Cases](../../../workspace/case/), Alerts, and Artifacts.
 
 > For testing, use [Mock Data](../../mock-data/) or raw alert samples under `backend/custom/data/modules/`. In production, the source is usually real SIEM / EDR / mail-system logs. This page does not focus on how logs are generated; it focuses on how alert rules, alert ingestion, and Module scripts connect.
 
@@ -201,7 +201,7 @@ Then run `Refresh / Validate` in [Custom Console](../../custom-console/) → `Mo
 1. Place Module files in `custom/modules/`.
 2. Run `Refresh / Validate` in [Custom Console](../../custom-console/).
 3. Confirm the Module list contains the expected `STREAM_NAME`.
-4. Start the Module Worker:
+4. Confirm that the Module Worker is running; in source development, you can start it manually:
 
 ```bash
 python manage.py run_agentic_module_worker
@@ -210,10 +210,10 @@ python manage.py run_agentic_module_worker
 5. Write raw alerts through alert ingestion or a test script.
 6. Check generated results in [Case](../../../workspace/case/).
 
-## Related documentation
+## Next Steps
 
-- [Mock Data](../../mock-data/)
-- [Alert Ingestion](../../alert-ingestion/)
-- [Module Development](../../module-examples/)
-- [Custom Console](../../custom-console/)
-- [Custom Playbook Examples](../playbooks/)
+- [Mock Data](../../mock-data/) — Generate SIEM test logs or workspace sample data.
+- [Alert Ingestion](../../alert-ingestion/) — Write Splunk, Kibana, or ELK Index Action alerts into Redis Stream.
+- [Module Development](../../module-examples/) — Learn Module script structure and design recommendations.
+- [Custom Console](../../custom-console/) — Validate Module loading status and Stream messages.
+- [Custom Playbook Examples](../playbooks/) — See automation examples after Cases are generated.

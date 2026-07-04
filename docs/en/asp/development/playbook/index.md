@@ -121,3 +121,10 @@ Playbook reads the corresponding file via `self.read_prompt("System")` based on 
 - Write external query results to Enrichment for later audit and reuse.
 - When generating reports or structured judgments, prefer writing them back to Case or Knowledge.
 - Use the [Playbook Creator](../../integrations/skills/asp-playbook-creator/) Skill to help draft Playbooks.
+
+## Next Steps
+
+- [Custom Console](../custom-console/) — Refresh, validate, and inspect Playbook loading results.
+- [Custom Playbooks](../custom-examples/playbooks/) — View complete Playbook examples.
+- [Playbook](../../workspace/playbook/) — View Playbook run records and execution results.
+- [Module Development](../module-examples/) — Write upstream alert processing logic.

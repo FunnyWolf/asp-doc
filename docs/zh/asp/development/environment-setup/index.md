@@ -120,7 +120,7 @@ uv sync
 
 ## 6. 启动 ASGI / WebSocket
 
-只有需要单独调试实时事件 WebSocket 或模拟生产拆分进程时，才需要单独启动 ASGI：
+ASGI / WebSocket 进程用于提供实时事件 WebSocket：
 
 ```bash
 .venv/bin/uvicorn asp.asgi:application --host 0.0.0.0 --port 8001 --reload
@@ -242,3 +242,10 @@ export PYTHONPATH="$(pwd)/.custom-packages:$(pwd)/custom"
 ```
 
 > 修改脚本或 YAML 后，可以在 ASP 前端的 [Custom Console](../custom-console/) 中执行 `Refresh / Validate`。
+
+## 下一步
+
+- [Mock 数据](../mock-data/) — 生成工作台数据或 SIEM 测试日志。
+- [Custom Console](../custom-console/) — 刷新并校验本地加载的定制定义。
+- [Module 开发](../module-examples/) — 编写自定义告警处理 Module。
+- [Playbook 开发](../playbook/) — 编写从 Case 触发的自动化任务。

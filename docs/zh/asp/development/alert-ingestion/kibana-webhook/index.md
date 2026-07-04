@@ -66,8 +66,6 @@ ASP 当前 Kibana Webhook 需要以下 JSON 结构：
 
 Rule 触发后，Kibana 会向 ASP Webhook 发送请求。ASP 会提取每个 hit 的 `_source`，写入以 `rule.name` 命名的 Redis Stream。
 
-![Kibana Webhook 触发](img_13.png)
-
 可以在 Redis 或 [Custom Console](../../custom-console/) 中查看写入的消息，确认后续 Module 能够消费。
 
 ![Kibana Stream 消息](img_14.png)
@@ -79,3 +77,9 @@ Rule 触发后，Kibana 会向 ASP Webhook 发送请求。ASP 会提取每个 hi
 - 保持 Rule 名称与后端 Module 期望消费的 Stream 名称一致。
 - 保留 `_source` 中用于 Case、Alert、Artifact 映射的关键字段。
 - 需要完整示例时，参考 [Custom Module 示例](../../custom-examples/modules/)。
+
+## 下一步
+
+- [ELK Index Action](../elk-index-action/) — 在 Kibana 不能直接 POST 到 ASP 时使用间接接入方式。
+- [Module 开发](../../module-examples/) — 编写消费 Kibana Stream 的 Module。
+- [Custom Console](../../custom-console/) — 检查 Stream 消息和 Module 加载状态。

@@ -8,14 +8,14 @@ The main extension points currently open for user custom development are Alert I
 
 - Developers who need to ingest new SIEM Rule alerts into ASP.
 - Developers who need to orchestrate automated investigation, enrichment, or response actions for Case.
-- Developers who need to supplement SIEM index field descriptions for Agent queries.
+- Developers who need to supplement SIEM index field descriptions for Harness Agent queries.
 
 ## Extension Points
 
 | Extension Point | Location | Purpose |
 | --- | --- | --- |
 | Alert Ingestion | Webhook / ELK Index Action | Writes SIEM alerts into Redis Stream as Module input. |
-| SIEM YAML | `custom\data\siem\*.yaml` | Describes Splunk / ELK indexes, fields, and default aggregation fields for Agent queries. |
+| SIEM YAML | `custom\data\siem\*.yaml` | Describes Splunk / ELK indexes, fields, and default aggregation fields for Harness Agent queries. |
 | Module | `custom\modules\*.py` | Consumes raw alerts from Redis Stream, generates Case / Alert / Artifact. |
 | Playbook | `custom\playbooks\*.py` / `backend\playbooks\*.py` | Triggers user-initiated automation tasks from Case. |
 
@@ -32,7 +32,7 @@ Mock Data / SIEM Rule
   → Playbook / Enrichment / Knowledge
 ```
 
-Alert Ingestion writes SIEM detections into Streams; Module reduces noise and standardizes raw alerts so analysts can work around Cases; Playbook advances investigation, enrichment, knowledge extraction, or other automation on Cases; SIEM YAML enables Agents to understand and query external logs.
+Alert Ingestion writes SIEM detections into Streams; Module reduces noise and standardizes raw alerts so analysts can work around Cases; Playbook advances investigation, enrichment, knowledge extraction, or other automation on Cases; SIEM YAML enables Harness Agents to understand and query external logs.
 
 ## Refresh and Dependencies
 
@@ -61,15 +61,16 @@ The backend currently includes the following Playbook examples:
 - `threat_intelligence_enrichment.py`
 - `cmdb_enrichment.py`
 
-## Recommended Reading Order
+## Next Steps
 
-1. [Environment Setup](environment-setup/): Prepare source development environment and custom directory.
-2. [Mock Data](mock-data/): Generate workspace data or SIEM test logs.
-3. [Alert Ingestion](alert-ingestion/): Learn how Webhook / ELK Index Action writes SIEM alerts into Redis Stream.
-4. [SIEM YAML](siem-yaml/): Learn how to maintain index configuration for Agent queries.
-5. [Module Development](module-examples/): Learn how to convert Stream alerts into ASP resources.
-6. [Playbook Development](playbook/): Learn how to write Case-triggered automation tasks.
-7. [Custom Console](custom-console/): Learn how to inspect and validate definitions loaded in the current environment.
-8. [Custom Examples](custom-examples/): Understand how Mock Data, Alert Ingestion, SIEM YAML, Modules, and Playbooks connect through runnable examples.
+Read in this order:
 
-The [Module Creator](../integrations/skills/asp-module-creator/) and [Playbook Creator](../integrations/skills/asp-playbook-creator/) Skills can assist in generating code drafts.
+- [Environment Setup](environment-setup/) — Prepare the source development environment and custom directory.
+- [Mock Data](mock-data/) — Generate workspace data or SIEM test logs.
+- [Alert Ingestion](alert-ingestion/) — Learn how Webhook / ELK Index Action writes SIEM alerts into Redis Stream.
+- [SIEM YAML](siem-yaml/) — Learn how to maintain index configuration for Harness Agent queries.
+- [Module Development](module-examples/) — Learn how to convert Stream alerts into ASP resources.
+- [Playbook Development](playbook/) — Learn how to write Case-triggered automation tasks.
+- [Custom Console](custom-console/) — Learn how to inspect and validate definitions loaded in the current environment.
+- [Custom Examples](custom-examples/) — Understand how Mock Data, Alert Ingestion, SIEM YAML, Modules, and Playbooks connect through runnable examples.
+- [Module Creator](../integrations/skills/asp-module-creator/) / [Playbook Creator](../integrations/skills/asp-playbook-creator/) — Let Harness Agents help generate code drafts.

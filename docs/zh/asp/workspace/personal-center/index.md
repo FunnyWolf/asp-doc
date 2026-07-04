@@ -35,7 +35,7 @@ Case 分配通知只会发送给新的负责人。取消分配、重复保存同
 
 ## Password
 
-Local Password 用户可以在个人中心修改自己的密码。LDAP 用户使用 LDAP 密码登录，因此不会显示本地密码修改页。
+Platform 用户可以在个人中心修改自己的密码。LDAP 用户使用 LDAP 密码登录，因此不会显示本地密码修改页。
 
 ![img_2.png](img_2.png)
 
@@ -63,3 +63,9 @@ Authorization: Api-Key <key>
 过期的 API Key 不能继续使用；如果用户被禁用，该用户的 API Key 也不能通过认证。
 
 API Key 接口位于 `/api/auth/api-keys/`。
+
+## 下一步
+
+- [Inbox](../inbox/) — 查看通知偏好对应的站内消息。
+- [用户管理](../../settings/users/) — 由管理员维护用户、角色和认证类型。
+- [CLI](../../integrations/cli/) — 使用 API Key 让外部工具访问 ASP。

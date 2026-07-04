@@ -72,3 +72,9 @@ Tags 至少需要填写一个。前端提供常用标签，但也可以按实际
 - 用 Priority 控制默认模型选择顺序，数字越小越优先。
 - 用 Tags 区分快速模型、强推理模型、工具调用模型和结构化输出模型。
 - 保存后先执行 Test，确认 Base URL、Model、API Key 和 Proxy 配置正确。
+
+## 下一步
+
+- [Runtime](../runtime/) — 配置 Prompt Language 和运行时参数。
+- [Case](../../workspace/case/) — 查看 LLM Provider 如何支撑案件调查报告。
+- [Knowledge](../../workspace/knowledge/) — 查看结构化输出如何用于知识提取。

@@ -14,7 +14,7 @@ LDAP settings are located in the `LDAP` Tab of System Settings.
 |-------|-------------|
 | Enabled | Whether to enable LDAP login. |
 | Server URI | LDAP server address, must start with `ldap://` or `ldaps://`. |
-| Domain | Used in direct bind mode to拼接 `username@domain`。 |
+| Domain | Used in direct bind mode to build `username@domain`. |
 | Bind DN | Optional service account DN for searching users first. |
 | Bind Password | Password for Bind DN. |
 | User Search Base DN | Starting DN for user search. |
@@ -33,7 +33,44 @@ Windows Active Directory typically uses search bind mode:
 | User Search Base DN | `DC=example,DC=com` or `OU=Users,DC=example,DC=com` |
 | User Login Attr | `sAMAccountName` |
 
-If you希望用户用 UPN 登录，也可以把 `User Login Attr` 设置为 `userPrincipalName`，并要求用户在登录页输入完整 UPN，例如 `alice@example.com`。
+If you want users to log in with UPN, set `User Login Attr` to `userPrincipalName` and require users to enter the full UPN on the login page, such as `alice@example.com`.
+
+## Confirm Configuration on a Domain-Joined Windows Host
+
+If the current Windows host has already joined the domain, first use local PowerShell to confirm the domain name, domain controller, and port connectivity:
+
+```powershell
+$domain = $env:USERDNSDOMAIN
+$domain
+nltest /dsgetdc:$domain
+```
+
+The `DC` or `Address` value in `nltest` output can be used to identify the domain controller. Then check LDAP / LDAPS ports:
+
+```powershell
+Test-NetConnection <domain-controller-host> -Port 636
+Test-NetConnection <domain-controller-host> -Port 389
+```
+
+If port 636 is available, prefer `ldaps://<domain-controller-host>:636`; otherwise use `ldap://<domain-controller-host>:389`.
+
+| ASP field | How to confirm |
+|-----------|----------------|
+| Server URI | Use `nltest /dsgetdc:$domain` to find the domain controller, then choose `ldaps://<host>:636` or `ldap://<host>:389` based on the port. |
+| Domain | Usually use `$env:USERDNSDOMAIN`, for example `example.com`. |
+| Bind DN | Prefer a dedicated service account UPN such as `svc_asp@example.com`; a full DN also works. |
+| Bind Password | Service account password. It cannot be read from local commands and must be provided or reset by an AD administrator. |
+| User Search Base DN | Usually derived from the domain name, for example `example.com` becomes `DC=example,DC=com`; you can narrow it to the OU where users actually live. |
+| User Login Attr | Windows AD usually uses `sAMAccountName`; use `userPrincipalName` if users should enter full UPNs. |
+
+If the RSAT Active Directory module is installed, you can further confirm DNs:
+
+```powershell
+Import-Module ActiveDirectory
+Get-ADDomain | Select-Object DNSRoot, DistinguishedName, PDCEmulator
+Get-ADUser svc_asp -Properties UserPrincipalName, DistinguishedName |
+  Select-Object SamAccountName, UserPrincipalName, DistinguishedName
+```
 
 ## Authentication Mode
 
@@ -58,17 +95,23 @@ When Test Username / Test Password are not filled in, Test only verifies whether
 
 ![LDAP Login](img_2.png)
 
-LDAP login does not automatically create ASP users, nor does it automatically assign roles. Local users cannot log in using LDAP method, and LDAP users cannot log in using local password method.
+LDAP login does not automatically create ASP users, nor does it automatically assign roles. `Local Password` users cannot log in with LDAP, and LDAP users cannot log in with `Platform`.
 
 ## Security and Audit
 
-Bind Password is hidden by default. Saving configuration, testing connection, and revealing Bind Password are all written to Audit Log; password fields in audit records only记录是否 changed 或 reveal，不写入明文。
+Bind Password is hidden by default. Saving configuration, testing connection, and revealing Bind Password are all written to Audit Log; password fields in audit records only record whether a value changed or was revealed, not plaintext secrets.
 
-After saving configuration, the backend will刷新 LDAP runtime cache，后续登录使用最新配置。
+After saving configuration, the backend refreshes the LDAP runtime cache so later logins use the latest settings.
 
 ## Usage Recommendations
 
-- Production environment优先使用 `ldaps://`。
+- Prefer `ldaps://` in production environments.
 - Windows AD typically uses `sAMAccountName` as User Login Attr.
 - Control User Search Base DN to the actual user's OU or domain scope.
 - First use Test Username / Test Password to verify real user login before opening to users.
+
+## Next Steps
+
+- [User Management](../users/) — Create ASP users with Authentication Type set to LDAP.
+- [First Login](../../quick-start/first-login/) — Review Platform / LDAP login methods.
+- [Personal Center](../../workspace/personal-center/) — Understand password-change differences between LDAP and Platform users.

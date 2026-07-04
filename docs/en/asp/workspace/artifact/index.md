@@ -52,3 +52,9 @@ These enrichment results can help analysts determine whether an entity is malici
 - Trace back entity source alerts and external context from Alerts and Enrichments.
 - Prioritize supplementing asset or threat intelligence context for key entities such as hosts, accounts, IPs, and file hashes.
 - Try to target specific Artifact for response actions, rather than just staying at the alert description level.
+
+## Next Steps
+
+- [Enrichment](../enrichment/) — View threat intelligence, asset, identity, and historical context for Artifacts.
+- [Alert](../alert/) — Return to the source alert to verify detection rules, raw logs, and field mapping.
+- [Case](../case/) — Bring entity judgments back to the case for final analysis and response decisions.

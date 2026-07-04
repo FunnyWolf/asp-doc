@@ -53,3 +53,9 @@ The Enrichment detail page supports editing UID, Value, and Description, suitabl
 - Attach asset, identity, CMDB, or history context to related Case, Alert, or Artifact.
 - Save SIEM query results, manual judgments, and structured investigation findings as Enrichment, rather than leaving them only in temporary conversations or notes.
 - Use UID to save external system stable identifiers for deduplication and source tracing.
+
+## Next Steps
+
+- [Artifact](../artifact/) — See how enrichment results are used around entities and IOCs.
+- [Case](../case/) — Return to the case and use enrichment context for analysis.
+- [Threat Intelligence](../../settings/threat-intelligence/) — Configure threat intelligence sources such as AlienVault OTX.

@@ -32,3 +32,9 @@ Severity、Confidence、Impact、Priority 和 Risk Level 当前使用统一的�
 | Low | cyan |
 | Info / Informational | blue |
 | Unknown / Other | default |
+
+## 下一步
+
+- [Case](../../workspace/case/) — 查看 Severity、Confidence、Impact、Priority 等标签在案件中的使用方式。
+- [Alert](../../workspace/alert/) — 查看告警风险等级和来源字段标签。
+- [LLM Provider](../llm-provider/) — 查看模型能力 Tags 如何参与运行时选择。

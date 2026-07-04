@@ -10,9 +10,9 @@ export const featuresConfig = [
     },
     {
         kicker: 'AI investigation',
-        title: 'Generate investigation drafts in seconds',
-        titleAccent: 'investigation drafts',
-        details: 'ASP gathers alerts, entities, logs, and enrichment results around a case, then drafts severity, confidence, impact, priority, verdicts, attack chains, and remediation guidance for analyst review.',
+        title: 'Generate investigation reports with AI',
+        titleAccent: 'investigation reports',
+        details: 'ASP gathers alerts, entities, logs, and enrichment results around a case, then outputs severity, confidence, impact, priority, verdicts, attack chains, and remediation guidance as a reviewable investigation report.',
         image: `/hero/en/img_2.png?v=${Date.now()}`,
         link: '/asp/workspace/case/',
         linkText: 'Learn about investigations'
@@ -28,9 +28,9 @@ export const featuresConfig = [
     },
     {
         kicker: 'Agent ecosystem',
-        title: 'Bring AI agents directly into SOC workflows',
-        titleAccent: 'AI agents',
-        details: 'Expose ASP capabilities to skill-aware agents through asp-cli and Skills so agents can operate cases, search logs, query threat intelligence, and write modules or playbooks.',
+        title: 'Bring Harness Agents into SOC workflows',
+        titleAccent: 'Harness Agents',
+        details: 'Expose ASP capabilities to Harness Agents through asp-cli and Skills so Harness Agents can operate cases, search logs, query threat intelligence, and write modules or playbooks.',
         image: `/hero/en/img_6.png?v=${Date.now()}`,
         link: '/asp/integrations/skills/',
         linkText: 'See Skills'
@@ -39,7 +39,7 @@ export const featuresConfig = [
         kicker: 'Unified data',
         title: 'Use one investigation entry point for multiple SIEMs',
         titleAccent: 'multiple SIEMs',
-        details: 'Manage Splunk, ELK, and index actions through YAML configuration. Analysts, LLMs, and agents use one search interface without caring about backend query differences.',
+        details: 'Manage Splunk, ELK, and index actions through YAML configuration. Analysts, LLMs, and Harness Agents use one search interface without caring about backend query differences.',
         image: `/hero/en/img_4.png?v=${Date.now()}`,
         link: '/asp/development/siem-yaml/',
         linkText: 'Learn SIEM YAML'

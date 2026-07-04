@@ -28,7 +28,7 @@ Case-sourced Knowledge must be associated with a Case; Manual-sourced Knowledge 
 - Body: Body, supports Markdown.
 - Source: Source.
 - Tags: Tags.
-- Expires At: Expiration time, empty means long-term valid; after expiration, it no longer participates in knowledge search and AI Agent retrieval.
+- Expires At: Expiration time, empty means long-term valid; after expiration, it no longer participates in knowledge search and Harness Agent retrieval.
 
 ## Basic
 
@@ -60,3 +60,9 @@ If the Case has no verdict, the Playbook skips extraction to avoid accumulating 
 - Use Tags to categorize by attack type, business system, data source, or response action.
 - Set Expires At for short-term valid intelligence or temporary disposition experience.
 - Reference similar experience in subsequent investigations.
+
+## Next Steps
+
+- [Case](../case/) — See how Knowledge is extracted from confirmed case context.
+- [Playbook](../playbook/) — Learn about automation task records such as `Knowledge Extraction`.
+- [Tags](../../settings/tags/) — Maintain tags used for knowledge categorization and retrieval.

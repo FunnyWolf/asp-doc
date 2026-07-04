@@ -86,7 +86,14 @@ Module should output or associate as much useful context as possible:
 
 - Keep `STREAM_NAME` consistent with SIEM Rule / Redis Stream name.
 - Do not use random fields as aggregation keys, such as request id, session id, exact timestamps.
-- One Case should represent one investigatable, disponsable security incident, not a single log.
+- One Case should represent one investigatable, actionable security incident, not a single log.
 - Split Artifacts into investigable atomic entities where possible.
 - Store the original raw alert in Alert `raw_data`, and put valuable unmapped fields into `unmapped`.
 - Use the [Module Creator](../../integrations/skills/asp-module-creator/) Skill to help draft Modules.
+
+## Next Steps
+
+- [Custom Console](../custom-console/) — Refresh, validate, and inspect Module loading results.
+- [Alert Ingestion](../alert-ingestion/) — Write SIEM alerts into Redis Stream.
+- [Custom Modules](../custom-examples/modules/) — View complete Module examples.
+- [Playbook Development](../playbook/) — Write downstream automation tasks triggered from Cases.

@@ -61,3 +61,9 @@ Case 来源的 Knowledge 会显示来源 Case，点击后可以回到对应 Case
 - 使用 Tags 对攻击类型、业务系统、数据源或响应动作分类。
 - 为短期有效的情报或临时处置经验设置 Expires At。
 - 在后续调查中参考相似经验。
+
+## 下一步
+
+- [Case](../case/) — 查看 Knowledge 如何从已确认的案件上下文中提取。
+- [Playbook](../playbook/) — 了解 `Knowledge Extraction` 等自动化任务的执行记录。
+- [Tags](../../settings/tags/) — 维护知识分类和检索所需的标签。

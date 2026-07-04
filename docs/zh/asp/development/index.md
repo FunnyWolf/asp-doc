@@ -8,14 +8,14 @@
 
 - 需要把新的 SIEM Rule 告警接入 ASP 的开发者。
 - 需要为 Case 编排自动化调查、富化或处置动作的开发者。
-- 需要为 Agent 查询补充 SIEM 索引字段说明的开发者。
+- 需要为 Harness Agent 查询补充 SIEM 索引字段说明的开发者。
 
 ## 扩展点
 
 | 扩展点 | 位置 | 用途 |
 | --- | --- | --- |
 | 告警接入 | Webhook / ELK Index Action | 将 SIEM 告警写入 Redis Stream，作为 Module 的输入。 |
-| SIEM YAML | `custom\data\siem\*.yaml` | 描述 Splunk / ELK 索引、字段和默认聚合字段，供 Agent 查询使用。 |
+| SIEM YAML | `custom\data\siem\*.yaml` | 描述 Splunk / ELK 索引、字段和默认聚合字段，供 Harness Agent 查询使用。 |
 | Module | `custom\modules\*.py` | 消费 Redis Stream 中的原始告警，生成 Case / Alert / Artifact。 |
 | Playbook | `custom\playbooks\*.py` / `backend\playbooks\*.py` | 从 Case 触发用户主动执行的自动化任务。 |
 
@@ -32,7 +32,7 @@ Mock Data / SIEM Rule
   → Playbook / Enrichment / Knowledge
 ```
 
-告警接入负责把 SIEM 侧的检测结果写入 Stream；Module 负责把原始告警降噪和标准化，让分析师围绕 Case 工作；Playbook 负责在 Case 上推进调查、富化、知识提取或其他自动化动作；SIEM YAML 让 Agent 能理解和查询外部日志。
+告警接入负责把 SIEM 侧的检测结果写入 Stream；Module 负责把原始告警降噪和标准化，让分析师围绕 Case 工作；Playbook 负责在 Case 上推进调查、富化、知识提取或其他自动化动作；SIEM YAML 让 Harness Agent 能理解和查询外部日志。
 
 ## 刷新与依赖
 
@@ -61,15 +61,16 @@ docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
 - `threat_intelligence_enrichment.py`
 - `cmdb_enrichment.py`
 
-## 推荐阅读顺序
+## 下一步
 
-1. [开发环境搭建](environment-setup/)：准备源码开发环境和 custom 目录。
-2. [Mock 数据](mock-data/)：生成工作台数据或 SIEM 测试日志。
-3. [告警接入](alert-ingestion/)：了解如何通过 Webhook / ELK Index Action 将 SIEM 告警写入 Redis Stream。
-4. [SIEM YAML](siem-yaml/)：了解如何为 Agent 查询维护索引配置。
-5. [Module 开发](module-examples/)：了解如何把 Stream 告警转换为 ASP 资源。
-6. [Playbook 开发](playbook/)：了解如何编写 Case 触发的自动化任务。
-7. [Custom Console](custom-console/)：了解如何查看和校验当前环境加载的定制定义。
-8. [Custom Examples](custom-examples/)：通过一套组合示例理解 Mock 数据、告警接入、SIEM YAML、Module 和 Playbook 的联动关系。
+建议按以下顺序阅读：
 
-Skills 中的 [Module Creator](../integrations/skills/asp-module-creator/) 和 [Playbook Creator](../integrations/skills/asp-playbook-creator/) 可以辅助生成代码草案。
+- [开发环境搭建](environment-setup/) — 准备源码开发环境和 custom 目录。
+- [Mock 数据](mock-data/) — 生成工作台数据或 SIEM 测试日志。
+- [告警接入](alert-ingestion/) — 了解如何通过 Webhook / ELK Index Action 将 SIEM 告警写入 Redis Stream。
+- [SIEM YAML](siem-yaml/) — 了解如何为 Harness Agent 查询维护索引配置。
+- [Module 开发](module-examples/) — 了解如何把 Stream 告警转换为 ASP 资源。
+- [Playbook 开发](playbook/) — 了解如何编写 Case 触发的自动化任务。
+- [Custom Console](custom-console/) — 了解如何查看和校验当前环境加载的定制定义。
+- [Custom Examples](custom-examples/) — 通过一套组合示例理解 Mock 数据、告警接入、SIEM YAML、Module 和 Playbook 的联动关系。
+- [Module Creator](../integrations/skills/asp-module-creator/) / [Playbook Creator](../integrations/skills/asp-playbook-creator/) — 让 Harness Agent 辅助生成代码草案。

@@ -52,3 +52,9 @@ Only replace package files when the release notes explicitly require Docker Comp
 After replacing them, return to step 2, update image versions in `.env`, and run the upgrade.
 
 > In production, keep using the same `asp-compose/` directory. The default Compose project name comes from the directory name; changing directories can change Docker named volume names and make existing data appear missing.
+
+## Next Steps
+
+- [Restart & Operations](../operations/) — Check service status, logs, and common restart commands after upgrading.
+- [Dashboard](../../workspace/dashboard/) — Open the workspace and review the security operations overview.
+- [Case](../../workspace/case/) — Learn how analysts review evidence and drive response around Cases.

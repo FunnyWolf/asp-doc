@@ -4,7 +4,7 @@
 
 ## 入口
 
-用户管理位于 System Settings 的 `User Management` Tab。只有 admin 可以进入系统设置并调用用户管理接口。
+用户管理位于 System Settings 的 `User Management` Tab。只有 admin 可以进入系统设置并管理用户。
 
 ![用户管理列表](img.png)
 
@@ -30,25 +30,22 @@ ASP 的管理员是 Django superuser，需要在后端命令行创建和维护�
 
 创建管理员：
 
-```powershell
-cd backend
-.\.venv\Scripts\python.exe manage.py createsuperuser
+```bash
+docker compose exec asp-web python manage.py createsuperuser
 ```
 
 创建出的管理员使用登录页的 `Platform` 方式登录。
 
 如果忘记管理员用户名，可以查询现有 superuser：
 
-```powershell
-cd backend
-.\.venv\Scripts\python.exe manage.py shell -c "from apps.accounts.models import User; print('\n'.join(User.objects.filter(is_superuser=True).values_list('username', flat=True)))"
+```bash
+docker compose exec asp-web python manage.py shell -c "from apps.accounts.models import User; print('\n'.join(User.objects.filter(is_superuser=True).values_list('username', flat=True)))"
 ```
 
 如果需要重置管理员密码：
 
-```powershell
-cd backend
-.\.venv\Scripts\python.exe manage.py changepassword <admin-username>
+```bash
+docker compose exec asp-web python manage.py changepassword <admin-username>
 ```
 
 ## 认证类型
@@ -58,7 +55,7 @@ cd backend
 | Local Password | 使用平台本地密码登录。                   |
 | LDAP           | 使用 LDAP 密码登录，前提是 LDAP 已配置并启用。 |
 
-新建 Local 用户时，系统会生成初始密码并显示一段可复制的账号信息。LDAP 用户不会生成本地密码，登录时使用 LDAP 密码。
+新建 `Local Password` 用户时，系统会生成初始密码并显示一段可复制的账号信息。LDAP 用户不会生成本地密码，登录时使用 LDAP 密码。
 
 ![创建用户](img_1.png)
 
@@ -67,7 +64,11 @@ cd backend
 - 创建 `user` 或 `viewer` 用户。
 - 编辑邮箱、姓名、手机号和角色。
 - 启用或禁用非 admin 用户。
-- 为 Local 用户重置密码。
+- 为 `Local Password` 用户重置密码。
 - 修改用户头像。
 
-用户管理接口位于 `/api/auth/users/`。
+## 下一步
+
+- [首次登录](../../quick-start/first-login/) — 了解 Platform / LDAP 登录方式。
+- [LDAP](../ldap/) — 配置企业身份源和 LDAP 用户登录。
+- [个人中心](../../workspace/personal-center/) — 用户维护个人资料、通知偏好和 API Key。

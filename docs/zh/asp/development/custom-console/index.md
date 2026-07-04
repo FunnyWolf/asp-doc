@@ -1,7 +1,6 @@
 # Custom Console
 
-Custom Console 是 ASP 定制开发的运行时观察和校验页面，用于确认当前环境中 Module、Playbook 和 SIEM YAML 是否被正确加载。它不替代代码编辑器，也不负责在线创建复杂定义；创建和修改仍建议通过代码仓库、Claude
-Code 或对应 Skill 完成。
+Custom Console 是 ASP 定制开发的运行时观察和校验页面，用于确认当前环境中 Module、Playbook 和 SIEM YAML 是否被正确加载。它不替代代码编辑器，也不负责在线创建复杂定义；创建和修改仍建议通过代码仓库、Harness Agent 或对应 Skills 完成。
 
 > 如果想了解源码仓库中的 Mock 数据、SIEM YAML、Module 和 Playbook 示例如何配合运行，可以先阅读 [Custom Examples](../custom-examples/)。
 
@@ -94,7 +93,7 @@ Prompt 文件不是 Custom Console 的管理对象。Playbook 可以把 prompt �
 
 ## SIEM YAML
 
-SIEM YAML Tab 展示每个 YAML 定义的 index、后端、字段数量、关键字段数量和字段表。它适合用于确认 Agent 查询可见的 SIEM schema 是否符合预期。
+SIEM YAML Tab 展示每个 YAML 定义的 index、后端、字段数量、关键字段数量和字段表。它适合用于确认 Harness Agent 查询可见的 SIEM schema 是否符合预期。
 
 ![SIEM YAML Tab](img_4.png)
 
@@ -111,11 +110,11 @@ SIEM YAML Tab 展示每个 YAML 定义的 index、后端、字段数量、关键
 新建或大幅修改 YAML 通常需要理解日志结构和查询场景，建议使用 [SIEM YAML](../siem-yaml/) 文档或 [SIEM Index YAML Skill](../../integrations/skills/asp-siem-index-yaml/)
 辅助完成。Custom Console 只负责展示和校验最终加载结果。
 
-## 相关文档
+## 下一步
 
-- [定制开发总览](../)：了解 Module、Playbook、SIEM YAML 在 ASP 中的关系。
-- [Module 开发](../module-examples/)：编写 Redis Stream 消费逻辑。
-- [Playbook 开发](../playbook/)：编写 Case 触发的自动化任务。
-- [SIEM YAML](../siem-yaml/)：维护 Agent 可查询的索引字段定义。
-- [Custom Examples](../custom-examples/)：了解源码示例如何组合成端到端链路。
-- [部署：定制目录](../../quick-start/deployment/#定制目录)：了解部署包中 `custom/` 的目录结构和依赖安装方式。
+- [定制开发总览](../) — 了解 Module、Playbook、SIEM YAML 在 ASP 中的关系。
+- [Module 开发](../module-examples/) — 编写 Redis Stream 消费逻辑。
+- [Playbook 开发](../playbook/) — 编写 Case 触发的自动化任务。
+- [SIEM YAML](../siem-yaml/) — 维护 Harness Agent 可查询的索引字段定义。
+- [Custom Examples](../custom-examples/) — 了解源码示例如何组合成端到端链路。
+- [部署：定制目录](../../quick-start/deployment/#定制目录) — 了解部署包中 `custom/` 的目录结构和依赖安装方式。

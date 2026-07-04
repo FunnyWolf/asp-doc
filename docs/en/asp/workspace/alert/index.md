@@ -56,3 +56,9 @@ Unmapped Data preserves data from the raw alert that is not mapped to standard f
 - Use Rule ID, Rule Name, Source UID, and Correlation UID to trace back to the source system and locate alerts.
 - View Artifacts to determine which entities and IOC are involved.
 - View Raw Log / Unmapped Data to verify field mapping completeness.
+
+## Next Steps
+
+- [Case](../case/) — Return to the case for final judgment, collaboration, and response decisions.
+- [Artifact](../artifact/) — View entities and IOCs extracted from alerts.
+- [Enrichment](../enrichment/) — View enrichment results such as threat intelligence, asset, identity, and historical context.

@@ -73,3 +73,10 @@ Playbook output should be written back to Case, Knowledge, or Enrichment, rather
 - Execute Knowledge Extraction after the Case has a clear verdict to accumulate reusable knowledge.
 - Execute threat intelligence or CMDB enrichment for cases involving entities such as IOC, hosts, and accounts.
 - After execution, return to Case, Knowledge, or Enrichment to review results, not just view the Playbook record itself.
+
+## Next Steps
+
+- [Case](../case/) — See how Playbooks are triggered from the case war room.
+- [Knowledge](../knowledge/) — View knowledge capture results from `Knowledge Extraction`.
+- [Enrichment](../enrichment/) — View threat intelligence and CMDB enrichment results.
+- [Playbook Development](../../development/playbook/) — Write custom Playbooks.

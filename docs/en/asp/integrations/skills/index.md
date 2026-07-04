@@ -1,6 +1,6 @@
 # Skills
 
-ASP Skills is a capability package for skill-aware agents. It exposes ASP Case, Alert, Artifact, SIEM, CMDB, threat intelligence, Playbook, and development helper workflows as reusable skills.
+ASP Skills is a capability package for Harness Agents. It exposes ASP Case, Alert, Artifact, SIEM, CMDB, threat intelligence, Playbook, and development helper workflows as reusable skills.
 
 The skills runtime uses the `asp` command as the boundary. Agents access the ASP Agent Operations API through `asp-cli` and prefer `--output json` for stable structured results. It does not require the old plugin installation flow or server-protocol environment variables.
 
@@ -36,3 +36,10 @@ Install and run [`asp-setup`](asp-setup/) first:
 - Create, update, upload, comment, enrich, and Playbook execution operations require explicit user authorization.
 - Automation and investigation workflows should prefer JSON output, such as `asp case list --output json`.
 - Do not write API keys into skill files, repository files, or prompts.
+
+## Next Steps
+
+- [Setup](asp-setup/) — Check CLI login and basic configuration in the agent environment.
+- [Case](asp-case/) — Let Harness Agents query and update Cases.
+- [SIEM Search](asp-siem-search/) — Let Harness Agents query Splunk / ELK logs.
+- [Module Creator](asp-module-creator/) — Help write custom Modules.

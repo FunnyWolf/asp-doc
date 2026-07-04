@@ -45,3 +45,9 @@ Runtime configuration updates are written to Audit Log.
 - Chinese teams can set Prompt Language to `zh` so investigation and knowledge extraction use Chinese prompts.
 - Stream Maxlen should be adjusted based on alert volume; larger alert volume may require a larger retention length.
 - After modifying Runtime, observe the effect from new Cases or new Webhook alerts.
+
+## Next Steps
+
+- [LLM Provider](../llm-provider/) — Configure model connections required by Runtime.
+- [Case](../../workspace/case/) — See how Prompt Language affects AI investigation reports.
+- [Knowledge](../../workspace/knowledge/) — Review Knowledge Extraction output.

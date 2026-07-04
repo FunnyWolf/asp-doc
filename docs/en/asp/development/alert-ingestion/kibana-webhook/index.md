@@ -66,8 +66,6 @@ Field description:
 
 After the Rule triggers, Kibana sends a request to ASP Webhook. ASP extracts `_source` from each hit and writes it to the Redis Stream named by `rule.name`.
 
-![Kibana Webhook trigger](img_13.png)
-
 View written messages in Redis or [Custom Console](../../custom-console/) to confirm that a Module can consume them.
 
 ![Kibana Stream message](img_14.png)
@@ -79,3 +77,9 @@ View written messages in Redis or [Custom Console](../../custom-console/) to con
 - Keep Rule name consistent with the Stream name expected by the backend Module.
 - Preserve key fields in `_source` for Case, Alert, and Artifact mapping.
 - For complete examples, see [Custom Module Examples](../../custom-examples/modules/).
+
+## Next Steps
+
+- [ELK Index Action](../elk-index-action/) — Use indirect ingestion when Kibana cannot directly POST to ASP.
+- [Module Development](../../module-examples/) — Write a Module that consumes the Kibana Stream.
+- [Custom Console](../../custom-console/) — Check Stream messages and Module loading status.

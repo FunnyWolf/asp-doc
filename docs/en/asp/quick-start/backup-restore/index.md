@@ -4,6 +4,8 @@ This page provides one simple and reliable approach: **stopped full backup and r
 
 > Do not run `docker compose down -v`. The `-v` flag deletes Docker named volumes for PostgreSQL, Redis, RustFS, and other persistent data.
 
+> Backup files contain `.env`, certificates, databases, object storage, and logs. They may include secrets, API Keys, alert data, and investigation records. Encrypt backups and restrict access.
+
 ## 1. Full backup
 
 Run this in the `asp-compose/` directory:
@@ -38,10 +40,12 @@ The backup contains:
 
 ## 2. Full restore
 
+> Restore overwrites data in the current deployment directory and Docker named volumes. Confirm that the current environment can be replaced by the backup contents before continuing.
+
 Before restoring, confirm:
 
 - The restore directory name is still `asp-compose`.
-- The backup directory contains `files.tar.gz` and `volumes.tar.gz`.
+- The directory referenced by `BACKUP_DIR` contains `files.tar.gz` and `volumes.tar.gz`.
 - If restoring to a new machine, Docker and Docker Compose are already installed.
 
 Run this in the target `asp-compose/` directory:
@@ -72,3 +76,8 @@ docker compose up -d
 ```
 
 > If the restore directory is not named `asp-compose`, Docker Compose generates different default volume names, for example no longer `asp-compose_postgres-data`. Services will then not see the restored data.
+
+## Next Steps
+
+- [Upgrade](../upgrade/) — Run backups and health checks before and after upgrades.
+- [Restart & Operations](../operations/) — View service status, logs, and common restart commands.

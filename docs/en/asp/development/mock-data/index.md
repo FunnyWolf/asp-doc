@@ -93,3 +93,10 @@ The basic runtime parameters for SIEM Mock are in `backend\mock\siem\settings.py
 - To verify SIEM queries, SIEM YAML, Module, or alert ingestion: use SIEM Mock Logs.
 - SIEM Mock continuously sends data, remember to stop the process after testing.
 - Do not import Mock data or run Mock log generators in production environments.
+
+## Next Steps
+
+- [Dashboard](../../workspace/dashboard/) — View the workspace overview after importing data.
+- [Case](../../workspace/case/) — Inspect Mock Cases, Alerts, Artifacts, and investigation context.
+- [SIEM YAML](../siem-yaml/) — Maintain index field descriptions for SIEM Mock logs.
+- [Custom Examples](../custom-examples/) — Validate the complete chain with sample Modules, Playbooks, and SIEM YAML.

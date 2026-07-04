@@ -1,6 +1,6 @@
 # Threat Intelligence
 
-Threat Intelligence settings are used to configure ASP's IOC query capabilities. The current settings page内置 AlienVault OTX。
+Threat Intelligence settings are used to configure ASP's IOC query capabilities. The current settings page has built-in AlienVault OTX support.
 
 ## Entry
 
@@ -10,7 +10,7 @@ Threat Intelligence settings are located in the `Threat Intelligence` Tab of Sys
 
 ## AlienVault OTX
 
-After registering AlienVault OTX, you can获取 API Key from the account settings page.
+After registering AlienVault OTX, you can get the API Key from the account settings page.
 
 ![Get OTX API Key](img_1.png)
 
@@ -24,15 +24,15 @@ After registering AlienVault OTX, you can获取 API Key from the account setting
 | Proxy | Optional proxy. |
 | Timeout Seconds | Query timeout time. |
 
-Proxy supports addresses starting with `http://`、`https://`、`socks4://`、`socks5://`。
+Proxy supports addresses starting with `http://`, `https://`, `socks4://`, or `socks5://`.
 
 ## Test and Audit
 
-Before saving, you can use Test to verify configuration. The test will use current configuration to access OTX's IPv4 general interface,确认 API Key、Base URL、Proxy 和 Timeout 是否可用。
+Before saving, you can use Test to verify configuration. The test uses the current configuration to access OTX's IPv4 general interface and confirm that API Key, Base URL, Proxy, and Timeout are available.
 
-Saving configuration, testing connection, and revealing API Key are all written to Audit Log. API Key is hidden by default, audit records only记录是否 changed 或 reveal，不写入明文。
+Saving configuration, testing connection, and revealing API Key are all written to Audit Log. API Key is hidden by default; audit records only record whether a value changed or was revealed, not plaintext secrets.
 
-After saving configuration, the backend刷新 OTX runtime cache，后续查询使用最新配置。
+After saving configuration, the backend refreshes the OTX runtime cache so later queries use the latest configuration.
 
 ## Enrichment Flow
 
@@ -40,11 +40,11 @@ After saving configuration, the backend刷新 OTX runtime cache，后续查询�
 
 ![Artifact Threat Intelligence Enrichment](img_2.png)
 
-Written Enrichment type is `Threat Intelligence`，包含 Provider、risk level、reputation score、malicious judgment、tags、attack techniques、malware families、pulse summary、and raw data summary 等上下文。
+The written Enrichment type is `Threat Intelligence` and includes context such as Provider, risk level, reputation score, malicious judgment, tags, attack techniques, malware families, pulse summary, and raw data summary.
 
 ## Provider Behavior
 
-The current settings page only configures AlienVault OTX. At runtime, if OTX is enabled and API Key exists, `AlienVaultOTX` Provider will be used; otherwise it will回退到 `MockTIProvider`，用于演示或测试。
+The current settings page only configures AlienVault OTX. At runtime, if OTX is enabled and an API Key exists, the `AlienVaultOTX` Provider is used; otherwise it falls back to `MockTIProvider` for demos or testing.
 
 Current OTX queries mainly handle IPv4, URL, MD5/SHA1/SHA256 file hashes. Unsupported Artifact types will be recorded as unsupported and will not write valid enrichment results.
 
@@ -54,4 +54,10 @@ Current OTX queries mainly handle IPv4, URL, MD5/SHA1/SHA256 file hashes. Unsupp
 - Configure Proxy for proxy environments.
 - Control Timeout to avoid external services affecting investigation flow.
 - Only enable OTX after confirming API Key is available.
-- After executing Threat Intelligence Enrichment from Case,回到 Artifact 的 Enrichments 查看结果。
+- After executing Threat Intelligence Enrichment from Case, return to Artifact Enrichments to view results.
+
+## Next Steps
+
+- [Enrichment](../../workspace/enrichment/) — See how threat intelligence results are attached to Artifacts.
+- [Playbook](../../workspace/playbook/) — Run `Threat Intelligence Enrichment` automation tasks.
+- [Threat Intelligence Skill](../../integrations/skills/asp-threat-intelligence/) — Let Harness Agents query threat intelligence.

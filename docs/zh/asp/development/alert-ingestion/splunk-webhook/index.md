@@ -44,8 +44,6 @@ ASP 当前 Splunk Webhook 读取以下字段：
 
 Alert 触发后，Splunk 会向 ASP Webhook 发送请求。ASP 返回成功后，结果会写入以 `search_name` 命名的 Redis Stream。
 
-![Splunk Webhook 触发](img_2.png)
-
 可以在 Redis 或 [Custom Console](../../custom-console/) 中查看写入的消息，确认后续 Module 能够消费。
 
 ![Splunk Stream 消息](img_1.png)
@@ -56,3 +54,9 @@ Alert 触发后，Splunk 会向 ASP Webhook 发送请求。ASP 返回成功后�
 - Alert 名称应与后端 Module 期望消费的 Stream 名称一致。
 - 对同一类事件输出稳定的关联字段，便于后续生成 Correlation UID。
 - 需要完整示例时，参考 [Custom Module 示例](../../custom-examples/modules/)。
+
+## 下一步
+
+- [Module 开发](../../module-examples/) — 编写消费 Splunk Stream 的 Module。
+- [Custom Console](../../custom-console/) — 检查 Stream 消息和 Module 加载状态。
+- [SIEM YAML](../../siem-yaml/) — 为 Splunk 日志查询维护索引字段说明。

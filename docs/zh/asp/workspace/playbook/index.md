@@ -74,3 +74,10 @@ Playbook 的输出应写回 Case、Knowledge 或 Enrichment，而不是停留在
 - 在 Case 有明确 verdict 后执行 Knowledge Extraction，沉淀可复用知识。
 - 对涉及 IOC、主机、账号等实体的案件执行威胁情报或 CMDB 富化。
 - 执行后回到 Case、Knowledge 或 Enrichment 审查结果，不只查看 Playbook 记录本身。
+
+## 下一步
+
+- [Case](../case/) — 查看 Playbook 如何从案件作战室触发。
+- [Knowledge](../knowledge/) — 查看 `Knowledge Extraction` 的知识沉淀结果。
+- [Enrichment](../enrichment/) — 查看威胁情报和 CMDB 富化结果。
+- [Playbook 开发](../../development/playbook/) — 编写自定义 Playbook。

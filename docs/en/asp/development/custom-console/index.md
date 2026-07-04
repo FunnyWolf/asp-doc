@@ -1,6 +1,6 @@
 # Custom Console
 
-Custom Console is ASP's runtime inspection and validation page for custom development. It helps confirm whether Modules, Playbooks, and SIEM YAML files are loaded correctly in the current environment. It does not replace an editor and does not create complex definitions online; creation and updates should still be done through the code repository, Claude Code, or related Skills.
+Custom Console is ASP's runtime inspection and validation page for custom development. It helps confirm whether Modules, Playbooks, and SIEM YAML files are loaded correctly in the current environment. It does not replace an editor and does not create complex definitions online; creation and updates should still be done through the code repository, Harness Agents, or related Skills.
 
 > To understand how source-tree Mock Data, SIEM YAML, Modules, and Playbook examples work together, start with [Custom Examples](../custom-examples/).
 
@@ -96,7 +96,7 @@ Prompt files are not managed by Custom Console. A Playbook may keep prompts in c
 
 ## SIEM YAML
 
-The SIEM YAML tab displays each YAML-defined index, backend, field count, key field count, and field table. It helps confirm whether the SIEM schema visible to Agents matches expectations.
+The SIEM YAML tab displays each YAML-defined index, backend, field count, key field count, and field table. It helps confirm whether the SIEM schema visible to Harness Agents matches expectations.
 
 ![SIEM YAML tab](img_4.png)
 
@@ -113,11 +113,11 @@ The field table includes:
 
 Creating or substantially updating YAML usually requires understanding log structure and query scenarios. Use the [SIEM YAML](../siem-yaml/) documentation or the [SIEM Index YAML Skill](../../integrations/skills/asp-siem-index-yaml/) to help create it. Custom Console only displays and validates the final loaded result.
 
-## Related Documentation
+## Next Steps
 
-- [Custom Development Overview](../): Learn how Module, Playbook, and SIEM YAML relate to each other in ASP.
-- [Module Development](../module-examples/): Write Redis Stream consumption logic.
-- [Playbook Development](../playbook/): Write Case-triggered automation tasks.
-- [SIEM YAML](../siem-yaml/): Maintain index field definitions queryable by Agents.
-- [Custom Examples](../custom-examples/): Learn how source examples connect into end-to-end flows.
-- [Deployment: Custom Directory](../../quick-start/deployment/#custom-directory): Learn the `custom/` directory structure and dependency installation workflow in deployment packages.
+- [Custom Development Overview](../) — Learn how Module, Playbook, and SIEM YAML relate to each other in ASP.
+- [Module Development](../module-examples/) — Write Redis Stream consumption logic.
+- [Playbook Development](../playbook/) — Write Case-triggered automation tasks.
+- [SIEM YAML](../siem-yaml/) — Maintain index field definitions queryable by Harness Agents.
+- [Custom Examples](../custom-examples/) — Learn how source examples connect into end-to-end flows.
+- [Deployment: Custom Directory](../../quick-start/deployment/#custom-directory) — Learn the `custom/` directory structure and dependency installation workflow in deployment packages.

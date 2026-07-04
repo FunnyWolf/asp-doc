@@ -121,3 +121,10 @@ Playbook 中通过 `self.read_prompt("System")` 按 Runtime 的 Prompt Language 
 - 外部查询结果写入 Enrichment，便于后续审计和复用。
 - 需要生成报告或结构化判断时，优先写回 Case 或 Knowledge。
 - 可以使用 [Playbook Creator](../../integrations/skills/asp-playbook-creator/) Skill 辅助生成 Playbook 草案。
+
+## 下一步
+
+- [Custom Console](../custom-console/) — 刷新、校验并查看 Playbook 加载结果。
+- [Custom Playbooks](../custom-examples/playbooks/) — 查看完整 Playbook 示例。
+- [Playbook](../../workspace/playbook/) — 查看 Playbook 运行记录和执行结果。
+- [Module 开发](../module-examples/) — 编写上游告警处理逻辑。

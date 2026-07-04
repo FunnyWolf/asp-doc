@@ -4,6 +4,8 @@
 
 > 不要执行 `docker compose down -v`。`-v` 会删除 PostgreSQL、Redis、RustFS 等 Docker named volumes。
 
+> 备份文件会包含 `.env`、证书、数据库、对象存储和日志，可能包含密钥、API Key、告警数据和调查记录。请加密保存备份，并限制访问权限。
+
 ## 1. 全量备份
 
 在 `asp-compose/` 目录中执行：
@@ -38,10 +40,12 @@ docker compose up -d
 
 ## 2. 全量恢复
 
+> 恢复会覆盖当前部署目录和 Docker named volumes 中的数据。执行前请确认当前环境可以被备份内容替换。
+
 恢复前确认：
 
 - 恢复目录名仍然是 `asp-compose`。
-- 当前目录中已经有 `files.tar.gz` 和 `volumes.tar.gz` 对应的备份文件。
+- `BACKUP_DIR` 指向的备份目录中已经有 `files.tar.gz` 和 `volumes.tar.gz`。
 - 如果恢复到新机器，先安装 Docker 和 Docker Compose。
 
 在要恢复的 `asp-compose/` 目录中执行：
@@ -72,3 +76,8 @@ docker compose up -d
 ```
 
 > 如果恢复目录不是 `asp-compose`，Docker Compose 默认生成的 volume 名称会变化，例如不再是 `asp-compose_postgres-data`。这会导致服务看不到恢复的数据。
+
+## 下一步
+
+- [升级](../upgrade/) — 在升级前后执行备份和健康检查。
+- [重启 & 运维](../operations/) — 查看服务状态、日志和常用重启命令。

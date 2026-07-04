@@ -45,7 +45,7 @@ When there are many records, you can quickly locate key information through filt
 
 When a resource is deleted, the audit log preserves readable labels in metadata to avoid only seeing UUIDs after deletion.
 
-If the deleted object is a relationship object, a `deleted` relationship event will appear in the parent resource's timeline. Since the target object no longer exists,这类事件只展示可读标签，不提供跳转。
+If the deleted object is a relationship object, a `deleted` relationship event will appear in the parent resource's timeline. Since the target object no longer exists, this type of event only shows a readable label and does not provide navigation.
 
 ## Usage Recommendations
 
@@ -53,3 +53,9 @@ If the deleted object is a relationship object, a `deleted` relationship event w
 - When investigating misoperations, first check the operator and changes.
 - When tracking relationship changes, pay attention to linked, unlinked, and deleted events.
 - For deleted records, prioritize checking deletion labels in metadata.
+
+## Next Steps
+
+- [Case](../case/) — View Comments, Timeline, and the investigation loop in cases.
+- [Inbox](../inbox/) — Learn how collaboration notifications and @ mentions enter in-app messages.
+- [User Management](../../settings/users/) — Manage users, roles, and API Keys.

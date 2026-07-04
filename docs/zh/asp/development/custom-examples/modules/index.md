@@ -1,6 +1,6 @@
 # Custom Module 示例
 
-本页介绍四个 custom Module 示例。它们展示了如何把外部日志或 raw alert 转换为 ASP 中的 [Case](../../../workspace/case/)、Alert 和 Artifact。
+本页介绍三个内置 custom Module 示例，以及一个可使用 Module Creator 生成的检测示例。它们展示了如何把外部日志或 raw alert 转换为 ASP 中的 [Case](../../../workspace/case/)、Alert 和 Artifact。
 
 > 测试时可以使用 [Mock 数据](../../mock-data/) 或 `backend/custom/data/modules/` 中的 raw alert 样本。生产环境中通常使用真实 SIEM / EDR / 邮件系统日志。日志如何产生不是本页重点，本页重点是告警规则、告警接入和 Module 脚本如何衔接。
 
@@ -201,7 +201,7 @@ custom/modules/
 1. 将 Module 文件放入 `custom/modules/`。
 2. 在 [Custom Console](../../custom-console/) 中执行 `Refresh / Validate`。
 3. 确认 Module 列表中出现对应 `STREAM_NAME`。
-4. 启动 Module Worker：
+4. 确认 Module Worker 正常运行；源码开发时可以手动启动：
 
 ```bash
 python manage.py run_agentic_module_worker
@@ -210,10 +210,10 @@ python manage.py run_agentic_module_worker
 5. 通过告警接入或测试脚本写入 raw alert。
 6. 在 [Case](../../../workspace/case/) 页面查看生成结果。
 
-## 相关文档
+## 下一步
 
-- [Mock 数据](../../mock-data/)
-- [告警接入](../../alert-ingestion/)
-- [Module 开发](../../module-examples/)
-- [Custom Console](../../custom-console/)
-- [Custom Playbook 示例](../playbooks/)
+- [Mock 数据](../../mock-data/) — 生成 SIEM 测试日志或工作台示例数据。
+- [告警接入](../../alert-ingestion/) — 将 Splunk、Kibana 或 ELK Index Action 告警写入 Redis Stream。
+- [Module 开发](../../module-examples/) — 了解 Module 脚本结构和设计建议。
+- [Custom Console](../../custom-console/) — 校验 Module 加载状态和 Stream 消息。
+- [Custom Playbook 示例](../playbooks/) — 查看 Case 生成后的自动化处理示例。

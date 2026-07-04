@@ -93,3 +93,10 @@ SIEM Mock 的基础运行参数在 `backend\mock\siem\settings.py` 中：
 - 想验证 SIEM 查询、SIEM YAML、Module 或告警接入：使用 SIEM Mock 日志。
 - SIEM Mock 会持续发送数据，测试结束后记得停止进程。
 - 不要在生产环境导入 Mock 数据或运行 Mock 日志生成器。
+
+## 下一步
+
+- [Dashboard](../../workspace/dashboard/) — 查看导入后的工作台总览。
+- [Case](../../workspace/case/) — 查看 Mock Case、Alert、Artifact 和调查上下文。
+- [SIEM YAML](../siem-yaml/) — 为 SIEM Mock 日志维护索引字段说明。
+- [Custom Examples](../custom-examples/) — 结合示例 Module、Playbook 和 SIEM YAML 验证完整链路。

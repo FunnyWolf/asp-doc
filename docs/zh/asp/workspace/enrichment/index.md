@@ -53,3 +53,9 @@ Enrichment 详情页支持编辑 UID、Value 和 Description，适合在调查�
 - 将资产、身份、CMDB 或历史上下文挂到相关 Case、Alert 或 Artifact。
 - 将 SIEM 查询结果、人工判断和结构化调查发现保存为 Enrichment，避免只留在临时对话或备注中。
 - 用 UID 保存外部系统的稳定标识，便于去重和回溯来源。
+
+## 下一步
+
+- [Artifact](../artifact/) — 查看富化结果如何围绕实体和 IOC 使用。
+- [Case](../case/) — 回到案件中结合富化上下文完成研判。
+- [威胁情报](../../settings/threat-intelligence/) — 配置 AlienVault OTX 等威胁情报来源。

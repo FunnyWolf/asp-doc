@@ -8,7 +8,7 @@ Custom Examples 用于说明源码仓库中的 custom 示例如何使用。它�
 
 | 类型 | 源码路径 | 重点 |
 | --- | --- | --- |
-| [Custom Module 示例](modules/) | `backend/custom/modules/` | 四个 Module 示例如何把日志或 raw alert 转换为 Case / Alert / Artifact。 |
+| [Custom Module 示例](modules/) | `backend/custom/modules/` | 三个 Module 示例如何把日志或 raw alert 转换为 Case / Alert / Artifact。 |
 | [Custom Playbook 示例](playbooks/) | `backend/custom/playbooks/` | 两个 Playbook 如何在 Case 上写回 Summary 或补充 Enrichment。 |
 
 Custom Module 的通用链路：
@@ -31,12 +31,6 @@ Case
   -> Summary / Enrichment / Remark
 ```
 
-## 推荐阅读顺序
-
-1. [Custom Module 示例](modules/)：逐个理解四个 Module 示例如何从日志或 raw alert 生成 Case。
-2. [Custom Playbook 示例](playbooks/)：理解 Case 生成后如何用 Playbook 写回 Summary 或补充 Enrichment。
-3. [Custom Console](../custom-console/)：在运行时确认 Module 和 Playbook 是否加载成功。
-
 ## 复制到 Compose 部署环境
 
 如果要在 Compose 发布包中测试这些示例，可以按需复制：
@@ -54,3 +48,9 @@ backend/custom/data/playbooks/<slug>/*.md   -> custom/data/playbooks/<slug>/
 - 在 [Custom Console](../custom-console/) 中对 Modules / Playbooks / SIEM YAML 执行 `Refresh / Validate`。
 - 如果新增了 Python 依赖，先更新 `custom/requirements.txt` 并重新安装依赖。
 - 要让 Module 自动消费 raw alert，需要运行 Module Worker，并确保 Redis Stream 名称和 Module 的 `STREAM_NAME` 一致。
+
+## 下一步
+
+- [Custom Module 示例](modules/) — 逐个理解三个 Module 示例如何从日志或 raw alert 生成 Case。
+- [Custom Playbook 示例](playbooks/) — 理解 Case 生成后如何用 Playbook 写回 Summary 或补充 Enrichment。
+- [Custom Console](../custom-console/) — 在运行时确认 Module 和 Playbook 是否加载成功。

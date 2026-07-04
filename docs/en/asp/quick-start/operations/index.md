@@ -9,7 +9,7 @@ docker compose ps
 ./scripts/doctor.sh
 ```
 
-`doctor.sh` checks PostgreSQL, Redis, Django, Custom definitions, and the RustFS/S3 bucket. In production, run it after upgrades, restarts, or custom definition changes.
+`doctor.sh` checks PostgreSQL, Redis, Django, custom definitions, and the RustFS/S3 bucket. In production, run it after upgrades, restarts, or custom definition changes.
 
 ## 2. View logs
 
@@ -34,7 +34,7 @@ tail -f logs/elk-action-worker.log
 
 ## 3. Restart services
 
-Restart all ASP services:
+Restart all Compose services:
 
 ```bash
 docker compose restart
@@ -73,9 +73,15 @@ docker compose up -d
 ## 5. Custom content changes
 
 - If only Module, Playbook, or SIEM YAML files changed, run `Refresh / Validate` in [Custom Console](../../development/custom-console/).
-- If `custom/requirements.txt` changed, reinstall dependencies and restart related workers.
+- If `custom/requirements.txt` or shared helper modules changed, reinstall dependencies and restart related backend services.
 
 ```bash
 docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
-docker compose restart asp-worker-module asp-worker-playbook
+docker compose restart asp-web asp-worker-module asp-worker-playbook
 ```
+
+## Next Steps
+
+- [Backup & Restore](../backup-restore/) — Understand the backup scope for PostgreSQL, Redis, RustFS, and the custom directory.
+- [Upgrade](../upgrade/) — Review the release package upgrade flow.
+- [Custom Console](../../development/custom-console/) — Refresh and validate custom Module, Playbook, and SIEM YAML definitions.

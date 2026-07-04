@@ -70,24 +70,15 @@ After the Rule triggers, new alert documents appear in the Action Index.
 
 ![Action Index document](img_7.png)
 
-## Start Worker
+## Worker Runtime and Verification
 
-ELK Index Action requires a background worker to run continuously:
+In Docker Compose production deployments, `asp-worker-elk-action` starts by default with the release package. Enablement, Action Index, polling interval, and read count are configured in [SIEM settings](../../../settings/siem/#elk-index-action); production deployments do not need manual startup arguments.
+
+In source development environments, if you need to debug ELK Index Action directly, start the worker manually from the `backend` directory:
 
 ```bash
 python manage.py run_elk_action_worker
 ```
-
-Common parameters:
-
-| Parameter | Description |
-| --- | --- |
-| `--index` | Override Action Index from system settings. |
-| `--interval` | Override polling interval from system settings. |
-| `--size` | Override read count per batch from system settings. |
-| `--start-time` | Start time for first polling, for example `2026-06-23T00:00:00Z`. |
-
-![ELK Action Worker](img_8.png)
 
 View messages written by the worker in Redis or [Custom Console](../../custom-console/) to confirm that a Module can consume them.
 
@@ -107,5 +98,11 @@ Both methods write to Redis Stream and then hand off processing to Modules.
 - If the network allows SIEM to directly access ASP, prefer Webhook.
 - If it is more convenient for Kibana to write to Elasticsearch index, use ELK Index Action.
 - Ensure `rule.name` and `context.hits` are complete in the action document.
-- Keep the worker running continuously; otherwise actions in the index will not be pulled and processed.
+- Confirm that `asp-worker-elk-action` is running; otherwise actions in the index will not be pulled and processed.
 - For complete examples, see [Custom Module Examples](../../custom-examples/modules/).
+
+## Next Steps
+
+- [SIEM](../../../settings/siem/) — Configure ELK connection, Action Index, and polling parameters.
+- [Module Development](../../module-examples/) — Write a Module that consumes the ELK Action Stream.
+- [Custom Console](../../custom-console/) — Check Stream messages and Module loading status.

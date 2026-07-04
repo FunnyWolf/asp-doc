@@ -52,3 +52,9 @@ docker compose logs --tail=100 asp-frontend
 替换后回到第 2 步，更新 `.env` 中的镜像版本并执行升级。
 
 > 生产环境建议继续使用同一个 `asp-compose/` 目录。默认 Compose project name 来自目录名，换目录可能导致 Docker named volumes 名称变化，从而看不到原有数据。
+
+## 下一步
+
+- [重启 & 运维](../operations/) — 查看升级后的服务状态、日志和常用重启命令。
+- [Dashboard](../../workspace/dashboard/) — 进入工作台查看安全运营总览。
+- [Case](../../workspace/case/) — 了解分析师如何围绕 Case 审查证据和推进处置。

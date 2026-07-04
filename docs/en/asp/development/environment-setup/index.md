@@ -120,7 +120,7 @@ For a setup closer to production, use Gunicorn:
 
 ## 6. Start ASGI / WebSocket
 
-Start ASGI separately only when debugging realtime WebSocket behavior or mirroring the production split-process layout:
+The ASGI / WebSocket process provides the realtime event WebSocket:
 
 ```bash
 .venv/bin/uvicorn asp.asgi:application --host 0.0.0.0 --port 8001 --reload
@@ -242,3 +242,10 @@ export PYTHONPATH="$(pwd)/.custom-packages:$(pwd)/custom"
 ```
 
 > After changing scripts or YAML files, use `Refresh / Validate` in the ASP frontend [Custom Console](../custom-console/).
+
+## Next Steps
+
+- [Mock Data](../mock-data/) — Generate workspace data or SIEM test logs.
+- [Custom Console](../custom-console/) — Refresh and validate locally loaded custom definitions.
+- [Module Development](../module-examples/) — Write custom alert processing Modules.
+- [Playbook Development](../playbook/) — Write automation tasks triggered from Cases.

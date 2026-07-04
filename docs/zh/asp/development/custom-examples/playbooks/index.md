@@ -59,13 +59,13 @@ custom/data/playbooks/case_summary/System_en.md
 1. 将 Playbook 文件放在 `custom/playbooks/`。
 2. 如果使用 prompt 文件，将 prompt 放在 `custom/data/playbooks/<playbook_slug>/`。
 3. 在 [Custom Console](../../custom-console/) → `Playbooks` 中执行 `Refresh / Validate`。
-4. 在 Case 详情页点击 `Run Playbook`。
-5. 启动 Playbook Worker：
+4. 确认 Playbook Worker 正常运行；源码开发时可以手动启动：
 
 ```bash
 python manage.py run_agentic_playbook_worker
 ```
 
+5. 在 Case 详情页点击 `Run Playbook`。
 6. 查看结果：
    - Case Summary：查看 Case 基础信息中的 Summary 字段。
    - CMDB Enrichment：查看 Case 关联 Artifact 的 Enrichment。
@@ -82,9 +82,9 @@ backend/custom/data/playbooks/<slug>/*.md        -> custom/data/playbooks/<slug>
 
 如果 Playbook 引入新的第三方依赖，还需要更新 `custom/requirements.txt` 并重新安装依赖。
 
-## 相关文档
+## 下一步
 
-- [Custom Examples 总览](../)
-- [Playbook 开发](../../playbook/)
-- [Custom Console](../../custom-console/)
-- [Custom Module 示例](../modules/)
+- [Custom Examples 总览](../) — 了解 Module 和 Playbook 示例的整体关系。
+- [Playbook 开发](../../playbook/) — 学习自定义 Playbook 的脚本结构和设计建议。
+- [Custom Console](../../custom-console/) — 校验 Playbook Definition 是否加载成功。
+- [Custom Module 示例](../modules/) — 查看上游 Case / Alert / Artifact 如何由 Module 生成。

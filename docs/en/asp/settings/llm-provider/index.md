@@ -42,7 +42,7 @@ Common tags:
 
 At least one tag must be filled. The frontend provides common tags, but you can also add custom tags based on actual scenarios.
 
-Different tasks select appropriate models based on tags. For example, structured output related tasks will优先选择带有 `structured_output` 的 Provider。
+Different tasks select appropriate models based on tags. For example, structured output tasks prefer Providers tagged with `structured_output`.
 
 ## Test Connection
 
@@ -64,7 +64,7 @@ If there are no enabled Providers, or no Providers matching specified tags, rela
 
 ## Security and Audit
 
-Creating, updating, deleting, testing, and revealing API Key are all written to Audit Log. API Key fields in audit records only记录是否发生变化或 reveal，不写入明文。
+Creating, updating, deleting, testing, and revealing API Key are all written to Audit Log. API Key fields in audit records only record whether a value changed or was revealed, not plaintext secrets.
 
 ## Usage Recommendations
 
@@ -72,3 +72,9 @@ Creating, updating, deleting, testing, and revealing API Key are all written to 
 - Use Priority to control default model selection order, smaller number means higher priority.
 - Use Tags to distinguish fast models, strong reasoning models, tool calling models, and structured output models.
 - After saving, first execute Test to confirm Base URL, Model, API Key, and Proxy configuration are correct.
+
+## Next Steps
+
+- [Runtime](../runtime/) — Configure Prompt Language and runtime parameters.
+- [Case](../../workspace/case/) — See how LLM Provider supports case investigation reports.
+- [Knowledge](../../workspace/knowledge/) — See how structured output is used for knowledge extraction.

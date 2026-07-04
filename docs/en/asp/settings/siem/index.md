@@ -1,6 +1,6 @@
 # SIEM
 
-ASP currently provides Splunk and ELK connection configurations for log queries, Agent investigation, and alert ingestion.
+ASP currently provides Splunk and ELK connection configurations for log queries, Harness Agent investigation, and alert ingestion.
 
 ## Entry
 
@@ -52,7 +52,7 @@ After saving SIEM configuration, the backend refreshes the SIEM client cache so 
 
 ## SIEM Query and Index Configuration
 
-SIEM connection configuration is only responsible for providing Splunk / ELK backend credentials. Agent SIEM queries also depend on index configuration in `custom\data\siem\*.yaml`.
+SIEM connection configuration is only responsible for providing Splunk / ELK backend credentials. Harness Agent SIEM queries also depend on index configuration in `custom\data\siem\*.yaml`.
 
 YAML index configuration is used to describe searchable indexes, backend types, field meanings, and default aggregation fields. Unconfigured indexes will not appear in schema list and will not participate in schema-based queries.
 
@@ -68,5 +68,11 @@ For complete ingestion flow, Kibana action content, and worker execution, see [E
 
 - After saving, first execute Test to confirm network, account, certificate, and key configuration are correct.
 - Only enable ELK Index Action when ASP needs to pull alerts from a Kibana action index.
-- Maintain `custom\data\siem\*.yaml` index configuration for Agent queries, so LLMs do not blindly search unknown indexes.
+- Maintain `custom\data\siem\*.yaml` index configuration for Harness Agent queries, so LLMs do not blindly search unknown indexes.
 - For Webhook ingestion, see [Alert Ingestion](../../development/alert-ingestion/). It is not configured on the SIEM settings page.
+
+## Next Steps
+
+- [SIEM YAML](../../development/siem-yaml/) — Describe Splunk / ELK indexes, fields, and default aggregation fields.
+- [Alert Ingestion](../../development/alert-ingestion/) — Configure Splunk Webhook, Kibana Webhook, or ELK Index Action.
+- [SIEM Search](../../integrations/skills/asp-siem-search/) — Let Harness Agents query logs based on SIEM YAML.

@@ -9,7 +9,7 @@ docker compose ps
 ./scripts/doctor.sh
 ```
 
-`doctor.sh` 会检查 PostgreSQL、Redis、Django、Custom definitions 和 RustFS/S3 bucket。生产环境中，升级、重启或修改定制内容后建议执行一次。
+`doctor.sh` 会检查 PostgreSQL、Redis、Django、定制定义和 RustFS/S3 bucket。生产环境中，升级、重启或修改定制内容后建议执行一次。
 
 ## 2. 查看日志
 
@@ -34,7 +34,7 @@ tail -f logs/elk-action-worker.log
 
 ## 3. 重启服务
 
-重启所有 ASP 服务：
+重启所有 Compose 服务：
 
 ```bash
 docker compose restart
@@ -73,9 +73,15 @@ docker compose up -d
 ## 5. 定制内容变更
 
 - 只修改 Module、Playbook 或 SIEM YAML：在 [Custom Console](../../development/custom-console/) 执行 `Refresh / Validate`。
-- 修改 `custom/requirements.txt`：重新安装依赖并重启相关 Worker。
+- 修改 `custom/requirements.txt` 或公共 helper module：重新安装依赖并重启相关后端服务。
 
 ```bash
 docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
-docker compose restart asp-worker-module asp-worker-playbook
+docker compose restart asp-web asp-worker-module asp-worker-playbook
 ```
+
+## 下一步
+
+- [备份 & 恢复](../backup-restore/) — 了解 PostgreSQL、Redis、RustFS 和定制目录的备份范围。
+- [升级](../upgrade/) — 查看发布包升级流程。
+- [Custom Console](../../development/custom-console/) — 刷新并校验自定义 Module、Playbook 和 SIEM YAML。

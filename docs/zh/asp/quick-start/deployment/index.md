@@ -2,7 +2,7 @@
 
 ASP 后端是 Django，前端是 Vite + Ant Design。单机私有化部署推荐使用 Docker Compose 发布包。
 
-> Docker Compose 发布包适合单机部署、内网测试和小规模生产环境。发布包只包含部署模板、初始化脚本和定制目录，后端/前端镜像会从 GHCR 拉取。
+> Docker Compose 发布包适合单机部署、内网测试和生产环境。发布包只包含部署模板、初始化脚本和定制目录，后端/前端镜像会从 GHCR 拉取。
 
 ## 1. 下载发布包
 
@@ -14,8 +14,6 @@ curl -fL -O https://github.com/FunnyWolf/agentic-soc-platform/releases/download/
 tar -xzf asp-compose-0.4.1.tar.gz
 cd asp-compose
 ```
-
-> 每次发布后，这里的版本号和下载链接会更新到当前推荐版本。如果需要历史版本，请到 GitHub Releases 选择对应版本的附件。
 
 ## 2. 发布包内容
 
@@ -39,14 +37,7 @@ certs/
 
 ## 3. 首次初始化
 
-如果需要安装自定义 Python 依赖，可以在初始化时传入 `uv pip install` 参数：
-
-```bash
-./scripts/init.sh --index-url https://pypi.org/simple
-docker compose exec asp-web python manage.py createsuperuser
-```
-
-如果没有额外 Python 依赖，直接执行：
+默认部署直接执行：
 
 ```bash
 ./scripts/init.sh
@@ -57,11 +48,25 @@ docker compose exec asp-web python manage.py createsuperuser
 
 > 如果 `.env` 中仍存在 `change-me-*` 占位密码，初始化会中止，避免使用默认密码启动服务。
 
-需要代理时使用标准环境变量：
+如果 `custom/requirements.txt` 中已有额外 Python 依赖，并且需要指定 PyPI 源，可以把 `uv pip install` 参数追加到 `init.sh`：
 
 ```bash
-HTTP_PROXY=http://proxy.example:8080 HTTPS_PROXY=http://proxy.example:8080 \
 ./scripts/init.sh --index-url https://pypi.org/simple
+docker compose exec asp-web python manage.py createsuperuser
+```
+
+> `init.sh` 只有在 `custom/requirements.txt` 存在且包含非空依赖时才会运行 `asp-custom-deps`。`--index-url` 等参数只会传给 `uv pip install`，依赖包仍需要写在 `custom/requirements.txt` 中。
+
+代理需要按用途配置：
+
+- 拉取 GHCR 镜像由 Docker 负责。如果 `docker compose pull` 需要代理，请优先在 Docker Desktop 或 Docker daemon 中配置代理。
+- 安装 `custom/requirements.txt` 中的 Python 依赖时，代理需要进入 `asp-custom-deps` 容器。可以把代理变量写入 `.env`，或在单独执行 `asp-custom-deps` 时用 `-e` 传入。
+
+```bash
+docker compose run --rm \
+  -e HTTP_PROXY=http://proxy.example:8080 \
+  -e HTTPS_PROXY=http://proxy.example:8080 \
+  asp-custom-deps --index-url https://pypi.org/simple
 ```
 
 ## 4. 默认服务
@@ -71,10 +76,10 @@ Compose 默认包含：
 - `asp-frontend`：前端 HTTPS 入口。
 - `asp-web`：Django HTTP API。
 - `asp-asgi`：ASGI / WebSocket 服务。
-- `asp-module-worker`：Module Worker。
-- `asp-case-analysis-worker`：Case Analysis Worker。
-- `asp-playbook-worker`：Playbook Worker。
-- `asp-elk-action-worker`：ELK Action Worker。
+- `asp-worker-module`：Module Worker。
+- `asp-worker-case-analysis`：Case Analysis Worker。
+- `asp-worker-playbook`：Playbook Worker。
+- `asp-worker-elk-action`：ELK Action Worker。
 - `postgres`：PostgreSQL。
 - `redis-stack`：Redis Stack。
 - `rustfs`：RustFS / S3-compatible object storage。
@@ -94,14 +99,14 @@ ASP_HTTPS_PORT=443
 - 前端容器固定读取 `certs/asp.crt` 和 `certs/asp.key`。
 - 如果证书文件不存在，`asp-frontend` 首次启动时会自动生成当前环境独有的自签名证书。
 
-证书名称使用 `.env` 中的 `ASP_PUBLIC_HOSTNAME`，也可以通过 `ASP_CERT_EXTRA_SAN` 增加额外域名或 IP：
+生产环境建议在启动前准备企业 CA 或公网 CA 签发的证书，并放到部署目录：
 
 ```text
-ASP_PUBLIC_HOSTNAME=asp.example.com
-ASP_CERT_EXTRA_SAN=DNS:asp.internal,IP:10.0.0.10
+certs/asp.crt
+certs/asp.key
 ```
 
-> 自签名证书会触发浏览器安全提示，适合初始化或内网测试。正式环境建议替换为企业 CA 或公网 CA 签发的证书。
+如果暂时没有正式证书，自动生成的自签名证书可以用于初始化或内网测试。浏览器会提示证书不受信任，这是预期行为；正式环境不建议长期使用自签名证书。
 
 替换证书后重启前端容器：
 
@@ -113,12 +118,10 @@ docker compose restart asp-frontend
 
 > Redis Stack 和 RustFS 自带 Web 管理界面。为避免反向代理导致静态资源或 WebSocket 兼容问题，部署包按官方默认方式直接暴露 HTTP 管理端口。
 
-| 服务 | 默认地址 | 说明 |
-| --- | --- | --- |
-| Redis Stack UI | `http://<server>:8001` | Redis 管理界面。 |
+| 服务             | 默认地址                   | 说明               |
+|----------------|------------------------|------------------|
+| Redis Stack UI | `http://<server>:8001` | Redis 管理界面。      |
 | RustFS Console | `http://<server>:9001` | RustFS Web 管理界面。 |
-
-RustFS S3 API 默认不暴露到宿主机，只供 ASP 后端容器内部访问。
 
 端口和绑定地址在 `.env` 中配置：
 
@@ -134,17 +137,22 @@ ASP_RUSTFS_CONSOLE_PORT=9001
 
 部署包中的 `custom/` 用于放置用户定制内容：
 
-| 路径 | 用途 |
-| --- | --- |
-| `custom/modules/*.py` | 自定义 Module。 |
-| `custom/playbooks/*.py` | 自定义 Playbook。 |
-| `custom/data/modules/<module_slug>/raw_alert_*.json` | Module 开发调试样本。 |
-| `custom/data/siem/*.yaml` | 自定义 SIEM YAML。 |
-| `custom/data/playbooks/<playbook_slug>/*.md` | 自定义 Playbook Prompt。 |
-| `custom/requirements.txt` | Module / Playbook 需要的额外 Python 包。 |
+| 路径                                                   | 用途                                |
+|------------------------------------------------------|-----------------------------------|
+| `custom/modules/*.py`                                | 自定义 Module。                       |
+| `custom/playbooks/*.py`                              | 自定义 Playbook。                     |
+| `custom/data/modules/<module_slug>/raw_alert_*.json` | Module 开发调试样本。                    |
+| `custom/data/siem/*.yaml`                            | 自定义 SIEM YAML。                    |
+| `custom/data/playbooks/<playbook_slug>/*.md`         | 自定义 Playbook Prompt。              |
+| `custom/requirements.txt`                            | Module / Playbook 需要的额外 Python 包。 |
 
 - 修改脚本或 YAML 后，可以在 [Custom Console](../../development/custom-console/) 对应 Tab 中执行 `Refresh / Validate`。
-- 如果变更了 Python 依赖或公共 helper module，需要重新执行 `asp-custom-deps` 并重启相关容器。
+- 如果变更了 Python 依赖或公共 helper module，需要重新执行 `asp-custom-deps` 并重启相关容器：
+
+```bash
+docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
+docker compose restart asp-web asp-worker-module asp-worker-playbook
+```
 
 ## 8. 日志
 
@@ -160,3 +168,10 @@ logs/elk-action-worker.log
 ```
 
 容器标准输出和标准错误仍可通过 `docker compose logs` 查看。
+
+## 下一步
+
+- [首次登录](../first-login/) — 登录系统并完成管理员账号准备。
+- [基础配置](../basic-configuration/) — 配置 LLM、SIEM、威胁情报和 LDAP。
+- [Mock 数据](../../development/mock-data/) — 导入示例数据，快速体验 Case、Alert 和 Artifact。
+- [告警接入](../../development/alert-ingestion/) — 了解 Splunk、Kibana 和 ELK Index Action 的接入方式。

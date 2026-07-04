@@ -12,9 +12,9 @@ It is recommended to configure at least one Provider with the `structured_output
 
 ## 2. SIEM
 
-Configure Splunk or ELK in [SIEM](../../settings/siem/) for subsequent log search, Agent investigation, and ELK Index Action.
+Configure Splunk or ELK in [SIEM](../../settings/siem/) for subsequent log search, Harness Agent investigation, and ELK Index Action.
 
-If Agents need to query SIEM, you also need to maintain [SIEM YAML](../../development/siem-yaml/) index configuration.
+If Harness Agents need to query SIEM, you also need to maintain [SIEM YAML](../../development/siem-yaml/) index configuration.
 
 ## 3. Threat Intelligence
 
@@ -31,11 +31,9 @@ Configure [Runtime](../../settings/runtime/) based on team language and operatio
 - Prompt Language: default `en`, Chinese teams can set it to `zh`.
 - Stream Maxlen: default `10000`, controls the approximate maximum length retained when writing Webhook alerts to Redis Stream.
 
-## 6. Webhook / ELK Index Action
+## Next Steps
 
-Choose alert ingestion method:
-
-- SIEM can directly access ASP: use [Webhook](../../development/alert-ingestion/).
-- Kibana can only write to Elasticsearch index: use [ELK Index Action](../../development/alert-ingestion/elk-index-action/) and start `run_elk_action_worker`.
-
-After ingestion, confirm that the corresponding [Module](../../development/module-examples/)'s `STREAM_NAME` matches the alert Stream name.
+- [Mock Data](../../development/mock-data/) — Import sample data to confirm Case, Alert, Artifact, and basic workspace features.
+- [Alert Ingestion](../../development/alert-ingestion/) — Choose Splunk Webhook, Kibana Webhook, or ELK Index Action to write real alerts into ASP.
+- [Skills](../../integrations/skills/) — Let Harness Agents use ASP capabilities through asp-cli.
+- [Restart & Operations](../operations/) — Learn service restarts, log inspection, and custom dependency handling.
