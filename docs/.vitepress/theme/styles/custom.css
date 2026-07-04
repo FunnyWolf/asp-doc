@@ -353,6 +353,31 @@
     max-width: 100% !important;
 }
 
+.vp-doc:has(h1 + .llm-markdown-actions) {
+    position: relative;
+}
+
+.vp-doc h1 + .llm-markdown-actions {
+    position: absolute;
+    top: 4px;
+    right: 0;
+}
+
+.vp-doc h1:has(+ .llm-markdown-actions) {
+    padding-right: 110px;
+}
+
+@media (max-width: 640px) {
+    .vp-doc h1:has(+ .llm-markdown-actions) {
+        padding-right: 0;
+    }
+
+    .vp-doc h1 + .llm-markdown-actions {
+        position: static;
+        margin: 12px 0 20px;
+    }
+}
+
 /* min-width: 1440px same as original min-width: 960px */
 @media (min-width: 1440px) {
     .VPSidebar {

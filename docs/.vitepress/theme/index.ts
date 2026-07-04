@@ -5,6 +5,7 @@ import './styles/custom.css'
 import Layout from "./Layout.vue";
 import Features from './components/Features.vue'
 import Hero from './components/Hero.vue'
+import LLMMarkdownActions from './components/LLMMarkdownActions.vue'
 
 export default {
     extends: DefaultTheme,
@@ -12,5 +13,6 @@ export default {
     enhanceApp: ({app}) => {
         app.component('Features', Features)
         app.component('Hero', Hero)
+        app.component('LLMMarkdownActions', LLMMarkdownActions)
     }
 };

@@ -1,4 +1,5 @@
 import {defineConfig, TransformContext} from 'vitepress'
+import llmstxt, {copyOrDownloadAsMarkdownButtons} from 'vitepress-plugin-llms'
 
 // @ts-ignore
 import {groupIconMdPlugin, groupIconVitePlugin, localIconLoader} from 'vitepress-plugin-group-icons'
@@ -48,6 +49,7 @@ export const shared = defineConfig({
             }
             md.use(groupIconMdPlugin)
             md.use(lightbox, {});
+            md.use(copyOrDownloadAsMarkdownButtons, 'LLMMarkdownActions')
         }
     },
 
@@ -125,6 +127,37 @@ export const shared = defineConfig({
                     gif: {}
                 },
                 cache: true // Enable caching for better performance
+            }),
+            llmstxt({
+                title: 'Agentic SOC Platform Documentation',
+                description: 'LLM-friendly English documentation for Agentic SOC Platform.',
+                details: 'Use this documentation to understand ASP concepts, setup, workspace workflows, settings, integrations, and development guides.',
+                domain: 'https://asp.viperrtp.com',
+                workDir: 'en',
+                ignoreFiles: [
+                    'index.md',
+                    'release/**',
+                ],
+                generateLLMsTxt: true,
+                generateLLMsFullTxt: true,
+                generateLLMFriendlyDocsForEachPage: true,
+                injectLLMHint: true,
+            }),
+            llmstxt({
+                workDir: '.',
+                ignoreFiles: [
+                    'index.md',
+                    'en/**',
+                    'release/**',
+                    'blog/**',
+                    'zh/index.md',
+                    'zh/release/**',
+                    'zh/blog/**',
+                ],
+                generateLLMsTxt: false,
+                generateLLMsFullTxt: false,
+                generateLLMFriendlyDocsForEachPage: true,
+                injectLLMHint: false,
             })
         ]
     }
