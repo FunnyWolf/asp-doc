@@ -57,6 +57,10 @@ function nav(): DefaultTheme.NavItem[] {
             text: "Changelog",
             items: [
                 {
+                    text: '0.5.0 - Fire and Blood',
+                    link: '/release/0_5_0_Fire_and_Blood/'
+                },
+                {
                     text: '0.4.1 - Deployment Patch',
                     link: '/release/0_4_1_deployment_patch/'
                 },

@@ -55,6 +55,10 @@ function nav(): DefaultTheme.NavItem[] {
             text: "更新日志",
             items: [
                 {
+                    text: '0.5.0 - Fire and Blood',
+                    link: '/zh/release/0_5_0_Fire_and_Blood/'
+                },
+                {
                     text: '0.4.1 - Deployment Patch',
                     link: '/zh/release/0_4_1_deployment_patch/'
                 },
