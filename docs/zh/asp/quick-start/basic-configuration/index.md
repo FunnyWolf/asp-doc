@@ -18,7 +18,7 @@ Tags 可用于区分 `fast`、`powerful`、`tool_calling`、`structured_output` 
 
 ## 3. 威胁情报
 
-启用 [威胁情报](../../settings/threat-intelligence/) 中的 AlienVault OTX 后，Threat Intelligence Enrichment Playbook 可以把 IOC 查询结果写入 Artifact 的 Enrichment。
+启用 [威胁情报](../../settings/threat-intelligence/) 中的 AlienVault OTX 或 OpenCTI 后，Threat Intelligence Enrichment Playbook 可以把 IOC 查询结果和威胁上下文写入 Artifact 的 Enrichment。
 
 ## 4. LDAP
 

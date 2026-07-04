@@ -14,7 +14,7 @@ System settings entry is located at the frontend `/system`. Only admins can ente
 |---------|-------------|
 | User Management | Manage users, roles, authentication types, and account status. |
 | LLM Providers | Configure model providers for AI investigation, knowledge extraction, and Runtime. |
-| Threat Intelligence | Configure AlienVault OTX threat intelligence. |
+| Threat Intelligence | Configure threat intelligence providers such as AlienVault OTX and OpenCTI. |
 | SIEM | Configure Splunk and ELK connections. |
 | LDAP | Configure LDAP login. |
 | Runtime | Configure Agentic runtime parameters. |

@@ -14,7 +14,7 @@
 |---------------------|--------------------------------------------|
 | User Management | 管理用户、角色、认证类型和账号状态。 |
 | LLM Providers       | 配置可供 AI 调查、知识提取和 Runtime 使用的模型提供商。 |
-| Threat Intelligence | 配置 AlienVault OTX 威胁情报。                    |
+| Threat Intelligence | 配置 AlienVault OTX、OpenCTI 等威胁情报 Provider。 |
 | SIEM                | 配置 Splunk 和 ELK 连接。                        |
 | LDAP                | 配置 LDAP 登录。                                |
 | Runtime             | 配置 Agentic 运行参数。                           |

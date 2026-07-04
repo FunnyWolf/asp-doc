@@ -20,7 +20,7 @@ ASP 的产品架构可以从两条主线理解：
 | 自动化层 | Module 负责流式处理告警，Playbook 负责用户触发的自动化任务，LLM 负责生成调查分析。 |
 | 工作台层 | 前端提供 Dashboard、列表、详情、设置、通知、Comments 和 Timeline，让分析师在同一套界面中完成研判和处置。 |
 | Agent 集成层 | Harness Agent 通过 CLI 和 Skills 使用 ASP 能力，可以读取和更新 Case、查询 SIEM、调用威胁情报、辅助编写 Module / Playbook。 |
-| 配置与治理层 | 管理 LLM Provider、SIEM、AlienVault OTX、LDAP、Runtime、用户/API Key、审计日志等运行和治理配置。 |
+| 配置与治理层 | 管理 LLM Provider、SIEM、AlienVault OTX、OpenCTI、LDAP、Runtime、用户/API Key、审计日志等运行和治理配置。 |
 
 ## 数据流：从告警到 Case
 

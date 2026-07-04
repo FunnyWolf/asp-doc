@@ -15,7 +15,7 @@ Enrichment 列表用于集中查看所有富化记录。列表展示 Enrichment 
 - Enrichment ID：系统生成的可读 ID。
 - Name：富化名称。
 - Type：富化类型，例如 Threat Intelligence、Reputation、CMDB、Identity、History。
-- Provider：数据来源，例如 AlienVaultOTX、Internal CMDB、Splunk、Elastic、Manual。
+- Provider：数据来源，例如 AlienVaultOTX、OpenCTI、Internal CMDB、Splunk、Elastic、Manual。
 - UID：外部稳定标识，用于去重。
 - Value：富化值。
 - Desc：摘要。
@@ -58,4 +58,4 @@ Enrichment 详情页支持编辑 UID、Value 和 Description，适合在调查�
 
 - [Artifact](../artifact/) — 查看富化结果如何围绕实体和 IOC 使用。
 - [Case](../case/) — 回到案件中结合富化上下文完成研判。
-- [威胁情报](../../settings/threat-intelligence/) — 配置 AlienVault OTX 等威胁情报来源。
+- [威胁情报](../../settings/threat-intelligence/) — 配置 AlienVault OTX、OpenCTI 等威胁情报来源。

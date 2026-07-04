@@ -10,6 +10,8 @@
 
 The agent queries threat intelligence through `asp ti query ... --output json`.
 
+If you need to select a source explicitly, use the Provider name, such as `OpenCTI` or `AlienVaultOTX`.
+
 ## Common Examples
 
 ```text
@@ -28,4 +30,8 @@ Related CLI command:
 
 ```powershell
 asp ti query 1.2.3.4 --artifact-type "IP Address" --output json
+```
+
+```powershell
+asp ti query 1.2.3.4 --artifact-type "IP Address" --provider OpenCTI --output json
 ```

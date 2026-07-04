@@ -20,7 +20,7 @@ ASP is therefore not a single AI feature, but a SOC workspace that connects aler
 | Automation Layer | Module handles streaming alert processing, Playbook handles user-triggered automation tasks, and LLM generates investigation analysis. |
 | Workspace Layer | The frontend provides Dashboard, lists, details, settings, notifications, Comments, and Timeline so analysts can investigate and respond in one interface. |
 | Agent Integration Layer | Harness Agents use ASP capabilities through CLI and Skills to read and update Cases, query SIEM, call threat intelligence, and help write Module / Playbook code. |
-| Configuration and Governance Layer | Manages runtime and governance settings such as LLM Provider, SIEM, AlienVault OTX, LDAP, Runtime, users/API Keys, and audit logs. |
+| Configuration and Governance Layer | Manages runtime and governance settings such as LLM Provider, SIEM, AlienVault OTX, OpenCTI, LDAP, Runtime, users/API Keys, and audit logs. |
 
 ## Data Flow: From Alert to Case
 

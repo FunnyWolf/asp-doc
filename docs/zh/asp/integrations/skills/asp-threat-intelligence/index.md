@@ -10,6 +10,8 @@
 
 Agent 会通过 `asp ti query ... --output json` 查询威胁情报。
 
+如果需要指定来源，可以使用 Provider 名称，例如 `OpenCTI` 或 `AlienVaultOTX`。
+
 ## 常见调用样例
 
 ```text
@@ -28,4 +30,8 @@ Agent 会通过 `asp ti query ... --output json` 查询威胁情报。
 
 ```powershell
 asp ti query 1.2.3.4 --artifact-type "IP Address" --output json
+```
+
+```powershell
+asp ti query 1.2.3.4 --artifact-type "IP Address" --provider OpenCTI --output json
 ```

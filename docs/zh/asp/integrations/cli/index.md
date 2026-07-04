@@ -72,7 +72,7 @@ asp case list --output json
 | Comment / File | `asp comment list case_000001`、`asp comment add case_000001 --body "..."`、`asp file upload ./evidence.txt`、`asp file read-text <file_key>` | 读取讨论、追加评论、上传或读取附件。 |
 | Playbook | `asp playbook template list`、`asp playbook run investigation case_000001 --user-input "..."` | 查看可运行模板并触发 Case 自动化任务。 |
 | SIEM | `asp siem schema list`、`asp siem search keyword "powershell" --from 2026-07-01T00:00:00Z --to 2026-07-02T00:00:00Z`、`asp siem query spl "index=main | head 10" --from ... --to ...` | 查看日志 schema、关键词搜索或执行原始 SPL / ES|QL 查询。 |
-| Threat Intelligence / CMDB | `asp ti query 8.8.8.8 --artifact-type IP`、`asp cmdb lookup IP 10.0.0.5` | 查询 IOC 威胁情报和资产上下文。 |
+| Threat Intelligence / CMDB | `asp ti query 8.8.8.8 --artifact-type "IP Address" --provider OpenCTI`、`asp cmdb lookup IP 10.0.0.5` | 查询 IOC 威胁情报和资产上下文。 |
 | Knowledge / Enrichment | `asp knowledge search phishing`、`asp enrichment create artifact_000001 --name "TI result" --value malicious` | 检索知识库或写入结构化富化结果。 |
 
 ## 下一步

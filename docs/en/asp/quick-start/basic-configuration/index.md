@@ -18,7 +18,7 @@ If Harness Agents need to query SIEM, you also need to maintain [SIEM YAML](../.
 
 ## 3. Threat Intelligence
 
-After enabling AlienVault OTX in [Threat Intelligence](../../settings/threat-intelligence/), the Threat Intelligence Enrichment Playbook can write IOC query results into Artifact's Enrichment.
+After enabling AlienVault OTX or OpenCTI in [Threat Intelligence](../../settings/threat-intelligence/), the Threat Intelligence Enrichment Playbook can write IOC query results and threat context into Artifact's Enrichment.
 
 ## 4. LDAP
 

@@ -15,7 +15,7 @@ The list supports quick filtering by Type and Provider, and also supports advanc
 - Enrichment ID: System-generated readable ID.
 - Name: Enrichment name.
 - Type: Enrichment type, such as Threat Intelligence, Reputation, CMDB, Identity, History.
-- Provider: Data source, such as AlienVaultOTX, Internal CMDB, Splunk, Elastic, Manual.
+- Provider: Data source, such as AlienVaultOTX, OpenCTI, Internal CMDB, Splunk, Elastic, Manual.
 - UID: External stable identifier, used for deduplication.
 - Value: Enrichment value.
 - Desc: Summary.
@@ -58,4 +58,4 @@ The Enrichment detail page supports editing UID, Value, and Description, suitabl
 
 - [Artifact](../artifact/) — See how enrichment results are used around entities and IOCs.
 - [Case](../case/) — Return to the case and use enrichment context for analysis.
-- [Threat Intelligence](../../settings/threat-intelligence/) — Configure threat intelligence sources such as AlienVault OTX.
+- [Threat Intelligence](../../settings/threat-intelligence/) — Configure threat intelligence sources such as AlienVault OTX and OpenCTI.
