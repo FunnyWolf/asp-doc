@@ -35,6 +35,20 @@ Install ASP CLI with `pipx`:
 pipx install asp-cli
 ```
 
+### Upgrade
+
+Upgrade to the latest version:
+
+```powershell
+pipx upgrade asp-cli
+```
+
+Install or downgrade to a specific version:
+
+```powershell
+pipx install asp-cli==0.5.0 --force
+```
+
 After installation, check the command help:
 
 ```powershell

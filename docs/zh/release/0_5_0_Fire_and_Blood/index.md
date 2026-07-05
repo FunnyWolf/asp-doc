@@ -57,6 +57,18 @@ ASP_FRONTEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-frontend:0.5.0
 pipx install asp-cli==0.5.0
 ```
 
+如果本机已经安装过 `asp-cli`，可以升级到最新版本：
+
+```bash
+pipx upgrade asp-cli
+```
+
+也可以强制安装指定版本：
+
+```bash
+pipx install asp-cli==0.5.0 --force
+```
+
 ## 开发者笔记
 
 这个版本的标题借用了坦格利安家族的家族箴言：**Fire and Blood**。

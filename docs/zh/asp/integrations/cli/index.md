@@ -35,6 +35,20 @@ pipx ensurepath
 pipx install asp-cli
 ```
 
+### 更新
+
+更新到最新版本：
+
+```powershell
+pipx upgrade asp-cli
+```
+
+安装或回退到指定版本：
+
+```powershell
+pipx install asp-cli==0.5.0 --force
+```
+
 安装后可以查看版本和帮助：
 
 ```powershell

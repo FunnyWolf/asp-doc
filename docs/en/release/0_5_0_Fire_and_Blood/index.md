@@ -57,6 +57,18 @@ To use the CLI:
 pipx install asp-cli==0.5.0
 ```
 
+If `asp-cli` is already installed, upgrade to the latest version:
+
+```bash
+pipx upgrade asp-cli
+```
+
+You can also force-install a specific version:
+
+```bash
+pipx install asp-cli==0.5.0 --force
+```
+
 ## Developer Notes
 
 The title of this release borrows the Targaryen house words: **Fire and Blood**.
