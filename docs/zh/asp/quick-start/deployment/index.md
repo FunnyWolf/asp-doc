@@ -114,7 +114,17 @@ certs/asp.key
 docker compose restart asp-frontend
 ```
 
-## 6. 管理界面端口
+## 6. Web API 与上传限制
+
+`.env` 中可以调整 Web API 进程和上传大小：
+
+```text
+ASP_WEB_WORKERS=3
+ASP_WEB_TIMEOUT=210
+ASP_MAX_UPLOAD_SIZE=20m
+```
+
+## 7. 管理界面端口
 
 > Redis Stack 和 RustFS 自带 Web 管理界面。为避免反向代理导致静态资源或 WebSocket 兼容问题，部署包按官方默认方式直接暴露 HTTP 管理端口。
 
@@ -133,7 +143,7 @@ ASP_RUSTFS_CONSOLE_PORT=9001
 
 > 默认绑定 `0.0.0.0`，适合服务器部署。生产环境应结合防火墙或 VPN 控制管理界面的访问范围。
 
-## 7. 定制目录
+## 8. 定制目录
 
 部署包中的 `custom/` 用于放置用户定制内容：
 
@@ -154,7 +164,7 @@ docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
 docker compose restart asp-web asp-worker-module asp-worker-playbook
 ```
 
-## 8. 日志
+## 9. 日志
 
 Nginx 和后端进程日志会挂载到部署目录的 `logs/`：
 

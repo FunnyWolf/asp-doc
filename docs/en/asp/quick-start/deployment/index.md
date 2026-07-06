@@ -32,7 +32,7 @@ certs/
 - `.env.example`: Default configuration template. It is copied to `.env` during initialization.
 - `scripts/`: Initialization, upgrade, diagnostics, and custom dependency scripts.
 - `custom/`: User-defined Modules, Playbooks, SIEM YAML files, and dependencies.
-- `logs/`: Mounted backend process logs.
+- `logs/`: Mounted frontend Nginx and backend process logs.
 - `certs/`: HTTPS certificate directory.
 
 ## 3. First initialization
@@ -114,7 +114,17 @@ After replacing certificates, restart the frontend container:
 docker compose restart asp-frontend
 ```
 
-## 6. Management UI ports
+## 6. Web API and upload limits
+
+Adjust the Web API process and upload size in `.env`:
+
+```text
+ASP_WEB_WORKERS=3
+ASP_WEB_TIMEOUT=210
+ASP_MAX_UPLOAD_SIZE=20m
+```
+
+## 7. Management UI ports
 
 > Redis Stack and RustFS provide their own web management UIs. To avoid reverse-proxy issues with static assets or WebSockets, the package exposes their official HTTP management ports directly.
 
@@ -133,7 +143,7 @@ ASP_RUSTFS_CONSOLE_PORT=9001
 
 > The default bind address is `0.0.0.0`, which is suitable for server deployment. In production, use firewall or VPN controls to restrict access to management UIs.
 
-## 7. Custom directory
+## 8. Custom directory
 
 The package uses `custom/` for user customizations:
 
@@ -154,11 +164,13 @@ docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
 docker compose restart asp-web asp-worker-module asp-worker-playbook
 ```
 
-## 8. Logs
+## 9. Logs
 
-Backend process logs are mounted to `logs/`:
+Nginx and backend process logs are mounted to `logs/`:
 
 ```text
+logs/nginx/access.log
+logs/nginx/error.log
 logs/django.log
 logs/asgi.log
 logs/agentic-module-worker.log
