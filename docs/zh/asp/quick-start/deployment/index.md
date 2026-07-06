@@ -32,7 +32,7 @@ certs/
 - `.env.example`：默认配置模板，初始化时会复制为 `.env`。
 - `scripts/`：初始化、升级、诊断和自定义依赖安装脚本。
 - `custom/`：用户自定义 Module、Playbook、SIEM YAML 和依赖目录。
-- `logs/`：后端进程日志挂载目录。
+- `logs/`：前端 Nginx 和后端进程日志挂载目录。
 - `certs/`：HTTPS 证书目录。
 
 ## 3. 首次初始化
@@ -156,9 +156,11 @@ docker compose restart asp-web asp-worker-module asp-worker-playbook
 
 ## 8. 日志
 
-后端进程日志会挂载到部署目录的 `logs/`：
+Nginx 和后端进程日志会挂载到部署目录的 `logs/`：
 
 ```text
+logs/nginx/access.log
+logs/nginx/error.log
 logs/django.log
 logs/asgi.log
 logs/agentic-module-worker.log
