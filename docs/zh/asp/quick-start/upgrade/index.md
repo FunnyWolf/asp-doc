@@ -12,12 +12,14 @@
 
 编辑 `.env`，把后端和前端镜像标签改成目标版本：
 
+<!-- release:upgrade-image-tags:start -->
 ```text
 ASP_BACKEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-backend:<version>
 ASP_FRONTEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-frontend:<version>
 ```
 
-`<version>` 使用目标 Release 的版本号，例如 `0.4.1`。
+`<version>` 使用目标 Release 的版本号，例如 `0.5.0`。
+<!-- release:upgrade-image-tags:end -->
 
 ## 3. 执行升级
 

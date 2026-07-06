@@ -12,12 +12,14 @@ Before upgrading, complete one stopped full backup using [Backup & Restore](../b
 
 Edit `.env` and change the backend and frontend image tags to the target version:
 
+<!-- release:upgrade-image-tags:start -->
 ```text
 ASP_BACKEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-backend:<version>
 ASP_FRONTEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-frontend:<version>
 ```
 
-Use the target Release version for `<version>`, for example `0.4.1`.
+Use the target Release version for `<version>`, for example `0.5.0`.
+<!-- release:upgrade-image-tags:end -->
 
 ## 3. Run the upgrade
 
