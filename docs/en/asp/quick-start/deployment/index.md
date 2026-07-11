@@ -8,11 +8,11 @@ ASP backend is Django, and the frontend is Vite + Ant Design. For single-host pr
 
 <!-- release:deployment-package:start -->
 - GitHub Releases: [https://github.com/FunnyWolf/agentic-soc-platform/releases](https://github.com/FunnyWolf/agentic-soc-platform/releases)
-- Current release package: `asp-compose-0.5.0.tar.gz`
+- Current release package: `asp-compose-0.5.1.tar.gz`
 
 ```bash
-curl -fL -O https://github.com/FunnyWolf/agentic-soc-platform/releases/download/v0.5.0/asp-compose-0.5.0.tar.gz
-tar -xzf asp-compose-0.5.0.tar.gz
+curl -fL -O https://github.com/FunnyWolf/agentic-soc-platform/releases/download/v0.5.1/asp-compose-0.5.1.tar.gz
+tar -xzf asp-compose-0.5.1.tar.gz
 cd asp-compose
 ```
 <!-- release:deployment-package:end -->

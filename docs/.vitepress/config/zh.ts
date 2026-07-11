@@ -55,6 +55,10 @@ function nav(): DefaultTheme.NavItem[] {
             text: "更新日志",
             items: [
                 {
+                    text: '0.5.1 - Growing Strong',
+                    link: '/zh/release/0_5_1_Growing_Strong/'
+                },
+                {
                     text: '0.5.0 - Fire and Blood',
                     link: '/zh/release/0_5_0_Fire_and_Blood/'
                 },

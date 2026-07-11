@@ -57,6 +57,10 @@ function nav(): DefaultTheme.NavItem[] {
             text: "Changelog",
             items: [
                 {
+                    text: '0.5.1 - Growing Strong',
+                    link: '/release/0_5_1_Growing_Strong/'
+                },
+                {
                     text: '0.5.0 - Fire and Blood',
                     link: '/release/0_5_0_Fire_and_Blood/'
                 },

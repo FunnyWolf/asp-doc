@@ -18,7 +18,7 @@ ASP_BACKEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-backend:<version>
 ASP_FRONTEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-frontend:<version>
 ```
 
-Use the target Release version for `<version>`, for example `0.5.0`.
+Use the target Release version for `<version>`, for example `0.5.1`.
 <!-- release:upgrade-image-tags:end -->
 
 ## 3. Run the upgrade
