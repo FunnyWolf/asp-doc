@@ -155,6 +155,7 @@ function sidebarASP(): DefaultTheme.SidebarItem[] {
             base: '/zh/asp/integrations/',
             items: [
                 {text: '总览', link: 'index/'},
+                {text: 'API', link: 'api/'},
                 {text: 'CLI', link: 'cli/'},
                 {
                     text: 'Skills',
