@@ -57,6 +57,10 @@ function nav(): DefaultTheme.NavItem[] {
             text: "Changelog",
             items: [
                 {
+                    text: '0.5.2 - When all is darkest',
+                    link: '/release/0_5_2_When_all_is_darkest/'
+                },
+                {
                     text: '0.5.1 - Growing Strong',
                     link: '/release/0_5_1_Growing_Strong/'
                 },

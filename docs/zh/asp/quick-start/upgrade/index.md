@@ -18,7 +18,7 @@ ASP_BACKEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-backend:<version>
 ASP_FRONTEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-frontend:<version>
 ```
 
-`<version>` 使用目标 Release 的版本号，例如 `0.5.1`。
+`<version>` 使用目标 Release 的版本号，例如 `0.5.2`。
 <!-- release:upgrade-image-tags:end -->
 
 ## 3. 执行升级
