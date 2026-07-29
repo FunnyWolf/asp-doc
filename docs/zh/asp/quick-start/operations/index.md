@@ -9,7 +9,7 @@ docker compose ps
 ./scripts/doctor.sh
 ```
 
-`doctor.sh` 会检查 PostgreSQL、Redis、Django、定制定义和 RustFS/S3 bucket。生产环境中，升级、重启或修改定制内容后建议执行一次。
+`doctor.sh` 会先等待全部官方常驻服务进入 running/healthy 状态，再检查 PostgreSQL、Redis、Django、定制定义和 RustFS/S3 bucket。生产环境中，升级、重启或修改定制内容后建议执行一次。
 
 ## 2. 查看日志
 
@@ -19,6 +19,7 @@ docker compose ps
 docker compose logs -f asp-frontend
 docker compose logs -f asp-web
 docker compose logs -f asp-worker-elk-action
+docker compose logs -f asp-worker-dashboard-cache
 ```
 
 查看部署目录下的挂载日志：
@@ -30,6 +31,7 @@ tail -f logs/agentic-module-worker.log
 tail -f logs/agentic-case-analysis-worker.log
 tail -f logs/agentic-playbook-worker.log
 tail -f logs/elk-action-worker.log
+tail -f logs/dashboard-cache-worker.log
 ```
 
 ## 3. 重启服务
@@ -49,7 +51,7 @@ docker compose restart asp-frontend asp-web asp-asgi
 只重启后台 Worker：
 
 ```bash
-docker compose restart asp-worker-module asp-worker-case-analysis asp-worker-playbook asp-worker-elk-action
+docker compose restart asp-worker-module asp-worker-case-analysis asp-worker-playbook asp-worker-elk-action asp-worker-dashboard-cache
 ```
 
 > 修改 `.env`、`compose.yaml` 或端口映射后，使用 `docker compose up -d` 重新应用编排；只替换证书或需要进程重新读取配置时，使用 `docker compose restart <service>`。
@@ -70,7 +72,24 @@ docker compose up -d
 
 > 不要在生产环境执行 `docker compose down -v`，除非明确要删除 PostgreSQL、Redis 和 RustFS 的 Docker 数据卷。
 
-## 5. 定制内容变更
+## 5. Dashboard 缓存排障
+
+Dashboard 显示缓存正在准备、持续返回 503 或提示数据陈旧时，先检查缓存 Worker：
+
+```bash
+docker compose ps asp-worker-dashboard-cache
+docker compose logs --tail=100 asp-worker-dashboard-cache
+```
+
+如果服务已经存在但未正常刷新，可以重启：
+
+```bash
+docker compose restart asp-worker-dashboard-cache
+```
+
+Worker 会依次生成 24h、7d 和 30d 数据。首次启动或大数据量环境可能需要等待首轮刷新完成，Dashboard 才会显示数据。
+
+## 6. 定制内容变更
 
 - 只修改 Module、Playbook 或 SIEM YAML：在 [Custom Console](../../development/custom-console/) 执行 `Refresh / Validate`。
 - 修改 `custom/requirements.txt` 或公共 helper module：重新安装依赖并重启相关后端服务。

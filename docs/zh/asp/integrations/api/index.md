@@ -26,7 +26,7 @@ Authorization: Api-Key <key>
 Authorization: Bearer <access_token>
 ```
 
-Swagger UI 的 `Authorize` 面板同时支持以上两种认证方式。外部系统长期集成时优先使用 API Key，因为它不依赖用户登录会话，也更适合脚本和服务账号管理。
+Swagger UI 的 `Authorize` 面板同时支持以上两种认证方式。使用 `bearerAuth` 时只需输入 access token，Swagger UI 会自动添加 `Bearer` 前缀。外部系统长期集成时优先使用 API Key，因为它不依赖用户登录会话，也更适合脚本和服务账号管理。
 
 ## API 版本
 

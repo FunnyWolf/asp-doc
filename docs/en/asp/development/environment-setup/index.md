@@ -10,18 +10,18 @@ Local ASP development involves three backend process types:
 
 | Process | Default Port | Responsibility |
 | --- | --- | --- |
-| WSGI / Django | `8000` | Django REST API for `/api/`. |
-| ASGI / WebSocket | `8001` (optional, adjustable) | Realtime event WebSocket for `/ws/`. |
-| Workers | — | Background tasks: Module consumption, Case analysis, Playbook execution, ELK polling. |
+| WSGI / Django | `8000` | Optional Django REST API entrypoint that handles `/api/` directly. |
+| ASGI / Django + WebSocket | `8001` (adjustable) | Default Vite proxy target that handles both `/api/` and `/ws/`. |
+| Workers | — | Background tasks: Module consumption, Case analysis, Playbook execution, ELK polling, and Dashboard caching. |
 
 Routing:
 
 ```text
-/api/*    -> WSGI / Django
+/api/*    -> ASGI / Django (Vite default)
 /ws/*     -> ASGI / WebSocket
 ```
 
-> In production, the ASGI container uses internal port `8001`. If Redis Stack UI also uses `8001` locally, choose another free ASGI port and update the `/ws` proxy in `frontend/vite.config.ts`.
+> In production, the ASGI container uses internal port `8001`. If Redis Stack UI also uses `8001` locally, choose another free ASGI port and update both the `/api` and `/ws` proxies in `frontend/vite.config.ts`.
 
 ## 2. Start dependency services
 
@@ -120,7 +120,7 @@ For a setup closer to production, use Gunicorn:
 
 ## 6. Start ASGI / WebSocket
 
-The ASGI / WebSocket process provides the realtime event WebSocket:
+The ASGI process provides both the Django HTTP API and realtime event WebSocket, and is Vite's default backend:
 
 ```bash
 .venv/bin/uvicorn asp.asgi:application --host 0.0.0.0 --port 8001 --reload
@@ -130,10 +130,11 @@ ASGI routes:
 
 ```text
 /ws/*  -> Realtime event WebSocket
+/api/* -> Django HTTP API
 /      -> Django fallback
 ```
 
-> If `8001` is already used by Redis Stack UI, choose another free port and update the frontend `/ws` proxy.
+> If `8001` is already used by Redis Stack UI, choose another free port and update both the frontend `/api` and `/ws` proxies.
 
 ## 7. Start Workers
 
@@ -144,6 +145,7 @@ Start background processes as needed:
 .venv/bin/python manage.py run_agentic_case_analysis_worker
 .venv/bin/python manage.py run_agentic_playbook_worker
 .venv/bin/python manage.py run_elk_action_worker
+.venv/bin/python manage.py run_dashboard_cache_worker
 ```
 
 | Worker | Purpose |
@@ -152,8 +154,9 @@ Start background processes as needed:
 | `run_agentic_case_analysis_worker` | Runs Case AI analysis tasks. |
 | `run_agentic_playbook_worker` | Runs user-triggered Playbooks. |
 | `run_elk_action_worker` | Polls alerts from the ELK Action Index. |
+| `run_dashboard_cache_worker` | Periodically generates the Dashboard 24h, 7d, and 30d caches. |
 
-> If you do not need a feature, you do not need its Worker. For example, frontend list-page work usually only needs the Django API.
+> Dashboard requires `run_dashboard_cache_worker` to generate its first cache; without it, the Dashboard returns 503. You can omit this worker when developing other frontend list pages.
 
 ## 8. Start frontend
 
@@ -174,7 +177,7 @@ http://localhost:5173
 Default Vite proxy:
 
 ```text
-http://localhost:5173/api/*  ->  http://localhost:8000/api/*
+http://localhost:5173/api/*  ->  http://localhost:8001/api/*
 ws://localhost:5173/ws/*     ->  ws://localhost:8001/ws/*
 ```
 
@@ -183,7 +186,7 @@ If ASGI uses a different port, update `vite.config.ts` accordingly:
 ```typescript
 server: {
   proxy: {
-    '/api': { target: 'http://localhost:8000', changeOrigin: true },
+    '/api': { target: 'http://localhost:8002', changeOrigin: true },
     '/ws': { target: 'ws://localhost:8002', ws: true },
   },
 }
@@ -198,8 +201,8 @@ Development:
 ```text
 Browser (localhost:5173)
   -> Vite proxy
-    -> /ws/*     -> ASGI (localhost:8001 or custom port)  [as needed]
-    -> /api/*    -> WSGI / Django (localhost:8000)
+    -> /ws/*     -> ASGI (localhost:8001 or custom port)
+    -> /api/*    -> ASGI / Django (localhost:8001 or custom port)
 ```
 
 Production:

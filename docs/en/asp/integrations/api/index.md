@@ -26,7 +26,7 @@ Interactive users and frontend login flows can use JWT:
 Authorization: Bearer <access_token>
 ```
 
-The Swagger UI `Authorize` dialog supports both authentication methods. Prefer API keys for long-running external integrations because they do not depend on user login sessions and are easier to manage for scripts and service accounts.
+The Swagger UI `Authorize` dialog supports both authentication methods. For `bearerAuth`, enter only the access token; Swagger UI adds the `Bearer` prefix automatically. Prefer API keys for long-running external integrations because they do not depend on user login sessions and are easier to manage for scripts and service accounts.
 
 ## API versioning
 

@@ -18,7 +18,7 @@ docker compose stop
 
 tar -czf "$BACKUP_DIR/files.tar.gz" \
   --exclude='./backups' \
-  .env .env.example compose.yaml scripts custom certs logs
+  .env .env.example compose*.yaml scripts custom certs logs
 
 docker run --rm \
   -v asp-compose_postgres-data:/volumes/postgres-data:ro \
@@ -35,7 +35,7 @@ docker compose up -d
 
 备份结果包含：
 
-- `files.tar.gz`：部署目录中的 `.env`、`compose.yaml`、`scripts/`、`custom/`、`certs/` 和日志目录。
+- `files.tar.gz`：部署目录中的 `.env`、`compose.yaml`、`compose.override.yaml`（如果存在）、`scripts/`、`custom/`、`certs/` 和日志目录。
 - `volumes.tar.gz`：PostgreSQL、Redis、RustFS、custom Python packages 和 static files 的 Docker named volumes。
 
 ## 2. 全量恢复

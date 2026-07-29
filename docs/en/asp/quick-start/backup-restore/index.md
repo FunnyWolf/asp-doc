@@ -18,7 +18,7 @@ docker compose stop
 
 tar -czf "$BACKUP_DIR/files.tar.gz" \
   --exclude='./backups' \
-  .env .env.example compose.yaml scripts custom certs logs
+  .env .env.example compose*.yaml scripts custom certs logs
 
 docker run --rm \
   -v asp-compose_postgres-data:/volumes/postgres-data:ro \
@@ -35,7 +35,7 @@ docker compose up -d
 
 The backup contains:
 
-- `files.tar.gz`: `.env`, `compose.yaml`, `scripts/`, `custom/`, `certs/`, and the log directory.
+- `files.tar.gz`: `.env`, `compose.yaml`, `compose.override.yaml` when present, `scripts/`, `custom/`, `certs/`, and the log directory.
 - `volumes.tar.gz`: Docker named volumes for PostgreSQL, Redis, RustFS, custom Python packages, and static files.
 
 ## 2. Full restore

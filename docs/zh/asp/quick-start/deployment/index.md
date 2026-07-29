@@ -82,6 +82,7 @@ Compose 默认包含：
 - `asp-worker-case-analysis`：Case Analysis Worker。
 - `asp-worker-playbook`：Playbook Worker。
 - `asp-worker-elk-action`：ELK Action Worker。
+- `asp-worker-dashboard-cache`：定时生成 Dashboard 24h、7d 和 30d 缓存。
 - `postgres`：PostgreSQL。
 - `redis-stack`：Redis Stack。
 - `rustfs`：RustFS / S3-compatible object storage。
@@ -145,7 +146,17 @@ ASP_RUSTFS_CONSOLE_PORT=9001
 
 > 默认绑定 `0.0.0.0`，适合服务器部署。生产环境应结合防火墙或 VPN 控制管理界面的访问范围。
 
-## 8. 定制目录
+## 8. Compose 定制
+
+`init.sh` 会在首次初始化时创建带说明注释和 `services: {}` 空映射的 `compose.override.yaml`。Docker Compose 会自动将它与官方 `compose.yaml` 合并。
+
+- 密码、端口、镜像等已有配置优先写入 `.env`。
+- 新增 volume、环境变量、command 或其他服务级覆盖时，编辑 `compose.override.yaml`。
+- 托管升级会替换官方 `compose.yaml`，但永不覆盖 `.env` 和 `compose.override.yaml`。
+
+不要直接修改官方 `compose.yaml`，否则下一次升级会将这些改动备份后替换。完整升级行为见[升级](../upgrade/)。
+
+## 9. 定制目录
 
 部署包中的 `custom/` 用于放置用户定制内容：
 
@@ -166,7 +177,7 @@ docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
 docker compose restart asp-web asp-worker-module asp-worker-playbook
 ```
 
-## 9. 日志
+## 10. 日志
 
 Nginx 和后端进程日志会挂载到部署目录的 `logs/`：
 
@@ -179,6 +190,7 @@ logs/agentic-module-worker.log
 logs/agentic-case-analysis-worker.log
 logs/agentic-playbook-worker.log
 logs/elk-action-worker.log
+logs/dashboard-cache-worker.log
 ```
 
 容器标准输出和标准错误仍可通过 `docker compose logs` 查看。

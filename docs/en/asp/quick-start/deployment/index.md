@@ -82,6 +82,7 @@ Compose includes:
 - `asp-worker-case-analysis`: Case Analysis Worker.
 - `asp-worker-playbook`: Playbook Worker.
 - `asp-worker-elk-action`: ELK Action Worker.
+- `asp-worker-dashboard-cache`: Periodically generates the Dashboard 24h, 7d, and 30d caches.
 - `postgres`: PostgreSQL.
 - `redis-stack`: Redis Stack.
 - `rustfs`: RustFS / S3-compatible object storage.
@@ -145,7 +146,17 @@ ASP_RUSTFS_CONSOLE_PORT=9001
 
 > The default bind address is `0.0.0.0`, which is suitable for server deployment. In production, use firewall or VPN controls to restrict access to management UIs.
 
-## 8. Custom directory
+## 8. Compose customization
+
+On first initialization, `init.sh` creates a `compose.override.yaml` with explanatory comments and an empty `services: {}` mapping. Docker Compose automatically merges it with the official `compose.yaml`.
+
+- Keep supported passwords, ports, and image settings in `.env`.
+- Edit `compose.override.yaml` for service-level additions such as volumes, environment variables, or command overrides.
+- Managed upgrades replace the official `compose.yaml` but never overwrite `.env` or `compose.override.yaml`.
+
+Do not edit the official `compose.yaml` directly; the next upgrade backs up and replaces those changes. See [Upgrade](../upgrade/) for the complete behavior.
+
+## 9. Custom directory
 
 The package uses `custom/` for user customizations:
 
@@ -166,7 +177,7 @@ docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
 docker compose restart asp-web asp-worker-module asp-worker-playbook
 ```
 
-## 9. Logs
+## 10. Logs
 
 Nginx and backend process logs are mounted to `logs/`:
 
@@ -179,6 +190,7 @@ logs/agentic-module-worker.log
 logs/agentic-case-analysis-worker.log
 logs/agentic-playbook-worker.log
 logs/elk-action-worker.log
+logs/dashboard-cache-worker.log
 ```
 
 Container stdout and stderr are still available through `docker compose logs`.

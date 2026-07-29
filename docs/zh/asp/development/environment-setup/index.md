@@ -10,18 +10,18 @@ ASP 本地开发会涉及三类后端进程：
 
 | 进程 | 默认端口 | 职责 |
 | --- | --- | --- |
-| WSGI / Django | `8000` | Django REST API，处理 `/api/`。 |
-| ASGI / WebSocket | `8001`（按需，可调整） | 实时事件 WebSocket，处理 `/ws/`。 |
-| Workers | — | 后台任务：Module 消费、Case 分析、Playbook 执行、ELK 轮询。 |
+| WSGI / Django | `8000` | 可选的 Django REST API 入口，直接处理 `/api/`。 |
+| ASGI / Django + WebSocket | `8001`（可调整） | Vite 默认代理目标，同时处理 `/api/` 和 `/ws/`。 |
+| Workers | — | 后台任务：Module 消费、Case 分析、Playbook 执行、ELK 轮询和 Dashboard 缓存。 |
 
 路由关系：
 
 ```text
-/api/*    -> WSGI / Django
+/api/*    -> ASGI / Django（Vite 默认）
 /ws/*     -> ASGI / WebSocket
 ```
 
-> 生产环境中 ASGI 容器内部使用 `8001`。本地如果同时启用 Redis Stack UI 并占用 `8001`，可以为 ASGI 选择其他空闲端口，并同步更新 `frontend/vite.config.ts` 的 `/ws` 代理。
+> 生产环境中 ASGI 容器内部使用 `8001`。本地如果同时启用 Redis Stack UI 并占用 `8001`，可以为 ASGI 选择其他空闲端口，并同步更新 `frontend/vite.config.ts` 的 `/api` 和 `/ws` 代理。
 
 ## 2. 启动依赖服务
 
@@ -120,7 +120,7 @@ uv sync
 
 ## 6. 启动 ASGI / WebSocket
 
-ASGI / WebSocket 进程用于提供实时事件 WebSocket：
+ASGI 进程同时提供 Django HTTP API 和实时事件 WebSocket，也是 Vite 的默认后端：
 
 ```bash
 .venv/bin/uvicorn asp.asgi:application --host 0.0.0.0 --port 8001 --reload
@@ -130,10 +130,11 @@ ASGI 路由：
 
 ```text
 /ws/*  -> 实时事件 WebSocket
+/api/* -> Django HTTP API
 /      -> Django fallback
 ```
 
-> 如果 `8001` 已被 Redis Stack UI 占用，改用其他空闲端口，并同步更新前端 `/ws` 代理。
+> 如果 `8001` 已被 Redis Stack UI 占用，改用其他空闲端口，并同步更新前端 `/api` 和 `/ws` 代理。
 
 ## 7. 启动 Workers
 
@@ -144,6 +145,7 @@ ASGI 路由：
 .venv/bin/python manage.py run_agentic_case_analysis_worker
 .venv/bin/python manage.py run_agentic_playbook_worker
 .venv/bin/python manage.py run_elk_action_worker
+.venv/bin/python manage.py run_dashboard_cache_worker
 ```
 
 | Worker | 作用 |
@@ -152,8 +154,9 @@ ASGI 路由：
 | `run_agentic_case_analysis_worker` | 执行 Case AI 分析任务。 |
 | `run_agentic_playbook_worker` | 执行用户触发的 Playbook。 |
 | `run_elk_action_worker` | 从 ELK Action Index 轮询告警。 |
+| `run_dashboard_cache_worker` | 定时生成 Dashboard 24h、7d 和 30d 缓存。 |
 
-> 不需要相关功能时可以不启动对应 Worker。例如只开发前端列表页时，通常只需要 Django API。
+> Dashboard 依赖 `run_dashboard_cache_worker` 生成首个缓存；未启动时 Dashboard 会返回 503。只开发其他前端列表页时，可以不启动该 Worker。
 
 ## 8. 启动前端
 
@@ -174,7 +177,7 @@ http://localhost:5173
 默认 Vite 代理：
 
 ```text
-http://localhost:5173/api/*  ->  http://localhost:8000/api/*
+http://localhost:5173/api/*  ->  http://localhost:8001/api/*
 ws://localhost:5173/ws/*     ->  ws://localhost:8001/ws/*
 ```
 
@@ -183,7 +186,7 @@ ws://localhost:5173/ws/*     ->  ws://localhost:8001/ws/*
 ```typescript
 server: {
   proxy: {
-    '/api': { target: 'http://localhost:8000', changeOrigin: true },
+    '/api': { target: 'http://localhost:8002', changeOrigin: true },
     '/ws': { target: 'ws://localhost:8002', ws: true },
   },
 }
@@ -198,8 +201,8 @@ server: {
 ```text
 Browser (localhost:5173)
   -> Vite proxy
-    -> /ws/*     -> ASGI (localhost:8001 或自定义端口)  [按需]
-    -> /api/*    -> WSGI / Django (localhost:8000)
+    -> /ws/*     -> ASGI (localhost:8001 或自定义端口)
+    -> /api/*    -> ASGI / Django (localhost:8001 或自定义端口)
 ```
 
 生产环境：
