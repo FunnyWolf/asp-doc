@@ -53,7 +53,44 @@ docker compose run --rm \
   asp-custom-deps
 ```
 
-## 3. 应用变更
+## 3. 管理自定义变量
+
+Admin 可以在 `Custom > Variables` 中管理自定义 Module 和 Playbook 使用的字符串变量。变量 key 只能包含大写字母、数字和下划线，并且创建后不能修改。
+
+在自定义代码中通过基类读取变量：
+
+```python
+class Playbook(BasePlaybook):
+    def run(self):
+        base_url = self.get_variable("EDR_BASE_URL")
+        token = self.get_variable("EDR_API_TOKEN")
+        if not base_url or not token:
+            raise ValueError("EDR custom variables are not configured.")
+```
+
+`BaseModule` 的读取方式相同：
+
+```python
+class Module(BaseModule):
+    NAME = "EDR alert processor"
+    STREAM_NAME = "EDR-Alerts"
+
+    def run(self, message):
+        base_url = self.get_variable("EDR_BASE_URL")
+        token = self.get_variable("EDR_API_TOKEN")
+        if not base_url or not token:
+            raise ValueError("EDR custom variables are not configured.")
+
+        # 使用 message、base_url 和 token 处理告警。
+```
+
+`BasePlaybook.get_variable()` 和 `BaseModule.get_variable()` 每次都会读取数据库中的当前值。变量不存在、被禁用或已删除时返回 `None`。value 始终是字符串，JSON、boolean 和 number 需要由自定义代码解析。
+
+::: warning Secret 不会加密存储
+Secret 只会在普通 Admin API 和列表中隐藏，数据库中仍保存明文。数据库管理员和拥有数据库备份的人可以读取这些值。请只安装可信的自定义代码，不要把 Secret 写入日志、任务摘要、Enrichment 或异常信息。
+:::
+
+## 4. 应用变更
 
 只修改 Module、Playbook 或 SIEM YAML 时，在 [Custom Console](../custom-console/) 对应 Tab 中执行 `Refresh / Validate`。
 
@@ -65,7 +102,7 @@ docker compose restart asp-web asp-worker-module asp-worker-playbook
 ./scripts/doctor.sh
 ```
 
-## 4. Compose 覆盖配置
+## 5. Compose 覆盖配置
 
 `init.sh` 会在文件不存在时创建 `compose.override.yaml`。Docker Compose 会自动将它与官方 `compose.yaml` 合并。
 

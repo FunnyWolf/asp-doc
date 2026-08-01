@@ -9,7 +9,7 @@ Changing the directory name changes the Docker Compose project name and named vo
 :::
 
 ::: warning Protect backup files
-Backups contain `.env`, certificates, databases, object storage, and logs, and may include secrets, API keys, alerts, and investigation records. Encrypt them and restrict access.
+Backups contain `.env`, certificates, databases, object storage, and logs, and may include secrets, API keys, alerts, and investigation records. Secret and plain Custom Variable values are stored as plaintext in PostgreSQL and are included in backups. Encrypt them and restrict access.
 :::
 
 ## 1. Create a full backup
