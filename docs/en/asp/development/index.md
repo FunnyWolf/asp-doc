@@ -19,7 +19,7 @@ The main extension points currently open for user custom development are Alert I
 | Module | `custom\modules\*.py` | Consumes raw alerts from Redis Stream, generates Case / Alert / Artifact. |
 | Playbook | `custom\playbooks\*.py` / `backend\playbooks\*.py` | Triggers user-initiated automation tasks from Case. |
 
-In production, only `custom/` is loaded by default for Module and SIEM YAML. The `backend\custom\` in the source repository can serve as local development examples; the `custom/` in the release package is an empty template by default. Playbook preserves built-in product capabilities and also allows appending or overriding through `custom\playbooks\*.py`.
+In production, only `custom/` is loaded by default for Module and SIEM YAML. The `backend\custom\` in the source repository can serve as local development examples; `init.sh` creates an empty `custom/` directory structure in the deployment directory. Playbook preserves built-in product capabilities and also allows appending or overriding through `custom\playbooks\*.py`.
 
 ## Data Flow
 
@@ -38,13 +38,7 @@ Alert Ingestion writes SIEM detections into Streams; Module reduces noise and st
 
 After modifying Module, Playbook, or SIEM YAML, click `Refresh / Validate` in the corresponding [Custom Console](custom-console/) tab to rescan and view loading results. Loading failures display file path and exception information, and write to Audit Log.
 
-If new or upgraded Python dependencies are added, first update `custom\requirements.txt`, then execute:
-
-```bash
-docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
-```
-
-After dependency packages or common helper module changes, related containers need to be restarted; simple script definition or YAML changes can be confirmed through refresh/validate.
+After dependency packages or shared helper changes, reinstall dependencies and restart related containers. See [Custom Content Deployment](custom-deployment/) for the Compose directory and deployment workflow.
 
 ## Current Examples
 
@@ -66,6 +60,8 @@ The backend currently includes the following Playbook examples:
 Read in this order:
 
 - [Environment Setup](environment-setup/) — Prepare the source development environment and custom directory.
+- [Custom Content Deployment](custom-deployment/) — Deploy custom code, configuration, and dependencies to Compose.
+- [Service Management UIs](management-uis/) — Access Redis Stack UI and RustFS Console.
 - [Mock Data](mock-data/) — Generate workspace data or SIEM test logs.
 - [Alert Ingestion](alert-ingestion/) — Learn how Webhook / ELK Index Action writes SIEM alerts into Redis Stream.
 - [SIEM YAML](siem-yaml/) — Learn how to maintain index configuration for Harness Agent queries.

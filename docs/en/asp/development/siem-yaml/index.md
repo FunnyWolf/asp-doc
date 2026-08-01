@@ -24,7 +24,7 @@ The backend currently only loads configuration from `custom\data\siem\*.yaml`. O
 
 After modifying YAML, click `Refresh / Validate` in [Custom Console](../custom-console/) → `SIEM YAML` to rescan and review the field table and key fields.
 
-The `custom\data\siem\` in the release package is an empty template by default and does not include test YAML.
+The `custom\data\siem\` directory created by `init.sh` does not include test YAML.
 
 ## Basic Structure
 

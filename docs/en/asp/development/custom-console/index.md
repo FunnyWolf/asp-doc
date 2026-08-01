@@ -120,4 +120,4 @@ Creating or substantially updating YAML usually requires understanding log struc
 - [Playbook Development](../playbook/) — Write Case-triggered automation tasks.
 - [SIEM YAML](../siem-yaml/) — Maintain index field definitions queryable by Harness Agents.
 - [Custom Examples](../custom-examples/) — Learn how source examples connect into end-to-end flows.
-- [Deployment: Custom Directory](../../quick-start/deployment/#custom-directory) — Learn the `custom/` directory structure and dependency installation workflow in deployment packages.
+- [Custom Content Deployment](../custom-deployment/) — Learn the Compose `custom/` directory, dependency installation, and restart workflow.

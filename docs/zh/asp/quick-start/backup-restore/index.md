@@ -1,83 +1,73 @@
 # 备份 & 恢复
 
-本页只提供一套简单可靠的方案：**停机全量备份和恢复**。备份和恢复都必须在目录名为 `asp-compose` 的部署目录中执行，避免 Docker Compose project name 变化导致 volume 名称变化。
+ASP 提供停机全量备份和恢复脚本。备份包含部署文件、配置、证书、日志以及全部 Docker named volumes。
 
-> 不要执行 `docker compose down -v`。`-v` 会删除 PostgreSQL、Redis、RustFS 等 Docker named volumes。
+::: warning 保持部署目录名称不变
+备份和恢复都必须在名为 `asp-compose` 的部署目录中执行。
 
-> 备份文件会包含 `.env`、证书、数据库、对象存储和日志，可能包含密钥、API Key、告警数据和调查记录。请加密保存备份，并限制访问权限。
+修改目录名会改变 Docker Compose project name 和数据卷名称，导致脚本拒绝执行。
+:::
 
-## 1. 全量备份
+::: warning 保护备份文件
+备份包含 `.env`、证书、数据库、对象存储和日志，可能包含密钥、API Key、告警数据和调查记录。请加密保存并限制访问权限。
+:::
+
+## 1. 创建全量备份
 
 在 `asp-compose/` 目录中执行：
 
 ```bash
-BACKUP_DIR="$PWD/backups/asp-full-$(date +%Y%m%d%H%M%S)"
-mkdir -p "$BACKUP_DIR"
-
-docker compose stop
-
-tar -czf "$BACKUP_DIR/files.tar.gz" \
-  --exclude='./backups' \
-  .env .env.example compose*.yaml scripts custom certs logs
-
-docker run --rm \
-  -v asp-compose_postgres-data:/volumes/postgres-data:ro \
-  -v asp-compose_redis-data:/volumes/redis-data:ro \
-  -v asp-compose_rustfs-data:/volumes/rustfs-data:ro \
-  -v asp-compose_custom-python-packages:/volumes/custom-python-packages:ro \
-  -v asp-compose_static-files:/volumes/static-files:ro \
-  -v "$BACKUP_DIR:/backup" \
-  alpine sh -lc 'cd /volumes && tar -czf /backup/volumes.tar.gz postgres-data redis-data rustfs-data custom-python-packages static-files'
-
-docker compose up -d
-./scripts/doctor.sh
+./scripts/backup.sh
 ```
 
-备份结果包含：
+脚本会停止服务、创建备份、重新启动服务并运行 `doctor.sh`。默认备份目录：
 
-- `files.tar.gz`：部署目录中的 `.env`、`compose.yaml`、`compose.override.yaml`（如果存在）、`scripts/`、`custom/`、`certs/` 和日志目录。
-- `volumes.tar.gz`：PostgreSQL、Redis、RustFS、custom Python packages 和 static files 的 Docker named volumes。
+```text
+backups/asp-full-<timestamp>/
+```
 
-## 2. 全量恢复
+如需写入其他磁盘，指定备份根目录：
 
-> 恢复会覆盖当前部署目录和 Docker named volumes 中的数据。执行前请确认当前环境可以被备份内容替换。
+```bash
+./scripts/backup.sh /mnt/asp-backups
+```
+
+每个备份目录包含：
+
+| 文件 | 内容 |
+| --- | --- |
+| `files.tar.gz` | `.env`、Compose 配置、脚本、定制内容、证书和日志。 |
+| `volumes.tar.gz` | PostgreSQL、Redis、RustFS、定制 Python 依赖和静态文件 volumes。 |
+| `manifest.txt` | 备份格式、时间和 Compose project 信息。 |
+| `SHA256SUMS` | 两个归档的 SHA-256。 |
+
+备份期间 ASP 会暂时停止。脚本不会自动删除旧备份，请根据磁盘容量自行维护保留策略。
+
+## 2. 恢复前准备
 
 恢复前确认：
 
-- 恢复目录名仍然是 `asp-compose`。
-- `BACKUP_DIR` 指向的备份目录中已经有 `files.tar.gz` 和 `volumes.tar.gz`。
-- 如果恢复到新机器，先安装 Docker 和 Docker Compose。
+- 当前目录名为 `asp-compose`。
+- 目标备份目录包含 `manifest.txt`、`SHA256SUMS`、`files.tar.gz` 和 `volumes.tar.gz`。
+- 如果恢复到新机器，已经安装 Docker 和 Docker Compose，并把 ASP Compose 发布包解压为 `asp-compose/`；不需要先执行初始化。
+
+::: danger 恢复会覆盖当前数据
+恢复脚本会替换当前部署文件，并清空 PostgreSQL、Redis、RustFS、定制 Python 依赖和静态文件 volumes 后写入备份数据。该操作不会自动备份当前环境。
+:::
+
+## 3. 执行全量恢复
 
 在要恢复的 `asp-compose/` 目录中执行：
 
 ```bash
-BACKUP_DIR=/path/to/asp-full-backup
-
-tar -xzf "$BACKUP_DIR/files.tar.gz" -C .
-
-docker compose down --remove-orphans
-
-docker run --rm \
-  -v asp-compose_postgres-data:/volumes/postgres-data \
-  -v asp-compose_redis-data:/volumes/redis-data \
-  -v asp-compose_rustfs-data:/volumes/rustfs-data \
-  -v asp-compose_custom-python-packages:/volumes/custom-python-packages \
-  -v asp-compose_static-files:/volumes/static-files \
-  -v "$BACKUP_DIR:/backup" \
-  alpine sh -lc '
-    for dir in postgres-data redis-data rustfs-data custom-python-packages static-files; do
-      rm -rf "/volumes/$dir"/* "/volumes/$dir"/.[!.]* "/volumes/$dir"/..?*
-    done
-    tar -xzf /backup/volumes.tar.gz -C /volumes
-  '
-
-docker compose up -d
-./scripts/doctor.sh
+./scripts/restore.sh /path/to/asp-full-backup
 ```
 
-> 如果恢复目录不是 `asp-compose`，Docker Compose 默认生成的 volume 名称会变化，例如不再是 `asp-compose_postgres-data`。这会导致服务看不到恢复的数据。
+脚本会先校验 manifest、SHA-256、归档文件和 Compose 配置，再停止当前服务并执行恢复。完整恢复后会启动服务并运行 `doctor.sh`。
+
+如果部署文件或 volume 恢复失败，脚本不会启动服务。根据命令输出修复问题后，再重新执行恢复。
 
 ## 下一步
 
-- [升级](../upgrade/) — 在升级前后执行备份和健康检查。
-- [重启 & 运维](../operations/) — 查看服务状态、日志和常用重启命令。
+- [升级](../upgrade/) — 在升级前创建停机全量备份。
+- [重启 & 运维](../operations/) — 查看服务状态和日志。

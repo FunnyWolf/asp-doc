@@ -24,7 +24,7 @@ backend\custom\data\siem\*.yaml
 
 修改 YAML 后，可以在 [Custom Console](../custom-console/) → `SIEM YAML` 中点击 `Refresh / Validate` 重新扫描，并查看字段表和关键字段。
 
-发布包中的 `custom\data\siem\` 默认是空模板，不会自带测试 YAML。
+`init.sh` 创建的 `custom\data\siem\` 默认不包含测试 YAML。
 
 ## 基本结构
 

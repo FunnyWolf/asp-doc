@@ -115,8 +115,8 @@ function sidebarASP(rootBase = '/asp/'): DefaultTheme.SidebarItem[] {
             base: `${rootBase}quick-start/`,
             items: [
                 {text: 'Deployment', link: 'deployment/'},
+                {text: 'Environment Variables', link: 'environment-variables/'},
                 {text: 'First Login', link: 'first-login/'},
-                {text: 'Basic Configuration', link: 'basic-configuration/'},
                 {text: 'Restart & Operations', link: 'operations/'},
                 {text: 'Backup & Restore', link: 'backup-restore/'},
                 {text: 'Upgrade', link: 'upgrade/'},
@@ -226,6 +226,8 @@ function sidebarASP(rootBase = '/asp/'): DefaultTheme.SidebarItem[] {
             items: [
                 {text: 'Overview', link: 'index/'},
                 {text: 'Environment Setup', link: 'environment-setup/'},
+                {text: 'Custom Content Deployment', link: 'custom-deployment/'},
+                {text: 'Service Management UIs', link: 'management-uis/'},
                 {text: 'Mock Data', link: 'mock-data/'},
                 {
                     text: 'Alert Ingestion',

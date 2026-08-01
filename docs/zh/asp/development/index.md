@@ -19,7 +19,7 @@
 | Module | `custom\modules\*.py` | 消费 Redis Stream 中的原始告警，生成 Case / Alert / Artifact。 |
 | Playbook | `custom\playbooks\*.py` / `backend\playbooks\*.py` | 从 Case 触发用户主动执行的自动化任务。 |
 
-生产运行时默认只从 `custom/` 加载 Module 和 SIEM YAML。源码仓库中的 `backend\custom\` 可作为本地开发样例；发布包中的 `custom/` 默认是空模板。Playbook 保留产品内置能力，也允许通过 `custom\playbooks\*.py` 追加或覆盖。
+生产运行时默认只从 `custom/` 加载 Module 和 SIEM YAML。源码仓库中的 `backend\custom\` 可作为本地开发样例；`init.sh` 会在部署目录中创建空的 `custom/` 目录结构。Playbook 保留产品内置能力，也允许通过 `custom\playbooks\*.py` 追加或覆盖。
 
 ## 数据流
 
@@ -38,13 +38,7 @@ Mock Data / SIEM Rule
 
 修改 Module、Playbook 或 SIEM YAML 后，可以在 [Custom Console](custom-console/) 对应 Tab 中点击 `Refresh / Validate` 重新扫描并查看加载结果。加载失败会显示文件路径和异常信息，并写入 Audit Log。
 
-如果新增或升级了 Python 依赖，先更新 `custom\requirements.txt`，再执行：
-
-```bash
-docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
-```
-
-依赖包或公共 helper module 变更后，需要重启相关容器；单纯脚本定义或 YAML 变更可通过刷新/校验确认。
+依赖包或公共 helper module 变更后，需要重新安装依赖并重启相关容器；单纯脚本定义或 YAML 变更可通过刷新/校验确认。Compose 环境中的目录、依赖安装和重启流程见[定制内容部署](custom-deployment/)。
 
 ## 当前示例
 
@@ -66,6 +60,8 @@ docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
 建议按以下顺序阅读：
 
 - [开发环境搭建](environment-setup/) — 准备源码开发环境和 custom 目录。
+- [定制内容部署](custom-deployment/) — 把自定义代码、配置和依赖交付到 Compose 环境。
+- [服务管理界面](management-uis/) — 登录 Redis Stack UI 和 RustFS Console。
 - [Mock 数据](mock-data/) — 生成工作台数据或 SIEM 测试日志。
 - [告警接入](alert-ingestion/) — 了解如何通过 Webhook / ELK Index Action 将 SIEM 告警写入 Redis Stream。
 - [SIEM YAML](siem-yaml/) — 了解如何为 Harness Agent 查询维护索引配置。

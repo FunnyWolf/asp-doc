@@ -117,4 +117,4 @@ SIEM YAML Tab 展示每个 YAML 定义的 index、后端、字段数量、关键
 - [Playbook 开发](../playbook/) — 编写 Case 触发的自动化任务。
 - [SIEM YAML](../siem-yaml/) — 维护 Harness Agent 可查询的索引字段定义。
 - [Custom Examples](../custom-examples/) — 了解源码示例如何组合成端到端链路。
-- [部署：定制目录](../../quick-start/deployment/#定制目录) — 了解部署包中 `custom/` 的目录结构和依赖安装方式。
+- [定制内容部署](../custom-deployment/) — 了解 Compose 部署中的 `custom/` 目录、依赖安装和重启流程。

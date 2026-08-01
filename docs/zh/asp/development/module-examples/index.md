@@ -61,7 +61,7 @@ python manage.py run_agentic_module_worker
 
 ## 当前示例
 
-源码仓库中的示例脚本位于 `backend\custom\modules\`，raw alert 样本位于 `backend\custom\data\modules\`。发布包中的 `custom/` 默认是空模板，不会自带这些测试样例。
+源码仓库中的示例脚本位于 `backend\custom\modules\`，raw alert 样本位于 `backend\custom\data\modules\`。`init.sh` 创建的 `custom/` 目录不会自带这些测试样例。
 
 - `aws_iam_privilege_escalation_attach_user_policy.py`
   - 处理 AWS CloudTrail `AttachUserPolicy` 高危 IAM 行为。

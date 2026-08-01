@@ -1,83 +1,73 @@
 # Backup & Restore
 
-This page provides one simple and reliable approach: **stopped full backup and restore**. Run both backup and restore from a deployment directory named `asp-compose`, so the Docker Compose project name and volume names stay unchanged.
+ASP provides scripts for stopped full backups and restores. A backup contains deployment files, settings, certificates, logs, and all Docker named volumes.
 
-> Do not run `docker compose down -v`. The `-v` flag deletes Docker named volumes for PostgreSQL, Redis, RustFS, and other persistent data.
+::: warning Keep the deployment directory name
+Run backup and restore from a deployment directory named `asp-compose`.
 
-> Backup files contain `.env`, certificates, databases, object storage, and logs. They may include secrets, API Keys, alert data, and investigation records. Encrypt backups and restrict access.
+Changing the directory name changes the Docker Compose project name and named volume names, so the scripts refuse to run.
+:::
 
-## 1. Full backup
+::: warning Protect backup files
+Backups contain `.env`, certificates, databases, object storage, and logs, and may include secrets, API keys, alerts, and investigation records. Encrypt them and restrict access.
+:::
 
-Run this in the `asp-compose/` directory:
+## 1. Create a full backup
 
-```bash
-BACKUP_DIR="$PWD/backups/asp-full-$(date +%Y%m%d%H%M%S)"
-mkdir -p "$BACKUP_DIR"
-
-docker compose stop
-
-tar -czf "$BACKUP_DIR/files.tar.gz" \
-  --exclude='./backups' \
-  .env .env.example compose*.yaml scripts custom certs logs
-
-docker run --rm \
-  -v asp-compose_postgres-data:/volumes/postgres-data:ro \
-  -v asp-compose_redis-data:/volumes/redis-data:ro \
-  -v asp-compose_rustfs-data:/volumes/rustfs-data:ro \
-  -v asp-compose_custom-python-packages:/volumes/custom-python-packages:ro \
-  -v asp-compose_static-files:/volumes/static-files:ro \
-  -v "$BACKUP_DIR:/backup" \
-  alpine sh -lc 'cd /volumes && tar -czf /backup/volumes.tar.gz postgres-data redis-data rustfs-data custom-python-packages static-files'
-
-docker compose up -d
-./scripts/doctor.sh
-```
-
-The backup contains:
-
-- `files.tar.gz`: `.env`, `compose.yaml`, `compose.override.yaml` when present, `scripts/`, `custom/`, `certs/`, and the log directory.
-- `volumes.tar.gz`: Docker named volumes for PostgreSQL, Redis, RustFS, custom Python packages, and static files.
-
-## 2. Full restore
-
-> Restore overwrites data in the current deployment directory and Docker named volumes. Confirm that the current environment can be replaced by the backup contents before continuing.
-
-Before restoring, confirm:
-
-- The restore directory name is still `asp-compose`.
-- The directory referenced by `BACKUP_DIR` contains `files.tar.gz` and `volumes.tar.gz`.
-- If restoring to a new machine, Docker and Docker Compose are already installed.
-
-Run this in the target `asp-compose/` directory:
+Run from `asp-compose/`:
 
 ```bash
-BACKUP_DIR=/path/to/asp-full-backup
-
-tar -xzf "$BACKUP_DIR/files.tar.gz" -C .
-
-docker compose down --remove-orphans
-
-docker run --rm \
-  -v asp-compose_postgres-data:/volumes/postgres-data \
-  -v asp-compose_redis-data:/volumes/redis-data \
-  -v asp-compose_rustfs-data:/volumes/rustfs-data \
-  -v asp-compose_custom-python-packages:/volumes/custom-python-packages \
-  -v asp-compose_static-files:/volumes/static-files \
-  -v "$BACKUP_DIR:/backup" \
-  alpine sh -lc '
-    for dir in postgres-data redis-data rustfs-data custom-python-packages static-files; do
-      rm -rf "/volumes/$dir"/* "/volumes/$dir"/.[!.]* "/volumes/$dir"/..?*
-    done
-    tar -xzf /backup/volumes.tar.gz -C /volumes
-  '
-
-docker compose up -d
-./scripts/doctor.sh
+./scripts/backup.sh
 ```
 
-> If the restore directory is not named `asp-compose`, Docker Compose generates different default volume names, for example no longer `asp-compose_postgres-data`. Services will then not see the restored data.
+The script stops services, creates the backup, starts services, and runs `doctor.sh`. The default output directory is:
+
+```text
+backups/asp-full-<timestamp>/
+```
+
+Use another backup root when needed:
+
+```bash
+./scripts/backup.sh /mnt/asp-backups
+```
+
+Each backup contains:
+
+| File | Content |
+| --- | --- |
+| `files.tar.gz` | `.env`, Compose files, scripts, custom content, certificates, and logs. |
+| `volumes.tar.gz` | PostgreSQL, Redis, RustFS, custom Python dependencies, and static file volumes. |
+| `manifest.txt` | Backup format, timestamp, and Compose project information. |
+| `SHA256SUMS` | SHA-256 checksums for both archives. |
+
+ASP is temporarily unavailable during backup. The script does not remove old backups automatically.
+
+## 2. Prepare to restore
+
+Confirm:
+
+- The current directory is named `asp-compose`.
+- The backup contains `manifest.txt`, `SHA256SUMS`, `files.tar.gz`, and `volumes.tar.gz`.
+- For a new machine, Docker and Docker Compose are installed and the ASP Compose package has been extracted as `asp-compose/`; do not initialize it.
+
+::: danger Restore overwrites current data
+Restore replaces deployment files and clears the PostgreSQL, Redis, RustFS, custom Python dependency, and static file volumes before loading backup data. It does not back up the current environment automatically.
+:::
+
+## 3. Restore
+
+Run from the `asp-compose/` directory to restore:
+
+```bash
+./scripts/restore.sh /path/to/asp-full-backup
+```
+
+The script validates the manifest, SHA-256 checksums, archives, and Compose configuration before stopping services. After a complete restore it starts services and runs `doctor.sh`.
+
+If file or volume restoration fails, services remain stopped. Fix the reported problem and run restore again.
 
 ## Next Steps
 
-- [Upgrade](../upgrade/) — Run backups and health checks before and after upgrades.
-- [Restart & Operations](../operations/) — View service status, logs, and common restart commands.
+- [Upgrade](../upgrade/) — Create a stopped full backup before upgrading.
+- [Restart & Operations](../operations/) — Check service status and logs.

@@ -2,7 +2,7 @@
 
 Custom Examples explains how to use the source-tree custom examples. It is not a new extension mechanism; it groups examples into two parts: Custom Module and Custom Playbook.
 
-> The release package `custom/` directory is an empty template by default and does not include these test examples. Use `backend/custom/` in the source repository as a local development reference. If you want to test examples in a Compose deployment, copy only the examples you need into the deployment `custom/` directory.
+> The `custom/` directory created by `init.sh` does not include these test examples. Use `backend/custom/` in the source repository as a local development reference. If you want to test examples in a Compose deployment, copy only the examples you need into the deployment `custom/` directory.
 
 ## Two example types
 

@@ -114,8 +114,8 @@ function sidebarASP(): DefaultTheme.SidebarItem[] {
             base: '/zh/asp/quick-start/',
             items: [
                 {text: '部署', link: 'deployment/'},
+                {text: '环境变量', link: 'environment-variables/'},
                 {text: '首次登录', link: 'first-login/'},
-                {text: '基础配置', link: 'basic-configuration/'},
                 {text: '重启 & 运维', link: 'operations/'},
                 {text: '备份 & 恢复', link: 'backup-restore/'},
                 {text: '升级', link: 'upgrade/'},
@@ -225,6 +225,8 @@ function sidebarASP(): DefaultTheme.SidebarItem[] {
             items: [
                 {text: '总览', link: 'index/'},
                 {text: '开发环境搭建', link: 'environment-setup/'},
+                {text: '定制内容部署', link: 'custom-deployment/'},
+                {text: '服务管理界面', link: 'management-uis/'},
                 {text: 'Mock 数据', link: 'mock-data/'},
                 {
                     text: '告警接入',

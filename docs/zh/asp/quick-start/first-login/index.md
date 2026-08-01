@@ -10,7 +10,7 @@ ASP 支持 Platform 账号和 LDAP 账号登录。登录页提供 Platform / LDA
 
 ## Platform 账号
 
-Platform 账号由 Django 用户系统管理。首次部署后，管理员账号需要在后端命令行创建：
+Platform 账号由 Django 用户系统管理。如果部署时尚未创建管理员账号，在后端命令行执行：
 
 ```bash
 docker compose exec asp-web python manage.py createsuperuser
@@ -51,6 +51,6 @@ Platform 用户不能通过 LDAP 登录，LDAP 用户也不能通过 Platform �
 
 ## 下一步
 
-- [基础配置](../basic-configuration/) — 配置 LLM、SIEM、威胁情报和 Runtime。
+- [系统设置](../../settings/) — 配置 LLM、SIEM、威胁情报和 Runtime。
 - [用户管理](../../settings/users/) — 创建团队成员账号。
 - [个人中心](../../workspace/personal-center/) — 维护个人资料，必要时创建 API Key。

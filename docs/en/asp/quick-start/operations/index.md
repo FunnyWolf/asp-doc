@@ -1,106 +1,129 @@
 # Restart & Operations
 
-This page covers common production operations for Docker Compose deployments, including status checks, logs, restarts, stop/start commands, and custom content changes.
-
-## 1. Check current status
+Run all commands on this page from the `asp-compose/` deployment directory. After starting, recreating, or restarting services, or after applying configuration changes, run a complete deployment check:
 
 ```bash
-docker compose ps
 ./scripts/doctor.sh
 ```
 
-`doctor.sh` first waits for every official long-running service to become running/healthy, then checks PostgreSQL, Redis, Django, custom definitions, and the RustFS/S3 bucket. In production, run it after upgrades, restarts, or custom definition changes.
+## 1. Check service status
+
+View all containers:
+
+```bash
+docker compose ps
+```
+
+`STATUS` should be running, and services with health checks should be healthy.
+
+`doctor.sh` waits for every official long-running service to become running/healthy, then checks PostgreSQL, Redis, Django, custom definitions, and the RustFS/S3 bucket.
 
 ## 2. View logs
 
-View container stdout and stderr:
+List available service names:
+
+```bash
+docker compose config --services
+```
+
+Follow a service:
+
+```bash
+docker compose logs -f <service>
+```
+
+View the most recent 100 lines:
+
+```bash
+docker compose logs --tail=100 <service>
+```
+
+For example:
 
 ```bash
 docker compose logs -f asp-frontend
-docker compose logs -f asp-web
-docker compose logs -f asp-worker-elk-action
-docker compose logs -f asp-worker-dashboard-cache
+docker compose logs --tail=100 asp-web
 ```
 
-View mounted process logs under the deployment directory:
+Nginx and backend process logs are also written under `logs/`.
 
-```bash
-tail -f logs/django.log
-tail -f logs/asgi.log
-tail -f logs/agentic-module-worker.log
-tail -f logs/agentic-case-analysis-worker.log
-tail -f logs/agentic-playbook-worker.log
-tail -f logs/elk-action-worker.log
-tail -f logs/dashboard-cache-worker.log
-```
+## 3. Choose the correct operation
 
-## 3. Restart services
+| Scenario | Command |
+| --- | --- |
+| Restart processes in existing containers | `docker compose restart` |
+| Apply `.env` or `compose.override.yaml` changes | `docker compose up -d` |
+| Reload replaced `certs/asp.crt` and `certs/asp.key` | `docker compose restart asp-frontend` |
+| Stop all services while preserving containers and data | `docker compose stop` |
+| Start stopped services | `docker compose up -d` |
 
-Restart all Compose services:
+### Restart services
+
+Restart all services:
 
 ```bash
 docker compose restart
 ```
 
-Restart only the Web/API entrypoints:
+Restart Web/API services:
 
 ```bash
 docker compose restart asp-frontend asp-web asp-asgi
 ```
 
-Restart only background workers:
+Restart background workers:
 
 ```bash
 docker compose restart asp-worker-module asp-worker-case-analysis asp-worker-playbook asp-worker-elk-action asp-worker-dashboard-cache
 ```
 
-> After changing `.env`, `compose.yaml`, or port mappings, run `docker compose up -d` to apply the Compose definition. When only replacing certificates or asking processes to reload configuration, use `docker compose restart <service>`.
+### Apply configuration changes
 
-## 4. Stop and start
-
-Stop containers while keeping data volumes:
-
-```bash
-docker compose stop
-```
-
-Start again:
+After changing `.env` or `compose.override.yaml`:
 
 ```bash
 docker compose up -d
 ```
 
-> Do not run `docker compose down -v` in production unless you explicitly want to delete PostgreSQL, Redis, and RustFS Docker volumes.
-
-## 5. Dashboard cache troubleshooting
-
-If the Dashboard says its cache is preparing, keeps returning 503, or warns that data is stale, check the cache worker first:
+### Stop and start
 
 ```bash
-docker compose ps asp-worker-dashboard-cache
-docker compose logs --tail=100 asp-worker-dashboard-cache
+docker compose stop
+docker compose up -d
 ```
 
-If the service exists but is not refreshing normally, restart it:
+`stop` stops containers. `down` removes containers and the Compose network while preserving named volumes by default. `down -v` also deletes named volumes.
 
-```bash
-docker compose restart asp-worker-dashboard-cache
-```
+::: warning Do not delete volumes
+Do not run `docker compose down -v` unless you explicitly intend to delete all persistent PostgreSQL, Redis, RustFS, and custom Python dependency data.
+:::
 
-The worker generates the 24h, 7d, and 30d data in sequence. On first startup or with a large dataset, the Dashboard may not show data until the first refresh finishes.
+## 4. General troubleshooting
 
-## 6. Custom content changes
+1. Check service status:
 
-- If only Module, Playbook, or SIEM YAML files changed, run `Refresh / Validate` in [Custom Console](../../development/custom-console/).
-- If `custom/requirements.txt` or shared helper modules changed, reinstall dependencies and restart related backend services.
+   ```bash
+   docker compose ps
+   ```
 
-```bash
-docker compose run --rm asp-custom-deps --index-url https://pypi.org/simple
-docker compose restart asp-web asp-worker-module asp-worker-playbook
-```
+2. Find services that are not running/healthy.
+
+3. Inspect the recent service logs:
+
+   ```bash
+   docker compose logs --tail=100 <service>
+   ```
+
+4. Fix the configuration or runtime problem, choose `restart` or `up -d`, then run:
+
+   ```bash
+   ./scripts/doctor.sh
+   ```
 
 ## Next Steps
 
-- [Backup & Restore](../backup-restore/) — Understand the backup scope for PostgreSQL, Redis, RustFS, and the custom directory.
-- [Upgrade](../upgrade/) — Review the release package upgrade flow.
-- [Custom Console](../../development/custom-console/) — Refresh and validate custom Module, Playbook, and SIEM YAML definitions.
+- [Environment Variables](../environment-variables/) — Review `.env` settings and how to apply them.
+- [Backup & Restore](../backup-restore/) — Create or restore a stopped full backup.
+- [Upgrade](../upgrade/) — Download the latest release and update ASP.
+- [Custom Content Deployment](../../development/custom-deployment/) — Deploy custom content and dependencies.
+- [Service Management UIs](../../development/management-uis/) — Access Redis Stack UI and RustFS Console.

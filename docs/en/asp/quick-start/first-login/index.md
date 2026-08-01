@@ -10,7 +10,7 @@ After opening the ASP access URL, you will enter the login page. Select `Platfor
 
 ## Platform Account
 
-Platform accounts are managed by the Django user system. After initial deployment, the admin account needs to be created via the backend command line:
+Platform accounts are managed by the Django user system. If an administrator was not created during deployment, run:
 
 ```bash
 docker compose exec asp-web python manage.py createsuperuser
@@ -51,6 +51,6 @@ Platform users cannot log in via LDAP, and LDAP users cannot log in via Platform
 
 ## Next Steps
 
-- [Basic Configuration](../basic-configuration/) — Configure LLM, SIEM, Threat Intelligence, and Runtime.
+- [System Settings](../../settings/) — Configure LLM, SIEM, Threat Intelligence, and Runtime.
 - [User Management](../../settings/users/) — Create team member accounts.
 - [Personal Center](../../workspace/personal-center/) — Maintain your profile and create API Keys when needed.

@@ -2,7 +2,7 @@
 
 Custom Examples 用于说明源码仓库中的 custom 示例如何使用。它不是新的扩展机制，而是把示例分成两类：Custom Module 和 Custom Playbook。
 
-> 发布包中的 `custom/` 默认是空模板，不会自带这些测试示例。源码仓库中的 `backend/custom/` 可以作为本地开发参考；如果要在 Compose 部署环境中测试，可以按需复制到部署目录的 `custom/`。
+> `init.sh` 创建的 `custom/` 目录默认不包含这些测试示例。源码仓库中的 `backend/custom/` 可以作为本地开发参考；如果要在 Compose 部署环境中测试，可以按需复制到部署目录的 `custom/`。
 
 ## 两类示例
 

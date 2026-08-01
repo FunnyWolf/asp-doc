@@ -61,7 +61,7 @@ After modifying a Module, click `Refresh / Validate` in [Custom Console](../cust
 
 ## Current Examples
 
-Example scripts in the source repository are located at `backend\custom\modules\`, raw alert samples are at `backend\custom\data\modules\`. The `custom/` in the release package is an empty template by default and does not include these test examples.
+Example scripts in the source repository are located at `backend\custom\modules\`, raw alert samples are at `backend\custom\data\modules\`. The `custom/` directory created by `init.sh` does not include these test examples.
 
 - `aws_iam_privilege_escalation_attach_user_policy.py`
   - Processes AWS CloudTrail `AttachUserPolicy` high-risk IAM behavior.
