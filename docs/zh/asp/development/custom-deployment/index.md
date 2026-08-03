@@ -55,7 +55,24 @@ docker compose run --rm \
 
 ## 3. 管理自定义变量
 
-Admin 可以在 `Custom > Variables` 中管理自定义 Module 和 Playbook 使用的字符串变量。变量 key 只能包含大写字母、数字和下划线，并且创建后不能修改。
+Admin 可以在 `Custom > Variables` 中管理自定义 Module 和 Playbook 使用的变量。变量 key 只能包含大写字母、数字和下划线，并且创建后不能修改。
+
+创建变量时必须选择 Type：
+
+| Type | Python 返回类型 | Value 编辑方式 |
+| --- | --- | --- |
+| String | `str` | 文本输入框 |
+| Integer | `int` | 整数输入框 |
+| Float | `float` | 数字输入框 |
+| Boolean | `bool` | 开关 |
+| List | `list` | JSON 代码编辑器 |
+| Dictionary | `dict` | JSON 代码编辑器 |
+
+List 和 Dictionary 支持嵌套的 JSON 值。编辑器提供行号、语法高亮、括号匹配、代码折叠和 Format；保存时会校验 JSON 语法和顶层类型。Dictionary 不保证 key 顺序，需要有序数据时请使用 List。
+
+String 不能为空。Integer 必须是 JavaScript 安全整数，Float 必须是有限数值；Boolean 的 `false`、数字 `0`、空 List 和空 Dictionary 都是有效值。单个 Value 最大为 65,536 UTF-8 bytes，List 和 Dictionary 最多嵌套 20 层。
+
+只有 String 可以标记为 Secret。Secret 会在普通 Admin API 响应和编辑表单中隐藏，Admin 需要通过 Reveal 操作查看；修改为其他 Type 时，必须同时关闭 Secret 并重新输入 Value。修改任意变量的 Type 都会清空原 Value，并要求确认。
 
 在自定义代码中通过基类读取变量：
 
@@ -64,8 +81,16 @@ class Playbook(BasePlaybook):
     def run(self):
         base_url = self.get_variable("EDR_BASE_URL")
         token = self.get_variable("EDR_API_TOKEN")
-        if not base_url or not token:
+        verify_tls = self.get_variable("EDR_VERIFY_TLS")
+        headers = self.get_variable("EDR_HEADERS")
+
+        if base_url is None or token is None:
             raise ValueError("EDR custom variables are not configured.")
+
+        if verify_tls is None:
+            verify_tls = True
+        if headers is None:
+            headers = {}
 ```
 
 `BaseModule` 的读取方式相同：
@@ -78,13 +103,17 @@ class Module(BaseModule):
     def run(self, message):
         base_url = self.get_variable("EDR_BASE_URL")
         token = self.get_variable("EDR_API_TOKEN")
-        if not base_url or not token:
+        if base_url is None or token is None:
             raise ValueError("EDR custom variables are not configured.")
 
         # 使用 message、base_url 和 token 处理告警。
 ```
 
-`BasePlaybook.get_variable()` 和 `BaseModule.get_variable()` 每次都会读取数据库中的当前值。变量不存在、被禁用或已删除时返回 `None`。value 始终是字符串，JSON、boolean 和 number 需要由自定义代码解析。
+`BasePlaybook.get_variable()` 和 `BaseModule.get_variable()` 每次都会读取数据库中的当前值，并根据 Type 返回对应的 Python 原生类型，不需要自行解析 JSON。变量不存在、被禁用或已删除时返回 `None`。
+
+::: tip 使用 `is None` 判断变量是否存在
+`false`、`0`、`[]` 和 `{}` 都是合法值。请使用 `value is None` 判断变量是否缺失，不要使用 `if not value`。
+:::
 
 ::: warning Secret 不会加密存储
 Secret 只会在普通 Admin API 和列表中隐藏，数据库中仍保存明文。数据库管理员和拥有数据库备份的人可以读取这些值。请只安装可信的自定义代码，不要把 Secret 写入日志、任务摘要、Enrichment 或异常信息。

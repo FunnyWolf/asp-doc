@@ -55,7 +55,24 @@ docker compose run --rm \
 
 ## 3. Manage custom variables
 
-Admins can manage string variables used by custom Modules and Playbooks under `Custom > Variables`. Keys may contain only uppercase letters, numbers, and underscores, and cannot be renamed after creation.
+Admins can manage variables used by custom Modules and Playbooks under `Custom > Variables`. Keys may contain only uppercase letters, numbers, and underscores, and cannot be renamed after creation.
+
+Every variable requires a Type:
+
+| Type | Python return type | Value editor |
+| --- | --- | --- |
+| String | `str` | Text input |
+| Integer | `int` | Integer input |
+| Float | `float` | Number input |
+| Boolean | `bool` | Switch |
+| List | `list` | JSON code editor |
+| Dictionary | `dict` | JSON code editor |
+
+List and Dictionary support nested JSON values. The editor provides line numbers, syntax highlighting, bracket matching, code folding, and Format; JSON syntax and the top-level type are validated when you save. Dictionary key order is not guaranteed. Use a List when order matters.
+
+String cannot be empty. Integer must be a JavaScript safe integer, and Float must be finite. Boolean `false`, numeric `0`, an empty List, and an empty Dictionary are all valid values. A Value may contain up to 65,536 UTF-8 bytes, and List and Dictionary may be nested up to 20 levels.
+
+Only String can be marked as Secret. Secret values are hidden from normal Admin API responses and edit forms; an Admin must use Reveal to view one. To change a Secret to another Type, disable Secret and enter a new Value. Changing the Type of any variable clears the previous Value and requires confirmation.
 
 Read variables through the base class in custom code:
 
@@ -64,8 +81,16 @@ class Playbook(BasePlaybook):
     def run(self):
         base_url = self.get_variable("EDR_BASE_URL")
         token = self.get_variable("EDR_API_TOKEN")
-        if not base_url or not token:
+        verify_tls = self.get_variable("EDR_VERIFY_TLS")
+        headers = self.get_variable("EDR_HEADERS")
+
+        if base_url is None or token is None:
             raise ValueError("EDR custom variables are not configured.")
+
+        if verify_tls is None:
+            verify_tls = True
+        if headers is None:
+            headers = {}
 ```
 
 `BaseModule` uses the same lookup method:
@@ -78,13 +103,17 @@ class Module(BaseModule):
     def run(self, message):
         base_url = self.get_variable("EDR_BASE_URL")
         token = self.get_variable("EDR_API_TOKEN")
-        if not base_url or not token:
+        if base_url is None or token is None:
             raise ValueError("EDR custom variables are not configured.")
 
         # Process the alert using message, base_url, and token.
 ```
 
-`BasePlaybook.get_variable()` and `BaseModule.get_variable()` query the current database value on every call. They return `None` when a variable is missing, disabled, or deleted. Values are always strings; custom code must parse JSON, booleans, and numbers.
+`BasePlaybook.get_variable()` and `BaseModule.get_variable()` query the current database value on every call and return the native Python type selected by Type. Custom code does not need to parse JSON. They return `None` when a variable is missing, disabled, or deleted.
+
+::: tip Use `is None` to detect a missing variable
+`false`, `0`, `[]`, and `{}` are valid values. Use `value is None` to detect a missing variable instead of `if not value`.
+:::
 
 ::: warning Secrets are not encrypted at rest
 The Secret flag only hides a value from normal Admin API responses and lists. The value remains plaintext in the database and can be read by database administrators or anyone with a database backup. Install only trusted custom code, and never write secrets to logs, task summaries, Enrichments, or exceptions.
