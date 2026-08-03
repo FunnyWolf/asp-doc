@@ -18,6 +18,7 @@ System settings entry is located at the frontend `/system`. Only admins can ente
 | SIEM | Configure Splunk and ELK connections. |
 | LDAP | Configure LDAP login. |
 | Runtime | Configure Agentic runtime parameters. |
+| Workers | View background Worker heartbeat, runtime state, and latest polling result. |
 | Tags | Read-only preview of frontend Tag fields, enums, and colors. |
 
 ## Audit
@@ -30,3 +31,4 @@ LLM, Threat Intelligence, SIEM, and LDAP configurations all support connection t
 - [LLM Provider](llm-provider/) — Configure models used by AI investigation and knowledge extraction.
 - [SIEM](siem/) — Configure Splunk or ELK connections.
 - [Runtime](runtime/) — Configure Agentic runtime parameters.
+- [Workers](workers/) — View background Worker runtime state.

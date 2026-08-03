@@ -18,6 +18,8 @@ docker compose ps
 
 `doctor.sh` 会等待全部官方常驻服务进入 running/healthy 状态，再检查 PostgreSQL、Redis、Django、定制定义和 RustFS/S3 bucket。
 
+Admin 也可以在 [System Settings > Workers](../../settings/workers/) 查看五类后台 Worker 的心跳、运行状态和最近轮询结果。该页面不能代替容器状态、业务记录和日志排查。
+
 ## 2. 查看日志
 
 先查看可用的服务名：

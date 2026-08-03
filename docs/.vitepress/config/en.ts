@@ -151,6 +151,7 @@ function sidebarASP(rootBase = '/asp/'): DefaultTheme.SidebarItem[] {
                 {text: 'Threat Intelligence', link: 'threat-intelligence/'},
                 {text: 'LDAP', link: 'ldap/'},
                 {text: 'Runtime', link: 'runtime/'},
+                {text: 'Workers', link: 'workers/'},
                 {text: 'Tags', link: 'tags/'},
             ]
         },

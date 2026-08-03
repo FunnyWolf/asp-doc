@@ -18,6 +18,7 @@
 | SIEM                | 配置 Splunk 和 ELK 连接。                        |
 | LDAP                | 配置 LDAP 登录。                                |
 | Runtime             | 配置 Agentic 运行参数。                           |
+| Workers             | 查看后台 Worker 的心跳、运行状态和最近轮询结果。 |
 | Tags                | 只读预览前端 Tag 字段、枚举和颜色效果。 |
 
 ## 审计
@@ -30,3 +31,4 @@ LLM、威胁情报、SIEM 和 LDAP 配置都支持测试连接。设置更新、
 - [LLM Provider](llm-provider/) — 配置 AI 调查和知识提取使用的模型。
 - [SIEM](siem/) — 配置 Splunk 或 ELK 连接。
 - [Runtime](runtime/) — 配置 Agentic 运行参数。
+- [Workers](workers/) — 查看后台 Worker 运行状态。

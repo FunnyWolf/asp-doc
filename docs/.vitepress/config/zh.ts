@@ -150,6 +150,7 @@ function sidebarASP(): DefaultTheme.SidebarItem[] {
                 {text: '威胁情报', link: 'threat-intelligence/'},
                 {text: 'LDAP', link: 'ldap/'},
                 {text: 'Runtime', link: 'runtime/'},
+                {text: 'Workers', link: 'workers/'},
                 {text: 'Tags', link: 'tags/'},
             ]
         },

@@ -18,6 +18,8 @@ docker compose ps
 
 `doctor.sh` waits for every official long-running service to become running/healthy, then checks PostgreSQL, Redis, Django, custom definitions, and the RustFS/S3 bucket.
 
+Admins can also open [System Settings > Workers](../../settings/workers/) to view heartbeat, runtime state, and the latest polling result for all five background Workers. This page does not replace container status, business records, or log investigation.
+
 ## 2. View logs
 
 List available service names:
