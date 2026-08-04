@@ -27,7 +27,11 @@ It combines capabilities such as `asp-case`, `asp-alert`, `asp-artifact`, `asp-s
 Common CLI commands:
 
 ```powershell
-asp case show case_000001 --output json
+asp case show case_000001 --include-related --output json
 asp alert list --case-id case_000001 --output json
 asp playbook list --case-id case_000001 --output json
 ```
+
+The initial Case view includes direct Case relationship summaries. The Skill treats them as investigation leads rather than malicious evidence. It queries another Case only when that Case can affect the current judgment and does not recursively traverse the full relationship graph.
+
+See [Related Cases in the Case workspace](../../../workspace/case/#related-cases) for details.

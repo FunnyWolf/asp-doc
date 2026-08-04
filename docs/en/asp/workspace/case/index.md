@@ -35,6 +35,7 @@ The Case detail page includes:
 - Summary, Risk Assessment, Classification, Time, Ownership, Description.
 - Alerts: Associated alerts.
 - Enrichments: Associated enrichment results.
+- Related Cases: Explicit direct investigative relationships between Cases.
 - Knowledge: Knowledge extracted from or associated with the case.
 - Playbooks: Playbook tasks triggered from the case.
 - Investigation: AI investigation report.
@@ -50,6 +51,22 @@ Alerts preserve all alerts associated with the Case. Analysts can enter Alert de
 Enrichments display external context associated with the Case, such as threat intelligence, assets, identity, history, etc., helping analysts quickly assess risk.
 
 ![Case Associated Enrichments](img_3.png)
+
+### Related Cases
+
+Related Cases records direct investigative links between Cases using `Related`, `Duplicate of`, or `Parent of`. Relationships do not merge Cases or synchronize business fields such as Status, Verdict, or Assignee.
+
+![](img_11.png)
+
+The table shows the relationship, basic information about the other Case, the Note, and creation information. Select a Case ID to open the other Case. Admin and User roles can add, update, or delete relationships; Viewers have read-only access.
+
+#### Suggested Cases
+
+The toolbar search action opens the **Suggested Cases** modal and proposes potentially related Cases based on shared Artifacts.
+
+![](img_12.png)
+
+Suggestions run only when requested, use at most 20 Artifacts, and return up to 10 results. They are only leads; confirming one creates a `Related` relationship.
 
 ### Playbooks
 
@@ -95,6 +112,7 @@ After Playbook execution, a task record is generated, with status progressing fr
 
 - Modify status, assignee, closure time, and closure summary.
 - View associated Alert, Artifact, and Enrichment.
+- View and maintain directly related Cases.
 - Record analysis judgments, supplement leads, and team discussions in Comments.
 - View Log / Timeline to reconstruct case handling process.
 - Trigger Playbook from Case, and return to Case to review execution results.

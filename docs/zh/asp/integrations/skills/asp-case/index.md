@@ -28,6 +28,12 @@ Agent 会通过 `asp case ... --output json` 获取结构化结果。
 
 ```powershell
 asp case list --status New --output json
-asp case show case_000001 --output json
+asp case show case_000001 --include-related --output json
 asp case update-ai case_000001 --summary-file summary.md --output json
 ```
+
+使用 `--include-related` 时，Skill 可以读取关联 Alert 和最多 50 条直接 Case 关系摘要。关联 Case 只包含 ID、标题、Status、Severity、Verdict、Assignee、关系方向、Note 和创建信息，不会递归展开。
+
+Case Relationship 只作为调查线索，不会同步两个 Case 的业务字段。当前 CLI 不支持关系 CRUD 或 Artifact 候选查询。
+
+详细说明见 [Case 的 Related Cases](../../../workspace/case/#related-cases)。

@@ -35,6 +35,7 @@ Case 详情页包含：
 - Summary、Risk Assessment、Classification、Time、Ownership、Description。
 - Alerts：关联告警。
 - Enrichments：关联富化结果。
+- Related Cases：显式维护 Case 之间的直接调查关系。
 - Knowledge：从案件提取或关联的知识。
 - Playbooks：从案件触发的剧本任务。
 - Investigation：AI 调查报告。
@@ -50,6 +51,22 @@ Alerts 保留与 Case 关联的所有告警，分析师可以从这里进入 Ale
 Enrichments 展示 Case 关联的威胁情报、资产、身份、历史记录等外部上下文，帮助分析师快速判断风险。
 
 ![Case 关联 Enrichments](img_3.png)
+
+### Related Cases
+
+Related Cases 用于记录 Case 之间的直接调查联系，支持 `Related`、`Duplicate of` 和 `Parent of`。关系不会合并 Case，也不会同步 Status、Verdict、Assignee 等业务字段。
+
+
+![img_11.png](img_11.png)
+表格展示关系类型、对端 Case 的基础信息、Note 和创建信息。点击 Case ID 可以打开对端 Case。Admin 和 User 可以添加、修改或删除关系，Viewer 只能查看。
+
+#### Suggested Cases
+
+工具栏中的查找按钮会打开 **Suggested Cases** 弹窗，根据共享 Artifact 提供可能相关的 Case。
+
+![img_12.png](img_12.png)
+
+候选只在用户点击后查询，最多使用 20 个 Artifact 并返回 10 个结果。候选只是辅助线索，确认后会创建 `Related` 关系。
 
 ### Playbooks
 
@@ -95,6 +112,7 @@ Playbook 执行后会生成任务记录，状态从 Pending、Running 进入 Suc
 
 - 修改状态、负责人、关闭时间和结案摘要。
 - 查看关联 Alert、Artifact 和 Enrichment。
+- 查看和维护直接关联 Case。
 - 在 Comments 中记录分析判断、补充线索和团队讨论。
 - 查看 Log / Timeline 还原案件处理过程。
 - 从 Case 触发 Playbook，并回到 Case 审查执行结果。

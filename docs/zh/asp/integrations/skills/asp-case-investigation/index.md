@@ -27,7 +27,11 @@
 常用 CLI 命令：
 
 ```powershell
-asp case show case_000001 --output json
+asp case show case_000001 --include-related --output json
 asp alert list --case-id case_000001 --output json
 asp playbook list --case-id case_000001 --output json
 ```
+
+初始 Case 主视图会包含直接 Case 关系摘要。Skill 会把关系视为调查线索，而不是恶意证据；只有某个对端 Case 会改变当前判断时，才额外查询该 Case，并且不会递归遍历完整关系图。
+
+详细说明见 [Case 的 Related Cases](../../../workspace/case/#related-cases)。
