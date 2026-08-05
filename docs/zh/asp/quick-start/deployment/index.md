@@ -4,6 +4,20 @@ ASP 支持使用 Docker Compose 发布包在单台 Linux 主机上完成私有�
 
 ## 1. 部署前准备
 
+### 操作系统
+
+推荐使用以下 64 位 Linux 发行版：
+
+| 发行版系列 | 推荐版本 |
+| --- | --- |
+| Debian | 12、13 |
+| Ubuntu Server | 22.04 LTS、24.04 LTS、26.04 LTS |
+| Red Hat Enterprise Linux | 8、9、10 |
+| Rocky Linux / AlmaLinux | 8、9、10 |
+| CentOS Stream | 9、10 |
+
+### Docker 和网络
+
 开始前确认：
 
 - 主机已安装 Docker Engine 和 Docker Compose 插件。

@@ -4,6 +4,20 @@ ASP supports single-host private deployment on Linux using the Docker Compose re
 
 ## 1. Prerequisites
 
+### Operating system
+
+Recommended 64-bit Linux distributions:
+
+| Distribution family | Recommended versions |
+| --- | --- |
+| Debian | 12, 13 |
+| Ubuntu Server | 22.04 LTS, 24.04 LTS, 26.04 LTS |
+| Red Hat Enterprise Linux | 8, 9, 10 |
+| Rocky Linux / AlmaLinux | 8, 9, 10 |
+| CentOS Stream | 9, 10 |
+
+### Docker and network
+
 Before starting, confirm:
 
 - Docker Engine and the Docker Compose plugin are installed.
