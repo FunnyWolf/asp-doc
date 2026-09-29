@@ -57,6 +57,10 @@ function nav(): DefaultTheme.NavItem[] {
             text: "Changelog",
             items: [
                 {
+                    text: '0.6.0 - Winter is Coming',
+                    link: '/release/0_6_0_Winter_is_Coming/'
+                },
+                {
                     text: '0.5.2 - When all is darkest',
                     link: '/release/0_5_2_When_all_is_darkest/'
                 },

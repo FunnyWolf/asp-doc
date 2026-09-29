@@ -55,6 +55,10 @@ function nav(): DefaultTheme.NavItem[] {
             text: "更新日志",
             items: [
                 {
+                    text: '0.6.0 - Winter is Coming',
+                    link: '/zh/release/0_6_0_Winter_is_Coming/'
+                },
+                {
                     text: '0.5.2 - When all is darkest',
                     link: '/zh/release/0_5_2_When_all_is_darkest/'
                 },
