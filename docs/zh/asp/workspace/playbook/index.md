@@ -4,7 +4,7 @@ Playbook 是从 Case 触发的自动化任务运行记录，用于执行 AI 调�
 
 ## View
 
-Playbook 列表用于查看所有任务运行记录。列表展示 Playbook ID、Name、Status、Case、User、Job ID、Created Time、Updated Time、User Input 和 Remark。
+Playbook 列表用于查看所有任务运行记录。列表展示 Playbook ID、Name、Status、Trigger、Case、User、Job ID、Created Time、Updated Time、User Input 和 Remark。
 
 列表支持按 Status 快速筛选，也可以通过高级筛选按 Playbook ID、Status、Name、Job ID、User Input、Remark、Created Time、Updated Time 定位记录。
 
@@ -15,6 +15,7 @@ Playbook 列表用于查看所有任务运行记录。列表展示 Playbook ID�
 - Playbook ID：系统生成的可读 ID。
 - Case：触发来源。
 - Name：执行的剧本名称。
+- Trigger：提交方式，`Manual`（分析师手动）或 `Auto`（场景路由自动）。
 - User Input：初始或追加输入。
 - User：请求用户。
 - Job Status：Success、Failed、Pending、Running。
@@ -35,6 +36,30 @@ Playbook 从 Case 详情页触发。打开 Case 后，点击右上角的 Run Pla
 
 提交后会创建一条 Playbook 运行记录，初始状态为 `Pending`。
 
+## 自动调查场景
+
+新建 Case（Webhook 或 API 创建）时，系统会根据案件标题、描述和告警内容自动选择调查场景，并自动入队对应的 Investigation Playbook。内置场景：
+
+- DDoS
+- Email
+- VPN
+- ATO
+- Web/API
+- IAM
+- EDR
+- NDR
+
+自动运行标记为 `Auto` 触发（手动运行为 `Manual`），每个 Case 每个场景最多一条自动运行，不会重复入队。当 `Pending` 队列达到上限（默认 100）时，自动入队会跳过，不影响案件和告警本身的创建。
+
+在 Settings → Runtime 中可以：
+
+- 关闭自动场景路由。
+- 调整自动运行的 `Pending` 队列上限。
+- 调整失败运行的重试上限。
+
+失败的运行可以在 Playbook 详情页通过 Retry 按钮重试，最多重试到配置的上限。
+
+自动运行只执行调查分析，不执行任何响应动作；所有处置决策由分析师做出。
 
 ## Basic
 
@@ -64,6 +89,8 @@ Pending → Running → Success / Failed
 - Knowledge Extraction：从已有 analyst verdict 的 Case 中提取可复用知识。
 - Threat Intelligence Enrichment：为 Case 关联 Artifact 查询威胁情报并写入 Enrichment。
 - CMDB Enrichment：为 Case 关联 Artifact 查询资产上下文并写入 Enrichment。
+
+此外内置 8 个自动调查场景 Playbook（`Investigation: DDoS`、`Investigation: Email` 等），见[自动调查场景](#自动调查场景)。
 
 Playbook 的输出应写回 Case、Knowledge 或 Enrichment，而不是停留在临时日志中。
 

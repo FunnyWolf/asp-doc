@@ -6,6 +6,7 @@
 - Custom Variables：Custom Definitions 新增 Variables 标签页，支持 string、integer、float、boolean、list、dictionary 六种类型的受管变量，可启用或停用。敏感变量仅限 String 类型，API 不回显取值，取消敏感标记需要二次确认；自定义 Module 和 Playbook 通过 `self.get_variable("KEY")` 读取已启用变量。list 和 dictionary 值提供 CodeMirror JSON 编辑器。
 - Worker Health：五类后台 Worker（Agentic Module、Case Analysis、Playbook、ELK Action、Dashboard Cache）每 10 秒向 Redis 写入心跳，30 秒未更新判定为失联。Settings → Workers 页面（Admin）展示各 Worker 状态，Redis 不可用时接口返回 503。
 - Playbook 执行可观测性：Playbook 记录 `started_at`、`finished_at` 并在列表中展示运行时长；运行详情新增消息流，展示执行过程中的结构化消息；Worker 中途退出时自动写入中断备注。
+- 自动调查场景：新建 Case（Webhook 或 API）时，系统根据案件标题、描述和告警内容自动选择调查场景并自动入队对应的 Investigation Playbook，内置 DDoS、Email、VPN、ATO、Web/API、IAM、EDR、NDR 八个场景。自动运行标记为 `Auto` 触发，每个 Case 每个场景最多一条自动运行；`Pending` 队列达到上限（默认 100）时跳过自动入队，不影响案件和告警创建。场景路由可关闭，队列上限和重试上限在 Settings → Runtime 配置；失败的运行可在 Playbook 详情页重试（默认最多 3 次）。自动运行只执行调查分析，不执行任何响应动作，所有处置决策由分析师做出。
 
 ## 优化
 
@@ -44,7 +45,7 @@ cd asp-compose
 ./scripts/upgrade.sh
 ```
 
-`upgrade.sh` 会更新 `.env` 镜像标签、拉取镜像、执行迁移、启动服务并自检。本版本包含 4 个数据库迁移：Case Relationship 表、Playbook 开始/结束时间字段、Custom Variable 表和变量类型字段，均为新增结构，可在已有数据上直接执行。
+`upgrade.sh` 会更新 `.env` 镜像标签、拉取镜像、执行迁移、启动服务并自检。本版本包含 6 个数据库迁移：Case Relationship 表、Playbook 开始/结束时间字段、Custom Variable 表和变量类型字段、Playbook 触发方式和重试计数字段、Runtime 自动路由配置字段，均为新增结构，可在已有数据上直接执行。
 
 如果维护了自定义 Compose 文件，需要同步合并 `.env.example` 的新增配置项。
 
@@ -74,3 +75,4 @@ pipx install asp-cli==0.6.0 --force
 - Playbook 运行状态更新使用 `suppress_audit` 避免高频审计噪音；Worker 心跳等高频健康遥测不写 AuditLog。
 - 自定义变量统一经 `apps.settings.custom_variables.get_custom_variable` 读取，只返回 enabled 的变量；敏感变量的取值不会出现在 API 响应中。
 - Worker Health 心跳写入 Redis 的 `worker-health:v1:{worker_type}` 哈希，健康状态聚合在 `apps.common.worker_health` 中实现，不依赖数据库。
+- 自动场景入队是尽力而为的副作用：场景脚本加载失败或定义不可用时只记录告警并跳过，不会回滚 Webhook 告警摄入或导致 Case 创建失败；自动运行入队后不再额外调度普通 Case 分析任务，避免同一案件两次 LLM 分析互相覆盖。
