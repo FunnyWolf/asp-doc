@@ -6,6 +6,7 @@
 - Custom Variables: the Custom Definitions page now has a Variables tab for managed variables of six types (string, integer, float, boolean, list, dictionary) with enable/disable switches. Secret variables are limited to String, their values are never returned by the API, and clearing the secret flag requires confirmation. Custom Modules and Playbooks read enabled variables through `self.get_variable("KEY")`. List and dictionary values are edited in a CodeMirror JSON editor.
 - Worker Health: the five background workers (Agentic Module, Case Analysis, Playbook, ELK Action, Dashboard Cache) write a heartbeat to Redis every 10 seconds and are considered stale after 30 seconds. The Settings → Workers page (Admin) shows the state of each worker, and the API returns 503 when Redis is unavailable.
 - Playbook execution visibility: Playbooks record `started_at` and `finished_at`, and the list shows run duration. The run detail now includes a message stream with structured execution messages, and an interruption remark is written automatically when a worker exits before completion.
+- Automatic investigation scenarios: when a new Case is created (via Webhook or API), the system selects an investigation scenario from the case title, description, and alert content and enqueues the matching Investigation Playbook. Eight scenarios are built in: DDoS, Email, VPN, ATO, Web/API, IAM, EDR, and NDR. Automatic runs are marked with the `Auto` trigger, and at most one automatic run is enqueued per Case per scenario. When the `Pending` queue reaches its limit (default 100), automatic enqueueing is skipped without affecting case or alert creation. Scenario routing can be disabled, and the queue and retry limits are configured in Settings → Runtime; failed runs can be retried from the Playbook detail page (default up to 3 retries). Automatic runs only perform investigation analysis and never execute response actions; all response decisions are made by the analyst.
 
 ## Improvements
 
@@ -44,7 +45,7 @@ cd asp-compose
 ./scripts/upgrade.sh
 ```
 
-`upgrade.sh` updates the `.env` image tags, pulls images, applies migrations, starts the services, and checks the deployment. This release contains 4 database migrations: the Case Relationship table, the Playbook start/finish time fields, the Custom Variable table, and the variable type fields. All are additive and run against existing data.
+`upgrade.sh` updates the `.env` image tags, pulls images, applies migrations, starts the services, and checks the deployment. This release contains 6 database migrations: the Case Relationship table, the Playbook start/finish time fields, the Custom Variable table and variable type fields, the Playbook trigger and retry count fields, and the Runtime auto-routing configuration fields. All are additive and run against existing data.
 
 If you maintain a custom Compose file, merge the new settings from `.env.example`.
 
@@ -74,3 +75,4 @@ The deployment boundary is unchanged: single-host Docker Compose is the only off
 - Playbook run status updates use `suppress_audit` to avoid audit noise, and high-frequency health telemetry such as worker heartbeats never writes AuditLog.
 - Custom variables are read through `apps.settings.custom_variables.get_custom_variable`, which only returns enabled variables; secret values never appear in API responses.
 - Worker heartbeats are written to the Redis hash `worker-health:v1:{worker_type}`, and health state aggregation lives in `apps.common.worker_health` without touching the database.
+- Automatic scenario enqueueing is a best-effort side effect: if a scenario script fails to load or its definition is unavailable, a warning is logged and the run is skipped, without rolling back webhook alert ingestion or failing case creation. When an automatic run is enqueued, the plain case analysis job is not scheduled, so a case is never analyzed twice by two concurrent LLM runs overwriting each other.
